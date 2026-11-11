@@ -10,9 +10,10 @@ letter or the build plan, and a bare task strands the *why*.
       (`docs/phase-1-plan.md`). One step per session:
     - [x] 1. Schema (`words`, `cards`, `reviews`), Drizzle migrations at
           startup, vitest. **Done 2026-11-11**, `27108e6`; a redeploy re-applied nothing.
-    - [ ] 2. Pronunciation pipeline on the laptop. Bake-off of `thaig2p_v2`
-          on 30 hard words **the owner confirms**, then IPA→Paiboon+ and a
-          `tone_detector` cross-check into a review file and overrides.
+    - [x] 2. Pronunciation pipeline on the laptop. **Done 2026-11-11.**
+          thaig2p-v2.0 right on 23 of 30 hard words. The owner ruled on
+          the other 7 (spoken tone, dictionary length, one phantom syllable),
+          now overrides. The fixture carries a positive control.
     - [ ] 3. Seed vocabulary: **waiting on the owner's word list.**
           Idempotent upsert by `thai` at startup that never touches cards.
           Read-only `/words`.

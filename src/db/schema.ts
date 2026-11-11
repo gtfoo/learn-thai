@@ -6,7 +6,9 @@ import { index, integer, real, sqliteTable, text, uniqueIndex } from "drizzle-or
 
 /** One syllable as the pronunciation pipeline describes it. */
 export type Syllable = {
-  thai: string;
+  // null when the rule-based splitter could not align with the model's
+  // syllables (most hidden-vowel words); never guessed.
+  thai: string | null;
   paiboon: string;
   tone: "mid" | "low" | "falling" | "high" | "rising";
   long: boolean;

@@ -10,6 +10,9 @@ on:
     # and nothing test-shaped (paths-ignore skips the WHOLE workflow, tests too).
     paths-ignore:
       - "**.md"
+      # Laptop-only Python; nothing under pipeline/ ships, and CI runs none of
+      # its tests, so skipping it silences no gate. content/ is NOT listed: it ships.
+      - "pipeline/**"
       - "LICENSE"
       - ".gitignore"
 

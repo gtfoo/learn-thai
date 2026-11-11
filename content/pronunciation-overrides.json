@@ -1,0 +1,10 @@
+{
+  "_about": "Owner's pronunciation verdicts. Each value is the corrected IPA, in the model's own notation, so it goes through the same Paiboon+ converter. An override always wins over the model. Decided by the owner on 2026-11-11 unless stated.",
+  "เขา": {"ipa": "kh aw ˦˥", "reason": "spoken high, spelled rising; romanisation follows speech"},
+  "ฉัน": {"ipa": "t͡ɕh a n ˦˥", "reason": "spoken high, spelled rising; romanisation follows speech"},
+  "ไหม": {"ipa": "m aj ˦˥", "reason": "spoken high, spelled rising; romanisation follows speech"},
+  "ข้าว": {"ipa": "kh aːw ˥˩", "reason": "dictionary long vowel; the model's casual short form merges it with เข้า"},
+  "ได้": {"ipa": "d aːj ˥˩", "reason": "dictionary long vowel; the model shortens it"},
+  "ประเทศ": {"ipa": "p r a ˨˩ . th eː t̚ ˥˩", "reason": "the model adds a phantom third syllable"},
+  "สบาย": {"ipa": "s a ˨˩ . b aːj ˧", "reason": "dictionary low tone on sà; the model gives mid"}
+}

@@ -1,0 +1,378 @@
+[
+ {
+  "thai": "สวัสดี",
+  "english": "hello",
+  "why": "hidden vowel",
+  "g2p_ipa": "s a ˨˩ . w a t̚ ˨˩ . d iː ˧",
+  "rule_syllables": [
+   "สวัส",
+   "ดี"
+  ],
+  "rule_tones": [
+   "l",
+   "m"
+  ]
+ },
+ {
+  "thai": "ตลาด",
+  "english": "market",
+  "why": "hidden vowel",
+  "g2p_ipa": "t a ˨˩ . l aː t̚ ˨˩",
+  "rule_syllables": [
+   "ตลาด"
+  ],
+  "rule_tones": [
+   "l"
+  ]
+ },
+ {
+  "thai": "สบาย",
+  "english": "well, comfortable",
+  "why": "hidden vowel",
+  "g2p_ipa": "s a ˧ . b aːj ˧",
+  "rule_syllables": [
+   "สบาย"
+  ],
+  "rule_tones": [
+   "r"
+  ]
+ },
+ {
+  "thai": "ถนน",
+  "english": "road",
+  "why": "hidden vowels, tone carried by leading consonant",
+  "g2p_ipa": "th a ˨˩ . n o n ˩˩˦",
+  "rule_syllables": [
+   "ถนน"
+  ],
+  "rule_tones": [
+   "r"
+  ]
+ },
+ {
+  "thai": "ขนม",
+  "english": "snack, dessert",
+  "why": "hidden vowels, leading consonant",
+  "g2p_ipa": "kh a ˨˩ . n o m ˩˩˦",
+  "rule_syllables": [
+   "ขนม"
+  ],
+  "rule_tones": [
+   "r"
+  ]
+ },
+ {
+  "thai": "อร่อย",
+  "english": "delicious",
+  "why": "hidden vowel after อ",
+  "g2p_ipa": "ʔ a ˨˩ . r ɔj ˨˩",
+  "rule_syllables": [
+   "อร่อย"
+  ],
+  "rule_tones": [
+   "l"
+  ]
+ },
+ {
+  "thai": "ค่ะ",
+  "english": "polite particle (female)",
+  "why": "low-class + mai ek on a dead syllable",
+  "g2p_ipa": "kh aʔ ˥˩",
+  "rule_syllables": [
+   "ค่ะ"
+  ],
+  "rule_tones": [
+   "f"
+  ]
+ },
+ {
+  "thai": "ครับ",
+  "english": "polite particle (male)",
+  "why": "cluster, dead syllable",
+  "g2p_ipa": "kh r a p̚ ˦˥",
+  "rule_syllables": [
+   "ครับ"
+  ],
+  "rule_tones": [
+   "h"
+  ]
+ },
+ {
+  "thai": "น้ำ",
+  "english": "water",
+  "why": "written short, spoken long",
+  "g2p_ipa": "n aː m ˦˥ .",
+  "rule_syllables": [
+   "น้ำ"
+  ],
+  "rule_tones": [
+   "h"
+  ]
+ },
+ {
+  "thai": "ไม้",
+  "english": "wood",
+  "why": "written short vowel, spoken long",
+  "g2p_ipa": "m aːj ˦˥",
+  "rule_syllables": [
+   "ไม้"
+  ],
+  "rule_tones": [
+   "h"
+  ]
+ },
+ {
+  "thai": "ได้",
+  "english": "can, get",
+  "why": "written short vowel, spoken long",
+  "g2p_ipa": "d aj ˥˩",
+  "rule_syllables": [
+   "ได้"
+  ],
+  "rule_tones": [
+   "f"
+  ]
+ },
+ {
+  "thai": "เขา",
+  "english": "he, she",
+  "why": "spelled rising, usually spoken high",
+  "g2p_ipa": "kh aw ˩˩˦",
+  "rule_syllables": [
+   "เขา"
+  ],
+  "rule_tones": [
+   "r"
+  ]
+ },
+ {
+  "thai": "ฉัน",
+  "english": "I (female)",
+  "why": "spelled rising, usually spoken high",
+  "g2p_ipa": "t͡ɕh a n ˩˩˦",
+  "rule_syllables": [
+   "ฉัน"
+  ],
+  "rule_tones": [
+   "r"
+  ]
+ },
+ {
+  "thai": "ก็",
+  "english": "also, then",
+  "why": "irregular vowel",
+  "g2p_ipa": "k ɔː ˥˩",
+  "rule_syllables": [
+   "ก็"
+  ],
+  "rule_tones": [
+   "l"
+  ]
+ },
+ {
+  "thai": "เป็น",
+  "english": "to be",
+  "why": "mai taikhu shortening",
+  "g2p_ipa": "p e n ˧",
+  "rule_syllables": [
+   "เป็น"
+  ],
+  "rule_tones": [
+   "m"
+  ]
+ },
+ {
+  "thai": "สามารถ",
+  "english": "able to",
+  "why": "silent ร",
+  "g2p_ipa": "s aː ˩˩˦ . m aː t̚ ˥˩",
+  "rule_syllables": [
+   "สา",
+   "มารถ"
+  ],
+  "rule_tones": [
+   "r",
+   "f"
+  ]
+ },
+ {
+  "thai": "ประเทศ",
+  "english": "country",
+  "why": "cluster, final ศ",
+  "g2p_ipa": "p r a ˨˩ . th eː t̚ ˥˩ . s a ˨˩ .",
+  "rule_syllables": [
+   "ประ",
+   "เทศ"
+  ],
+  "rule_tones": [
+   "l",
+   "f"
+  ]
+ },
+ {
+  "thai": "กรุงเทพ",
+  "english": "Bangkok",
+  "why": "cluster, final พ",
+  "g2p_ipa": "k r u ŋ ˧ . th eː p̚ ˥˩",
+  "rule_syllables": [
+   "กรุง",
+   "เทพ"
+  ],
+  "rule_tones": [
+   "m",
+   "f"
+  ]
+ },
+ {
+  "thai": "ทราย",
+  "english": "sand",
+  "why": "ทร read as s",
+  "g2p_ipa": "s aːj ˧",
+  "rule_syllables": [
+   "ทราย"
+  ],
+  "rule_tones": [
+   "m"
+  ]
+ },
+ {
+  "thai": "จริง",
+  "english": "true, really",
+  "why": "silent ร in cluster",
+  "g2p_ipa": "t͡ɕ i ŋ ˧",
+  "rule_syllables": [
+   "จริง"
+  ],
+  "rule_tones": [
+   "m"
+  ]
+ },
+ {
+  "thai": "อยู่",
+  "english": "to be at, live",
+  "why": "silent อ leading ย",
+  "g2p_ipa": "j uː ˨˩",
+  "rule_syllables": [
+   "อยู่"
+  ],
+  "rule_tones": [
+   "l"
+  ]
+ },
+ {
+  "thai": "หญิง",
+  "english": "woman",
+  "why": "silent ห leading ญ",
+  "g2p_ipa": "j i ŋ ˩˩˦",
+  "rule_syllables": [
+   "หญิง"
+  ],
+  "rule_tones": [
+   "r"
+  ]
+ },
+ {
+  "thai": "ข้าว",
+  "english": "rice",
+  "why": "falling, long vowel",
+  "g2p_ipa": "kh aw ˥˩",
+  "rule_syllables": [
+   "ข้าว"
+  ],
+  "rule_tones": [
+   "f"
+  ]
+ },
+ {
+  "thai": "ขาว",
+  "english": "white",
+  "why": "rising, long vowel; pair with ข้าว",
+  "g2p_ipa": "kh aːw ˩˩˦",
+  "rule_syllables": [
+   "ขาว"
+  ],
+  "rule_tones": [
+   "r"
+  ]
+ },
+ {
+  "thai": "เข้า",
+  "english": "to enter",
+  "why": "falling, short vowel; pair with ข้าว",
+  "g2p_ipa": "kh aw ˥˩",
+  "rule_syllables": [
+   "เข้า"
+  ],
+  "rule_tones": [
+   "f"
+  ]
+ },
+ {
+  "thai": "ผลไม้",
+  "english": "fruit",
+  "why": "linking vowel inserted",
+  "g2p_ipa": "ph o n ˩˩˦ . l a ˦˥ . m aːj ˦˥",
+  "rule_syllables": [
+   "ผล",
+   "ไม้"
+  ],
+  "rule_tones": [
+   "r",
+   "h"
+  ]
+ },
+ {
+  "thai": "ราชการ",
+  "english": "government service",
+  "why": "linking vowel inserted",
+  "g2p_ipa": "r aː t̚ ˥˩ . t͡ɕh a ˦˥ . k aː n ˧",
+  "rule_syllables": [
+   "ราช",
+   "การ"
+  ],
+  "rule_tones": [
+   "f",
+   "m"
+  ]
+ },
+ {
+  "thai": "มหาวิทยาลัย",
+  "english": "university",
+  "why": "long word, several hidden vowels",
+  "g2p_ipa": "m a ˦˥ . h aː ˩˩˦ . w i t̚ ˦˥ . th a ˦˥ . j aː ˧ . l aj ˧",
+  "rule_syllables": [
+   "มหา",
+   "วิทยา",
+   "ลัย"
+  ],
+  "rule_tones": [
+   "m",
+   "m",
+   "m"
+  ]
+ },
+ {
+  "thai": "ไหม",
+  "english": "question particle",
+  "why": "spelled rising, usually spoken high",
+  "g2p_ipa": "m aj ˩˩˦",
+  "rule_syllables": [
+   "ไหม"
+  ],
+  "rule_tones": [
+   "r"
+  ]
+ },
+ {
+  "thai": "เพราะ",
+  "english": "because",
+  "why": "cluster, short vowel",
+  "g2p_ipa": "ph r ɔʔ ˦˥",
+  "rule_syllables": [
+   "เพราะ"
+  ],
+  "rule_tones": [
+   "h"
+  ]
+ }
+]

@@ -87,6 +87,36 @@ outputs reach the box; the pipeline itself never does.
   laptop → box is an open task in `TASKS.md`; ask the droplet agent for the
   transport rather than inventing one.
 
+## Pipeline (laptop only)
+
+```bash
+python3 -m venv pipeline/.venv
+pipeline/.venv/bin/pip install -r pipeline/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+pipeline/.venv/bin/python pipeline/enrich.py          # words.json → words.enriched.json
+cd pipeline && .venv/bin/python -m pytest -q          # 78 tests, ~20 s
+cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no model
+```
+
+- `g2p.py` calls `pythainlp/thaig2p-v2.0` **directly, pinned by commit**.
+  PyThaiNLP's own `thaig2p_v2` engine is dead on transformers 5, which removed
+  the `text2text-generation` pipeline it uses. Unpinned, transformers 5 also
+  loaded weights from an unmerged safetensors PR without saying so. Move
+  `REVISION` only after the 30-word fixture passes on the new one.
+- `tests/test_fixture.py` holds 30 hard words whose pronunciation the owner
+  confirmed. It carries a positive control: with overrides removed, exactly
+  the 7 model-wrong words must fail. Never weaken that test to make a new
+  model pass; add overrides, and ask the owner about them.
+- `enrich.py` exits 1 while anything waits in `pronunciation-review.json`.
+  A word in review is **not** in `words.enriched.json`, so it never ships
+  doubtful.
+- The cross-check is blind to words spoken with a tone other than their
+  spelling (เขา, ฉัน, ไหม). Both the model and the rules read the spelling.
+  `SPOKEN_TONE_WORDS` in `pronounce.py` forces the known ones into review.
+  When the owner finds another, add it there and give it an override.
+- Romanisation follows **speech**, not spelling (owner, 2026-11-11). Vowel
+  length follows the **dictionary**, not casual speech: ข้าว is kâao, so it
+  stays distinct from เข้า kâo.
+
 ## Schema and migrations
 
 - Schema in `src/db/schema.ts`. After changing it, run `npm run db:generate`

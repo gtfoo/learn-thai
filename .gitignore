@@ -43,3 +43,10 @@ next-env.d.ts
 # state never lives in the tree; DATA_DIR points outside it
 /data/
 /release.tgz
+
+# laptop-side Python pipeline
+/pipeline/.venv/
+/pipeline/.env
+/pipeline/out/
+__pycache__/
+.pytest_cache/

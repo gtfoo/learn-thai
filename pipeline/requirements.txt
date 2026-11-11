@@ -1,0 +1,13 @@
+# Laptop-side pipeline. Never installed on the droplet.
+#   python3 -m venv pipeline/.venv
+#   pipeline/.venv/bin/pip install -r pipeline/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# The model revision is pinned in g2p.py, not here.
+pythainlp==5.4.0
+torch==2.15.0
+transformers==5.22.2
+tokenizers==0.23.3
+safetensors==0.8.0
+sentencepiece==0.2.3
+huggingface_hub==2.4.0
+numpy==2.5.4
+pytest==9.2.0

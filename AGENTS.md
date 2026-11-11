@@ -52,7 +52,16 @@ app session quietly fixing its own unit is exactly how those rows go stale.
 ## Content rules (from the build plan)
 
 - Curriculum and seed vocabulary live in `content/*.json`, never hardcoded.
-- Romanisation and tones come from PyThaiNLP, never from the LLM.
+- **Romanisation and tones come from the pipeline, never from the LLM.**
+  PyThaiNLP 5.4 has no Paiboon+, and its rule-based syllable splitter drops
+  hidden vowels (`สวัสดี` came out as `สวัส|ดี`, romanised "swatdi"). So: neural
+  G2P (`thaig2p_v2`) gives IPA with tones, and our own tested mapping turns
+  it into Paiboon+. PyThaiNLP's `tone_detector` cross-checks it. A
+  disagreement goes to `content/pronunciation-review.json` for the owner,
+  whose verdicts in `content/pronunciation-overrides.json` always win.
+- Segment Thai against **our own word list** (`custom_dict`), never the
+  default dictionary alone. The default merges compounds (`กินข้าว` came out as
+  one token), which would hide an unknown word inside a known-looking one.
 - Every generated sentence passes `pipeline/validate.py` before import.
 - Every sentence has a speaker from `content/characters.json`; particles
   (ครับ/ค่ะ), pronouns and TTS voice follow that speaker's gender.
@@ -77,6 +86,18 @@ outputs reach the box; the pipeline itself never does.
   Serve it from a route handler that reads `DATA_DIR`. How audio files travel
   laptop → box is an open task in `TASKS.md`; ask the droplet agent for the
   transport rather than inventing one.
+
+## Schema and migrations
+
+- Schema in `src/db/schema.ts`. After changing it, run `npm run db:generate`
+  and commit the new file in `drizzle/` with the change. **Never edit a
+  migration that has shipped:** the box records which ones it applied, by
+  hash, and will not re-run an edited one.
+- The server applies migrations at startup (`src/instrumentation.ts`), from
+  `drizzle/` at the release root. CI copies it in, and `deploy.sh` refuses a
+  bundle without it. A bundle missing it fails to start, and the box rolls back.
+- Content import must never write learning state (`status`, `cards`,
+  `reviews`). Those belong to the learner and survive every deploy.
 
 ## State lives outside the tree
 

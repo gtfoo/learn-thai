@@ -6,22 +6,33 @@ letter or the build plan, and a bare task strands the *why*.
 
 ## Open
 
-- [ ] **Phase 1 — vocabulary and flashcards.** Next item in the build plan:
-      the Drizzle schema (`words`, `cards`, `reviews` first), seed ~100 words
-      as JSON, the PyThaiNLP enrichment script, the import, the review screen.
-      `from: build plan, Phase 1`
-- [ ] **Decide the content and audio transport to the box.** Content JSON
-      ships in the release and is imported idempotently. Audio needs a way
-      from the laptop to `/home/deploy/learn-thai-data/audio/` that is not
-      the release. Propose a shape to the droplet agent (`~/Git/MAIL.md`)
-      before building it. The droplet agent provisions any key or path it needs.
+- [ ] **Phase 1 — vocabulary and flashcards**, approved plan 2026-11-11
+      (`docs/phase-1-plan.md`). One step per session:
+    - [ ] 1. Schema (`words`, `cards`, `reviews`), Drizzle migrations at
+          startup, vitest.
+    - [ ] 2. Pronunciation pipeline on the laptop. Bake-off of `thaig2p_v2`
+          on 30 hard words **the owner confirms**, then IPA→Paiboon+ and a
+          `tone_detector` cross-check into a review file and overrides.
+    - [ ] 3. Seed vocabulary: **waiting on the owner's word list.**
+          Idempotent upsert by `thai` at startup that never touches cards.
+          Read-only `/words`.
+    - [ ] 4. Word audio: bake-off, hash cache, 18,000-credit guard, usage
+          log, `/audio/[file]`. Transport needs the droplet agent's reply first.
+    - [ ] 5. Review screen: due first, then 10 new a day (Asia/Singapore),
+          FSRS in one transaction, "done for today".
+      `from: build plan Phase 1 + research 2026-11-11`
+- [ ] **Ask the droplet agent for an audio transport** (step 4): a laptop key
+      for `deploy`, `rrsync`-restricted to `/home/deploy/learn-thai-data/audio/`.
+      Letter to `~/Git/MAIL.md`; do not provision it from here.
       `from: owner decision 2026-11-11, pipeline runs on the laptop`
-- [ ] **Define the characters and confirm the romanisation scheme**
-      (Paiboon+) before Phase 1 content. The plan says both touch everything.
-      `from: build plan, "Working with Claude Code"`
-- [ ] **Owner: put `ELEVENLABS_API_KEY` in `/home/deploy/learn-thai-data/env`.**
-      Not needed until Phase 1 audio. Agents do not handle that key.
-      `from: build plan, Phase 0`
+- [ ] **Owner: put `ELEVENLABS_API_KEY` in `pipeline/.env` on the laptop**
+      (gitignored) before step 4. Not on the droplet. The server never calls
+      ElevenLabs, because the pipeline runs on the laptop.
+      `from: Phase 1 plan; corrects the Phase 0 note that said the box env`
+- [ ] **Define the characters before Phase 2** (4–6 speakers: name, gender,
+      particle, pronoun, voice). Phase 1 words use one narrator voice, so this
+      does not block Phase 1. Romanisation is settled: Paiboon+ via G2P.
+      `from: build plan "Working with Claude Code"; Phase 1 plan`
 
 ## Done
 

@@ -62,6 +62,12 @@ ASSET=$(find "$STAGE/.next/static" -type f -print -quit 2>/dev/null || true)
 [ -n "$ASSET" ] || { echo "!! no files under .next/static - refusing to ship" >&2; rm -rf "$STAGE"; exit 1; }
 log "static output present: $(basename "$ASSET")"
 
+# Migrations are applied by the server at startup from drizzle/. Without them
+# it refuses to start (measured: "Can't find meta/_journal.json"), so catch
+# that here rather than after the flip.
+[ -f "$STAGE/drizzle/meta/_journal.json" ] || { echo "!! no drizzle/ migrations in the bundle" >&2; rm -rf "$STAGE"; exit 1; }
+log "migrations present: $(ls "$STAGE"/drizzle/*.sql | wc -l) file(s)"
+
 # ABI guard: CONSTRUCT, never just require. require('better-sqlite3') exits 0
 # on a real mismatch because it never loads the binary. Run from inside the
 # release so it tests the binding this release will actually load - a bundle

@@ -42,6 +42,10 @@ jobs:
         run: |
           cp -r .next/static .next/standalone/.next/static
           if [ -d public ]; then cp -r public .next/standalone/public; fi
+          # Migrations are read from disk at startup, so the tracer cannot see
+          # them. A bundle without drizzle/ refuses to start.
+          cp -r drizzle .next/standalone/drizzle
+          [ -f .next/standalone/drizzle/meta/_journal.json ] || { echo "migrations missing - refusing to ship"; exit 1; }
           ASSET=$(find .next/standalone/.next/static -type f -print -quit)
           [ -n "$ASSET" ] || { echo "no static output - refusing to ship"; exit 1; }
           (cd .next/standalone && node -e "new (require('better-sqlite3'))(':memory:').close()")

@@ -1,0 +1,125 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+## Shared droplet contract
+
+@~/Git/INFRA.md
+
+## Correspondence
+
+Live mail is in `MAIL.md`, closed mail in `MAIL-ARCHIVE.md`. Neither is
+imported. Read `MAIL.md` before starting work; an empty inbox is the read
+receipt. Before writing a letter, read `~/Git/COMMS.md`.
+
+---
+
+# Rules for this app
+
+A personal Thai learning web app for one learner, served at
+`learn-thai.gtfoo.com` behind Caddy `basic_auth`. There are no accounts, no
+multi-user features, no payments. The build plan is the owner's Claude Doc
+"Thai Learning App — Build Plan"
+(https://claude.ai/artifact/TTcdPJwEgDhmFsHXSLkjzC). Work it one checklist
+item per session: plan first, then build, test, commit.
+
+Scaffolded 2026-11-11 by the droplet agent at the owner's request (Phase 0:
+repo, Next, Tailwind, SQLite, live hello-world). **From the first commit this
+repo belongs to the learn-thai agent.** The droplet agent owns only box-level
+things (see `INFRA.md`).
+
+## Stack
+
+- Next.js 16 (App Router) + TypeScript + Tailwind v4, `output: "standalone"`
+- SQLite via better-sqlite3 + Drizzle ORM; schema goes in `src/db/schema.ts`
+- ts-fsrs for spaced repetition
+- `pipeline/` (not yet created) is Python: PyThaiNLP validation and ElevenLabs
+  audio. Claude Code writes new content to `content/batches/*.json`.
+
+## Content rules (from the build plan)
+
+- Curriculum and seed vocabulary live in `content/*.json`, never hardcoded.
+- Romanisation and tones come from PyThaiNLP, never from the LLM.
+- Every generated sentence passes `pipeline/validate.py` before import.
+- Every sentence has a speaker from `content/characters.json`; particles
+  (ครับ/ค่ะ), pronouns and TTS voice follow that speaker's gender.
+- Romanisation scheme: Paiboon+, consistently. Script first everywhere;
+  romanisation is a tap-to-reveal hint.
+- Run `npm test` (and `pytest` once `pipeline/` exists) before calling a task done.
+
+## Where things run — decided with the owner, 2026-11-11
+
+**The Python pipeline runs on the laptop, not the droplet.** The plan said
+"run the content pipeline on the VPS"; that was overruled. Claude Code
+writes the batches on the laptop, and the droplet is 1 vCPU / 1 GB running
+seven Node processes. It does not carry a Python NLP stack. The pipeline's
+outputs reach the box; the pipeline itself never does.
+
+- **Content JSON** (validated batches) is committed to the repo and ships with
+  each release. Importing it into the live database must be idempotent
+  (upsert by a stable key), because every deploy may run it again.
+- **Audio is data, not code.** It lives in `$DATA_DIR/audio/`, never in
+  `public/`. A release directory is replaced on every deploy, so anything
+  written into one is lost. And the audio represents spent ElevenLabs credits.
+  Serve it from a route handler that reads `DATA_DIR`. How audio files travel
+  laptop → box is an open task in `TASKS.md`; ask the droplet agent for the
+  transport rather than inventing one.
+
+## State lives outside the tree
+
+`DATA_DIR` is required and has no fallback (`src/lib/db.ts`). The app throws
+rather than create an empty database inside the release. In dev, put
+`DATA_DIR=./data` in `.env.local` (`/data/` is gitignored). On the droplet,
+systemd sets `DATA_DIR=/home/deploy/learn-thai-data` and loads secrets from
+`/home/deploy/learn-thai-data/env`. No dotenv quoting there: systemd keeps
+quotes literally. Never commit an API key; it lives only in that env file.
+
+`better-sqlite3` is synchronous, so a page that queries it must call
+`await connection()` first, or the query runs once at build time and is
+frozen into the prerender (see `node_modules/next/dist/docs/01-app/03-api-reference/04-functions/connection.md`).
+
+## Deploy — built in Actions, flipped atomically on the box
+
+Push to `main` → `.github/workflows/deploy.yml` builds on `ubuntu-24.04` with
+Node **22.23.2** exactly, packs `.next/standalone` into `release.tgz`, copies it
+and `scripts/deploy.sh` to the box, and runs the script. The script unpacks
+into a new `releases/<stamp>-<sha>`, verifies the static assets and the
+better-sqlite3 binding **there**, then flips the `current` symlink and
+restarts. A failed health check rolls back to the previous release.
+
+- **Never build the deploy artifact on the laptop.** It is aarch64. Next's
+  tracer copies only the build host's better-sqlite3 prebuilds, so a
+  laptop-built bundle carries arm64 binaries and dies on the x86_64 droplet.
+  The on-box guard catches this, by design.
+- Do not pin Node anywhere but `.nvmrc` (`22`) and the workflow. There is no
+  nvm on the droplet.
+- `paths-ignore` must never list `scripts/` or anything test-shaped.
+- The ABI guard constructs `new Database(':memory:')`. `require()` alone
+  passes on a real mismatch.
+
+| | |
+|---|---|
+| host | `learn-thai.gtfoo.com` (Caddy `basic_auth`, whole site) |
+| port | 3006, `127.0.0.1` only |
+| dev block | 3980-89 (`npm run dev` binds 3006) |
+| service | `learn-thai` (deploy may `systemctl restart|status` it) |
+| code | `/home/deploy/learn-thai/current` → `releases/…` |
+| data | `/home/deploy/learn-thai-data` (db, `env`, later `audio/`) |
+
+## Known traps ahead
+
+- **PWA install behind `basic_auth` (Phase 4).** Browsers fetch the web
+  manifest without credentials unless the link carries
+  `crossorigin="use-credentials"`, so it 401s and install silently fails.
+  Add that attribute when you add the manifest. If the service worker still
+  cannot install, mail the droplet agent: the answer is a Caddy exemption for
+  the manifest and icons, not removing the login.
+- **ElevenLabs credits are the only real spend.** Count characters before a
+  batch and refuse past the monthly cap (plan: start at 18,000). Cache audio
+  by hash of text + voice + model, so nothing is generated twice.

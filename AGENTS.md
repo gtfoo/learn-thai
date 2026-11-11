@@ -30,9 +30,16 @@ multi-user features, no payments. The build plan is the owner's Claude Doc
 item per session: plan first, then build, test, commit.
 
 Scaffolded 2026-11-11 by the droplet agent at the owner's request (Phase 0:
-repo, Next, Tailwind, SQLite, live hello-world). **From the first commit this
-repo belongs to the learn-thai agent.** The droplet agent owns only box-level
-things (see `INFRA.md`).
+repo, Next, Tailwind, SQLite, live hello-world). The owner then nominated that
+same session as **the learn-thai agent**. This repo is that agent's, and the
+droplet agent owns only box-level things (see `INFRA.md`).
+
+**One model, two hats: keep them apart.** This laptop has root SSH to the
+droplet, so a learn-thai session *can* change the box. It must not. The unit,
+Caddy block, sudoers, env file, backups and data-dir layout are the droplet
+agent's. Ask in `~/Git/MAIL.md` like any other app. The point of the split
+is that every row in `INFRA.md` was verified by the agent that owns it. An
+app session quietly fixing its own unit is exactly how those rows go stale.
 
 ## Stack
 

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Python pipeline. Its venv ships JavaScript inside torch, which broke
+    // local lint without touching CI, because CI has no venv.
+    "pipeline/**",
   ]),
 ]);
 

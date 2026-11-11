@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Noto_Sans_Thai } from "next/font/google";
+import { Geist, Noto_Sans_Thai_Looped } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-// Geist has no Thai glyphs. Script comes first everywhere in this app, so the
-// Thai face is not optional.
-const notoThai = Noto_Sans_Thai({ variable: "--font-thai", subsets: ["thai"] });
+// Geist has no Thai glyphs, and script comes first everywhere in this app.
+// LOOPED, deliberately: loopless faces (Noto Sans Thai, most UI fonts) drop the
+// head loops that tell ถ from ภ and ข from ช, which is what a learner most
+// needs to see. Owner's call, 2026-11-11. Do not swap in a loopless face.
+const notoThai = Noto_Sans_Thai_Looped({ variable: "--font-thai", subsets: ["thai"] });
 
 export const metadata: Metadata = {
   title: "Learn Thai",

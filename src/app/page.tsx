@@ -4,7 +4,7 @@ export default function Home() {
       <h1 lang="th" className="font-[family-name:var(--font-thai)] text-5xl font-semibold">
         สวัสดีครับ
       </h1>
-      <p className="text-lg text-zinc-600 dark:text-zinc-400">Learn Thai — Phase 0. Reviews arrive in Phase 1.</p>
+      <p className="text-lg text-zinc-600 dark:text-zinc-400">Learn Thai — Phase 1 in progress. Your words appear here once the seed list is in; daily reviews follow.</p>
     </main>
   );
 }

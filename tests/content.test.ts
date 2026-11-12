@@ -69,8 +69,15 @@ test("a word dropped from the content is kept, with its card", () => {
   expect(card("ข้าว")).toBeTruthy();
 });
 
+test("a manifest entry whose file is not on disk gets no audio", () => {
+  content.importWords(content.CONTENT_WORDS, new Date(), { กิน: "d".repeat(64) + ".mp3" });
+  expect(raw().prepare("select audio_file from words where thai = 'กิน'").get()).toEqual({ audio_file: null });
+});
+
 test("audio files come from the manifest and are a content field", () => {
   const file = "c".repeat(64) + ".mp3";
+  fs.mkdirSync(path.join(dir, "audio"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "audio", file), "ID3");
   content.importWords(content.CONTENT_WORDS, new Date(), { กิน: file });
   expect(raw().prepare("select audio_file from words where thai = 'กิน'").get()).toEqual({ audio_file: file });
   content.importWords(content.CONTENT_WORDS, new Date(), {});

@@ -1,4 +1,6 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
+import fs from "node:fs";
+import path from "node:path";
 import { createEmptyCard } from "ts-fsrs";
 import audioManifest from "../../content/audio-manifest.json";
 import enriched from "../../content/words.enriched.json";
@@ -29,11 +31,22 @@ export const AUDIO_MANIFEST = audioManifest as Record<string, string>;
 
 export type ImportResult = { words: number; inserted: number; cardsCreated: number };
 
+// A word gets its audio only if the file is actually on disk. The manifest
+// says what was generated on the laptop; the files reach the box separately
+// (pipeline/push-audio.sh), and until they do, a player would only 404.
+// Checked at every start, so pushed files appear on the next restart or deploy.
+function presentAudio(manifest: Record<string, string>, dir: string | undefined): Record<string, string> {
+  if (!dir) return {};
+  return Object.fromEntries(Object.entries(manifest).filter(([, f]) => fs.existsSync(path.join(dir, f))));
+}
+
 export function importWords(
   entries: ContentWord[] = CONTENT_WORDS,
   now: Date = new Date(),
-  audio: Record<string, string> = AUDIO_MANIFEST,
+  manifest: Record<string, string> = AUDIO_MANIFEST,
+  audioDir: string | undefined = process.env.DATA_DIR && path.join(process.env.DATA_DIR, "audio"),
 ): ImportResult {
+  const audio = presentAudio(manifest, audioDir);
   const d = db();
   return d.transaction((tx) => {
     const before = tx.select({ n: sql<number>`count(*)` }).from(words).get()?.n ?? 0;

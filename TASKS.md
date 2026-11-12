@@ -20,11 +20,15 @@ letter or the build plan, and a bare task strands the *why*.
           corpus). All 100 enriched and Wiktionary-verified. Imported at
           startup by `src/lib/content.ts` (idempotent, never writes learning
           state, never deletes); read-only `/words`.
-    - [ ] 4. Word audio. **Built 2026-11-12, not yet run:** `pipeline/audio.py`
+    - [ ] 4. Word audio. **Built 2026-11-12:** `pipeline/audio.py`
           (hash cache, 18,000-character monthly guard, usage log, manifest),
-          `/audio/[file]` from DATA_DIR, a player on `/words`. Waiting on:
-          the owner's ElevenLabs key + voice + model in `pipeline/.env`, and
-          the upload route (letter to the droplet agent, 2026-11-12).
+          `/audio/[file]` from DATA_DIR, a player on `/words`. **Generated
+          2026-11-12:** all 100 words in `eleven_v4_turbo` (owner: the cheaper
+          model; the blind bake-off sounded the same to them), 416 of 18,000
+          characters this month. Files are on the laptop in
+          `pipeline/out/audio/`. Waiting on: getting them to the box (upload
+          key on hold by the owner). The app attaches audio only once a file
+          is present, so nothing breaks meanwhile.
     - [x] 5. Review screen. **Built 2026-11-12:** `/` is today's session,
           due first then 10 new a day (Asia/Singapore, `NEW_PER_DAY` and
           `LEARNER_TZ` env), FSRS + review log + status in one transaction,

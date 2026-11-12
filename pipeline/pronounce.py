@@ -6,15 +6,28 @@ Order of authority:
 PyThaiNLP's rule-based detector is never an authority. It is a cross-check
 that decides whether a model result goes to the owner for review.
 
-What the cross-check can and cannot see (measured on the 30-word fixture,
-2026-11-11): the rule-based splitter merges hidden-vowel words into one
-syllable (ตลาด, ถนน, สบาย…), so it only compares syllable by syllable when
-both sides agree on the count. A count mismatch is itself sent to review. Its
-vowel length caught both of the model's casual shortenings (ข้าว, ได้). It
-CANNOT catch a word spoken with a different tone from its spelling (เขา,
-ฉัน, ไหม): it reads the spelling, as the model does, so both agree and both
-are wrong. Those need an override, and SPOKEN_TONE_WORDS below lists the
-common ones so a new one is flagged instead of trusted.
+What the cross-check looks at, and why only these. Measured 2026-11-11 on
+117 words with known answers: the 30-word fixture plus the 100-word seed
+draft. The first design compared rule-based tone and vowel length per
+syllable. It sent 37 of 100 words to review, 31 of them false: PyThaiNLP's
+syllable_length calls ไ/ใ/ำ and short closed syllables "long", and its tone
+follows the wrong length. Its tone check caught zero real errors in 130
+words. A review queue that is mostly noise trains its reader to approve
+everything, so both were dropped. What remains, each one earning its place:
+
+  - syllable count vs the rule splitter: caught ประเทศ, สบาย, คุณ,
+    เมื่อไหร่, เท่าไหร่. Costs a false alarm on hidden-vowel words (ตลาด,
+    ถนน, สวัสดี…), where the rules undercount. Accepted: 8 of 117.
+  - every consonant the model outputs must come from a letter in the word:
+    caught ใช่ read as "dâi" and the "-sǎa" garbage in เมื่อไหร่.
+  - a syllable written with า (not as part of เ-า / เ-าะ) must be long:
+    caught ข้าว's casual shortening.
+  - no tone at all: the converter refuses it (เอา, จะ), and enrich.py routes
+    the refusal to review.
+
+What it CANNOT catch is a word spoken with a different tone from its
+spelling (เขา, ฉัน, ไหม). The model reads the spelling. SPOKEN_TONE_WORDS
+below forces the known ones into review.
 """
 from __future__ import annotations
 
@@ -27,13 +40,44 @@ from paiboon import Syllable, syllables
 ROOT = Path(__file__).resolve().parent.parent
 OVERRIDES = ROOT / "content" / "pronunciation-overrides.json"
 
-RULE_TONE = {"l": "low", "m": "mid", "h": "high", "r": "rising", "f": "falling"}
 MID = set("กจฎฏดตบปอ")
 HIGH = set("ขฃฉฐถผฝศษสห")
 THAI_CONSONANTS = {chr(c) for c in range(0x0E01, 0x0E2F)}
 # Spelled one way, spoken another, and invisible to both the model and the
 # rules. Any of these without an override goes to review.
 SPOKEN_TONE_WORDS = {"เขา", "ฉัน", "ไหม", "ดิฉัน"}
+
+# Which model consonants each Thai letter can produce, as onset or coda.
+_SOUNDS: dict[str, set[str]] = {}
+for _letters, _snd in [
+    ("ก", "k"), ("ขฃคฅฆ", "kh"), ("ง", "ŋ"), ("จ", "t͡ɕ"), ("ฉชฌ", "t͡ɕh"), ("ซศษส", "s"),
+    ("ญย", "j"), ("ฎด", "d"), ("ฏต", "t"), ("ฐฑฒถทธ", "th"), ("ณน", "n"), ("บ", "b"), ("ป", "p"),
+    ("ผพภ", "ph"), ("ฝฟ", "f"), ("ม", "m"), ("ร", "r"), ("ลฬ", "l"), ("ว", "w"), ("หฮ", "h"), ("อ", "ʔ"),
+]:
+    for _c in _letters:
+        _SOUNDS.setdefault(_c, set()).add(_snd)
+# Codas, which sound different from the same letter as an onset.
+_CODA_FROM = {
+    "k̚": "กขคฆ", "t̚": "จชซฎฏฐฑฒดตถทธศษส", "p̚": "บปพฟภ",
+    "n": "ณนญรลฬ",  # ร ล ญ ฬ end a syllable as n (อาหาร, ผลไม้)
+    "m": "มำ",      # ำ is a vowel with an m in it (ทำ, น้ำ)
+}
+TONE_START = ("˧", "˨", "˥", "˦", "˩")
+VOWEL_START = set("aeiouɛɔəɯɤ")
+
+
+def foreign_consonants(thai: str, ipa: str) -> list[str]:
+    """Model consonants that no letter in the word can produce."""
+    allowed = {"ʔ", "j", "w"} | {s for c in thai for s in _SOUNDS.get(c, ())}
+    if "ทร" in thai:
+        allowed.add("s")  # ทราย, ทราบ
+    allowed |= {coda for coda, letters in _CODA_FROM.items() if any(c in thai for c in letters)}
+    return [t for t in ipa.replace(".", " ").split() if t[:1] not in VOWEL_START and not t.startswith(TONE_START) and t not in allowed]
+
+
+def _written_long_aa(thai_syllable: str) -> bool:
+    # า spells long aa, except inside เ-า and เ-าะ, which are short (เข้า, เพราะ).
+    return "า" in thai_syllable and not thai_syllable.startswith("เ")
 
 
 @dataclass
@@ -62,18 +106,17 @@ def _live(ipa_syllable: str, syl: Syllable) -> bool:
     phones = ipa_syllable.split()[:-1]
     if phones and phones[-1] in ("k̚", "t̚", "p̚"):
         return False
-    vowel_has_glide = any(p[:1] in "aeiouɛɔəɯ" and p[-1:] in "jw" for p in phones)
-    last_is_vowel = phones and phones[-1][:1] in "aeiouɛɔəɯ"
+    vowel_has_glide = any(p[:1] in "aeiouɛɔəɯɤ" and p[-1:] in "jw" for p in phones)
+    last_is_vowel = phones and phones[-1][:1] in "aeiouɛɔəɯɤ"
     if last_is_vowel and not vowel_has_glide:
         return syl.long  # an open syllable is live only with a long vowel
     return True
 
 
-def _rule_syllables(thai: str) -> list[tuple[str, str, str]]:
+def _rule_syllables(thai: str) -> list[str]:
     from pythainlp.tokenize import syllable_tokenize
-    from pythainlp.util import syllable_length, tone_detector
 
-    return [(s, RULE_TONE.get(tone_detector(s), ""), syllable_length(s)) for s in syllable_tokenize(thai, engine="dict")]
+    return syllable_tokenize(thai, engine="dict")
 
 
 def pronounce(thai: str, overrides: dict[str, str] | None = None, model=None) -> Pronunciation:
@@ -93,7 +136,7 @@ def pronounce(thai: str, overrides: dict[str, str] | None = None, model=None) ->
 
     out = []
     for i, (g, s) in enumerate(zip(ipa_groups, sylls)):
-        thai_syl = rule[i][0] if aligned else None
+        thai_syl = rule[i] if aligned else None
         out.append({
             "thai": thai_syl,
             "paiboon": s.paiboon,
@@ -105,13 +148,14 @@ def pronounce(thai: str, overrides: dict[str, str] | None = None, model=None) ->
 
     if source == "model":
         if not aligned:
-            review.append(f"syllable count: model {len(sylls)}, rules {len(rule)} ({'|'.join(r[0] for r in rule)})")
-        else:
-            for i, (s, (rs, rtone, rlen)) in enumerate(zip(sylls, rule)):
-                if rtone and rtone != s.tone:
-                    review.append(f"syllable {i + 1} {rs}: model tone {s.tone}, rules {rtone}")
-                if rlen in ("long", "short") and (rlen == "long") != s.long:
-                    review.append(f"syllable {i + 1} {rs}: model {'long' if s.long else 'short'} vowel, rules {rlen}")
+            review.append(f"syllable count: model {len(sylls)}, rules {len(rule)} ({'|'.join(rule)})")
+        foreign = foreign_consonants(thai, ipa)
+        if foreign:
+            review.append(f"model consonant(s) {foreign} come from no letter in the word")
+        if aligned:
+            for i, (s, rs) in enumerate(zip(sylls, rule)):
+                if _written_long_aa(rs) and not s.long:
+                    review.append(f"syllable {i + 1} {rs}: written า but model short vowel")
         if thai in SPOKEN_TONE_WORDS:
             review.append("spoken tone differs from spelling; needs an override")
 

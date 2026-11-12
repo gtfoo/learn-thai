@@ -1,35 +1,155 @@
 {
-  "_about": "Thirty deliberately hard words with the pronunciation the owner confirmed on 2026-11-11. model_correct records whether thaig2p-v2.0 alone got it right, before any override.",
-  "words": [
-    {"thai": "สวัสดี", "paiboon": "sà-wàt-dii", "model_correct": true},
-    {"thai": "ตลาด", "paiboon": "dtà-làat", "model_correct": true},
-    {"thai": "สบาย", "paiboon": "sà-baai", "model_correct": false},
-    {"thai": "ถนน", "paiboon": "tà-nǒn", "model_correct": true},
-    {"thai": "ขนม", "paiboon": "kà-nǒm", "model_correct": true},
-    {"thai": "อร่อย", "paiboon": "à-rɔ̀i", "model_correct": true},
-    {"thai": "ค่ะ", "paiboon": "kâ", "model_correct": true},
-    {"thai": "ครับ", "paiboon": "kráp", "model_correct": true},
-    {"thai": "น้ำ", "paiboon": "náam", "model_correct": true},
-    {"thai": "ไม้", "paiboon": "máai", "model_correct": true},
-    {"thai": "ได้", "paiboon": "dâai", "model_correct": false},
-    {"thai": "เขา", "paiboon": "káo", "model_correct": false},
-    {"thai": "ฉัน", "paiboon": "chán", "model_correct": false},
-    {"thai": "ก็", "paiboon": "gɔ̂ɔ", "model_correct": true},
-    {"thai": "เป็น", "paiboon": "bpen", "model_correct": true},
-    {"thai": "สามารถ", "paiboon": "sǎa-mâat", "model_correct": true},
-    {"thai": "ประเทศ", "paiboon": "bprà-têet", "model_correct": false},
-    {"thai": "กรุงเทพ", "paiboon": "grung-têep", "model_correct": true},
-    {"thai": "ทราย", "paiboon": "saai", "model_correct": true},
-    {"thai": "จริง", "paiboon": "jing", "model_correct": true},
-    {"thai": "อยู่", "paiboon": "yùu", "model_correct": true},
-    {"thai": "หญิง", "paiboon": "yǐng", "model_correct": true},
-    {"thai": "ข้าว", "paiboon": "kâao", "model_correct": false},
-    {"thai": "ขาว", "paiboon": "kǎao", "model_correct": true},
-    {"thai": "เข้า", "paiboon": "kâo", "model_correct": true},
-    {"thai": "ผลไม้", "paiboon": "pǒn-lá-máai", "model_correct": true},
-    {"thai": "ราชการ", "paiboon": "râat-chá-gaan", "model_correct": true},
-    {"thai": "มหาวิทยาลัย", "paiboon": "má-hǎa-wít-tá-yaa-lai", "model_correct": true},
-    {"thai": "ไหม", "paiboon": "mái", "model_correct": false},
-    {"thai": "เพราะ", "paiboon": "prɔ́", "model_correct": true}
-  ]
+ "_about": "Thirty deliberately hard words. The agent drafted these pronunciations and the owner approved them on 2026-11-11. The owner is the learner, so that approval was trust, not verification. On 2026-11-12 all 30 were checked against Wiktionary's Paiboon rows and all 30 agree (tests/test_wiktionary.py). model_correct records whether thaig2p-v2.0 alone got it right.",
+ "words": [
+  {
+   "thai": "สวัสดี",
+   "paiboon": "sà-wàt-dii",
+   "model_correct": true
+  },
+  {
+   "thai": "ตลาด",
+   "paiboon": "dtà-làat",
+   "model_correct": true
+  },
+  {
+   "thai": "สบาย",
+   "paiboon": "sà-baai",
+   "model_correct": false
+  },
+  {
+   "thai": "ถนน",
+   "paiboon": "tà-nǒn",
+   "model_correct": true
+  },
+  {
+   "thai": "ขนม",
+   "paiboon": "kà-nǒm",
+   "model_correct": true
+  },
+  {
+   "thai": "อร่อย",
+   "paiboon": "à-rɔ̀i",
+   "model_correct": true
+  },
+  {
+   "thai": "ค่ะ",
+   "paiboon": "kâ",
+   "model_correct": true
+  },
+  {
+   "thai": "ครับ",
+   "paiboon": "kráp",
+   "model_correct": true
+  },
+  {
+   "thai": "น้ำ",
+   "paiboon": "náam",
+   "model_correct": true
+  },
+  {
+   "thai": "ไม้",
+   "paiboon": "máai",
+   "model_correct": true
+  },
+  {
+   "thai": "ได้",
+   "paiboon": "dâai",
+   "model_correct": false
+  },
+  {
+   "thai": "เขา",
+   "paiboon": "káo",
+   "model_correct": false
+  },
+  {
+   "thai": "ฉัน",
+   "paiboon": "chán",
+   "model_correct": false
+  },
+  {
+   "thai": "ก็",
+   "paiboon": "gɔ̂ɔ",
+   "model_correct": true
+  },
+  {
+   "thai": "เป็น",
+   "paiboon": "bpen",
+   "model_correct": true
+  },
+  {
+   "thai": "สามารถ",
+   "paiboon": "sǎa-mâat",
+   "model_correct": true
+  },
+  {
+   "thai": "ประเทศ",
+   "paiboon": "bprà-têet",
+   "model_correct": false
+  },
+  {
+   "thai": "กรุงเทพ",
+   "paiboon": "grung-têep",
+   "model_correct": true
+  },
+  {
+   "thai": "ทราย",
+   "paiboon": "saai",
+   "model_correct": true
+  },
+  {
+   "thai": "จริง",
+   "paiboon": "jing",
+   "model_correct": true
+  },
+  {
+   "thai": "อยู่",
+   "paiboon": "yùu",
+   "model_correct": true
+  },
+  {
+   "thai": "หญิง",
+   "paiboon": "yǐng",
+   "model_correct": true
+  },
+  {
+   "thai": "ข้าว",
+   "paiboon": "kâao",
+   "model_correct": false
+  },
+  {
+   "thai": "ขาว",
+   "paiboon": "kǎao",
+   "model_correct": true
+  },
+  {
+   "thai": "เข้า",
+   "paiboon": "kâo",
+   "model_correct": true
+  },
+  {
+   "thai": "ผลไม้",
+   "paiboon": "pǒn-lá-máai",
+   "model_correct": true
+  },
+  {
+   "thai": "ราชการ",
+   "paiboon": "râat-chá-gaan",
+   "model_correct": true
+  },
+  {
+   "thai": "มหาวิทยาลัย",
+   "paiboon": "má-hǎa-wít-tá-yaa-lai",
+   "model_correct": true
+  },
+  {
+   "thai": "ไหม",
+   "paiboon": "mái",
+   "model_correct": false
+  },
+  {
+   "thai": "เพราะ",
+   "paiboon": "prɔ́",
+   "model_correct": true
+  }
+ ]
 }

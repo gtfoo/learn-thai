@@ -1,0 +1,902 @@
+[
+ {
+  "thai": "สวัสดี",
+  "english": "hello, goodbye",
+  "tags": [
+   "greetings"
+  ],
+  "ttc_rank": 1087,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ขอบคุณ",
+  "english": "thank you",
+  "tags": [
+   "greetings"
+  ],
+  "ttc_rank": 1034,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ขอโทษ",
+  "english": "sorry, excuse me",
+  "tags": [
+   "greetings"
+  ],
+  "ttc_rank": 1584,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ไม่เป็นไร",
+  "english": "never mind, no problem",
+  "tags": [
+   "greetings"
+  ],
+  "ttc_rank": null,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ครับ",
+  "english": "polite particle, male speaker",
+  "tags": [
+   "greetings"
+  ],
+  "ttc_rank": 218,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ค่ะ",
+  "english": "polite particle, female speaker (statements)",
+  "tags": [
+   "greetings"
+  ],
+  "ttc_rank": 350,
+  "on_learner_list": true
+ },
+ {
+  "thai": "คะ",
+  "english": "polite particle, female speaker (questions)",
+  "tags": [
+   "greetings"
+  ],
+  "ttc_rank": 315,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ผม",
+  "english": "I (male speaker)",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 87,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ฉัน",
+  "english": "I (female speaker, or informal)",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 34,
+  "on_learner_list": true
+ },
+ {
+  "thai": "คุณ",
+  "english": "you",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 181,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เขา",
+  "english": "he, she, they",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 22,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เรา",
+  "english": "we",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 31,
+  "on_learner_list": true
+ },
+ {
+  "thai": "คน",
+  "english": "person; classifier for people",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 19,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เพื่อน",
+  "english": "friend",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 187,
+  "on_learner_list": true
+ },
+ {
+  "thai": "พ่อ",
+  "english": "father",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 68,
+  "on_learner_list": false
+ },
+ {
+  "thai": "แม่",
+  "english": "mother",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 42,
+  "on_learner_list": false
+ },
+ {
+  "thai": "พี่",
+  "english": "older sibling",
+  "tags": [
+   "people"
+  ],
+  "ttc_rank": 216,
+  "on_learner_list": false
+ },
+ {
+  "thai": "อะไร",
+  "english": "what",
+  "tags": [
+   "questions"
+  ],
+  "ttc_rank": 71,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ใคร",
+  "english": "who",
+  "tags": [
+   "questions"
+  ],
+  "ttc_rank": 111,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ที่ไหน",
+  "english": "where",
+  "tags": [
+   "questions"
+  ],
+  "ttc_rank": 576,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เมื่อไหร่",
+  "english": "when",
+  "tags": [
+   "questions"
+  ],
+  "ttc_rank": 2796,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ทำไม",
+  "english": "why",
+  "tags": [
+   "questions"
+  ],
+  "ttc_rank": 252,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ยังไง",
+  "english": "how",
+  "tags": [
+   "questions"
+  ],
+  "ttc_rank": 787,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เท่าไหร่",
+  "english": "how much, how many",
+  "tags": [
+   "questions"
+  ],
+  "ttc_rank": 2048,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ไหม",
+  "english": "yes/no question particle",
+  "tags": [
+   "questions"
+  ],
+  "ttc_rank": 226,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เป็น",
+  "english": "to be (something)",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 3,
+  "on_learner_list": true
+ },
+ {
+  "thai": "มี",
+  "english": "to have; there is",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 7,
+  "on_learner_list": true
+ },
+ {
+  "thai": "อยู่",
+  "english": "to be at, to live, to stay",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 18,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ไป",
+  "english": "to go",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 4,
+  "on_learner_list": true
+ },
+ {
+  "thai": "มา",
+  "english": "to come",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 11,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ได้",
+  "english": "can; to get",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 8,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ทำ",
+  "english": "to do, to make",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 33,
+  "on_learner_list": true
+ },
+ {
+  "thai": "กิน",
+  "english": "to eat",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 85,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ดื่ม",
+  "english": "to drink",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 743,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ชอบ",
+  "english": "to like",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 157,
+  "on_learner_list": true
+ },
+ {
+  "thai": "อยาก",
+  "english": "to want to",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 158,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เอา",
+  "english": "to want, to take",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 66,
+  "on_learner_list": true
+ },
+ {
+  "thai": "รู้",
+  "english": "to know",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 63,
+  "on_learner_list": false
+ },
+ {
+  "thai": "เข้าใจ",
+  "english": "to understand",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 170,
+  "on_learner_list": true
+ },
+ {
+  "thai": "พูด",
+  "english": "to speak",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 51,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ฟัง",
+  "english": "to listen",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 101,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ดู",
+  "english": "to look, to watch",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 62,
+  "on_learner_list": true
+ },
+ {
+  "thai": "อ่าน",
+  "english": "to read",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 79,
+  "on_learner_list": false
+ },
+ {
+  "thai": "เขียน",
+  "english": "to write",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 137,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ช่วย",
+  "english": "to help",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 90,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ขอ",
+  "english": "to ask for",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 126,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ซื้อ",
+  "english": "to buy",
+  "tags": [
+   "verbs"
+  ],
+  "ttc_rank": 253,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ไม่",
+  "english": "not",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 6,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ใช่",
+  "english": "yes, that's right",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 206,
+  "on_learner_list": true
+ },
+ {
+  "thai": "แล้ว",
+  "english": "already; and then",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 16,
+  "on_learner_list": true
+ },
+ {
+  "thai": "จะ",
+  "english": "will (future)",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 2,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ก็",
+  "english": "also; then, so",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 5,
+  "on_learner_list": true
+ },
+ {
+  "thai": "แต่",
+  "english": "but",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 21,
+  "on_learner_list": true
+ },
+ {
+  "thai": "กับ",
+  "english": "with",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 24,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ที่",
+  "english": "at; that, which",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 1,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ใน",
+  "english": "in",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 13,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ของ",
+  "english": "of, belonging to; thing",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 12,
+  "on_learner_list": false
+ },
+ {
+  "thai": "มาก",
+  "english": "very, a lot",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 53,
+  "on_learner_list": true
+ },
+ {
+  "thai": "นี้",
+  "english": "this",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 25,
+  "on_learner_list": true
+ },
+ {
+  "thai": "นั้น",
+  "english": "that",
+  "tags": [
+   "function"
+  ],
+  "ttc_rank": 23,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ดี",
+  "english": "good",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 48,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ใหญ่",
+  "english": "big",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 125,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เล็ก",
+  "english": "small",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 290,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ร้อน",
+  "english": "hot",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 382,
+  "on_learner_list": false
+ },
+ {
+  "thai": "เย็น",
+  "english": "cool, cold",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 378,
+  "on_learner_list": false
+ },
+ {
+  "thai": "อร่อย",
+  "english": "delicious",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 1185,
+  "on_learner_list": true
+ },
+ {
+  "thai": "แพง",
+  "english": "expensive",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 1915,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ถูก",
+  "english": "cheap; correct",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 131,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ใกล้",
+  "english": "near",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 313,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ไกล",
+  "english": "far",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 383,
+  "on_learner_list": true
+ },
+ {
+  "thai": "สวย",
+  "english": "beautiful",
+  "tags": [
+   "describing"
+  ],
+  "ttc_rank": 557,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ข้าว",
+  "english": "rice; food, a meal",
+  "tags": [
+   "food"
+  ],
+  "ttc_rank": 250,
+  "on_learner_list": false
+ },
+ {
+  "thai": "น้ำ",
+  "english": "water",
+  "tags": [
+   "food"
+  ],
+  "ttc_rank": 82,
+  "on_learner_list": false
+ },
+ {
+  "thai": "อาหาร",
+  "english": "food",
+  "tags": [
+   "food"
+  ],
+  "ttc_rank": 148,
+  "on_learner_list": false
+ },
+ {
+  "thai": "กาแฟ",
+  "english": "coffee",
+  "tags": [
+   "food"
+  ],
+  "ttc_rank": 2310,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ไก่",
+  "english": "chicken",
+  "tags": [
+   "food"
+  ],
+  "ttc_rank": 421,
+  "on_learner_list": false
+ },
+ {
+  "thai": "หมู",
+  "english": "pork, pig",
+  "tags": [
+   "food"
+  ],
+  "ttc_rank": 739,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ปลา",
+  "english": "fish",
+  "tags": [
+   "food"
+  ],
+  "ttc_rank": 243,
+  "on_learner_list": false
+ },
+ {
+  "thai": "เผ็ด",
+  "english": "spicy",
+  "tags": [
+   "food"
+  ],
+  "ttc_rank": 4530,
+  "on_learner_list": false
+ },
+ {
+  "thai": "วันนี้",
+  "english": "today",
+  "tags": [
+   "time"
+  ],
+  "ttc_rank": 343,
+  "on_learner_list": true
+ },
+ {
+  "thai": "พรุ่งนี้",
+  "english": "tomorrow",
+  "tags": [
+   "time"
+  ],
+  "ttc_rank": 1019,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เมื่อวาน",
+  "english": "yesterday",
+  "tags": [
+   "time"
+  ],
+  "ttc_rank": null,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ตอนนี้",
+  "english": "now",
+  "tags": [
+   "time"
+  ],
+  "ttc_rank": 1024,
+  "on_learner_list": true
+ },
+ {
+  "thai": "วัน",
+  "english": "day",
+  "tags": [
+   "time"
+  ],
+  "ttc_rank": 72,
+  "on_learner_list": false
+ },
+ {
+  "thai": "หนึ่ง",
+  "english": "one",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 36,
+  "on_learner_list": false
+ },
+ {
+  "thai": "สอง",
+  "english": "two",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 81,
+  "on_learner_list": false
+ },
+ {
+  "thai": "สาม",
+  "english": "three",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 202,
+  "on_learner_list": false
+ },
+ {
+  "thai": "สี่",
+  "english": "four",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 445,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ห้า",
+  "english": "five",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 567,
+  "on_learner_list": false
+ },
+ {
+  "thai": "หก",
+  "english": "six",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 899,
+  "on_learner_list": false
+ },
+ {
+  "thai": "เจ็ด",
+  "english": "seven",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 1005,
+  "on_learner_list": false
+ },
+ {
+  "thai": "แปด",
+  "english": "eight",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 1403,
+  "on_learner_list": false
+ },
+ {
+  "thai": "เก้า",
+  "english": "nine",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 2326,
+  "on_learner_list": false
+ },
+ {
+  "thai": "สิบ",
+  "english": "ten",
+  "tags": [
+   "numbers"
+  ],
+  "ttc_rank": 429,
+  "on_learner_list": false
+ },
+ {
+  "thai": "บ้าน",
+  "english": "house, home",
+  "tags": [
+   "getting around"
+  ],
+  "ttc_rank": 70,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ห้องน้ำ",
+  "english": "toilet, bathroom",
+  "tags": [
+   "getting around"
+  ],
+  "ttc_rank": 2803,
+  "on_learner_list": false
+ },
+ {
+  "thai": "ซ้าย",
+  "english": "left",
+  "tags": [
+   "getting around"
+  ],
+  "ttc_rank": 1091,
+  "on_learner_list": true
+ },
+ {
+  "thai": "ขวา",
+  "english": "right",
+  "tags": [
+   "getting around"
+  ],
+  "ttc_rank": 1085,
+  "on_learner_list": true
+ },
+ {
+  "thai": "เงิน",
+  "english": "money",
+  "tags": [
+   "getting around"
+  ],
+  "ttc_rank": 198,
+  "on_learner_list": false
+ },
+ {
+  "thai": "บาท",
+  "english": "baht",
+  "tags": [
+   "getting around"
+  ],
+  "ttc_rank": 570,
+  "on_learner_list": false
+ }
+]

@@ -52,13 +52,15 @@ app session quietly fixing its own unit is exactly how those rows go stale.
 ## Content rules (from the build plan)
 
 - Curriculum and seed vocabulary live in `content/*.json`, never hardcoded.
-- **Romanisation and tones come from the pipeline, never from the LLM.**
-  PyThaiNLP 5.4 has no Paiboon+, and its rule-based syllable splitter drops
-  hidden vowels (`สวัสดี` came out as `สวัส|ดี`, romanised "swatdi"). So: neural
-  G2P (`thaig2p_v2`) gives IPA with tones, and our own tested mapping turns
-  it into Paiboon+. PyThaiNLP's `tone_detector` cross-checks it. A
-  disagreement goes to `content/pronunciation-review.json` for the owner,
-  whose verdicts in `content/pronunciation-overrides.json` always win.
+- **Romanisation and tones come from the pipeline, never from the LLM, and
+  are verified against Wiktionary, not the owner.** The owner is the learner.
+  They set *policy* (speech over spelling for tone, dictionary vowel length)
+  and cannot vouch for facts; on 2026-11-12 they said so. The chain: the
+  neural model (`thaig2p_v2`) gives IPA, our converter makes Paiboon+, and
+  Wiktionary's Paiboon row is the check. A word that disagrees with
+  Wiktionary is held in `content/pronunciation-review.json`, override or
+  not. Corrections are IPA in `content/pronunciation-overrides.json`, each
+  citing its evidence.
 - Segment Thai against **our own word list** (`custom_dict`), never the
   default dictionary alone. The default merges compounds (`กินข้าว` came out as
   one token), which would hide an unknown word inside a known-looking one.
@@ -102,13 +104,18 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   the `text2text-generation` pipeline it uses. Unpinned, transformers 5 also
   loaded weights from an unmerged safetensors PR without saying so. Move
   `REVISION` only after the 30-word fixture passes on the new one.
-- `tests/test_fixture.py` holds 30 hard words whose pronunciation the owner
-  confirmed. It carries a positive control: with overrides removed, exactly
+- `tests/test_fixture.py` holds 30 hard words, checked against Wiktionary
+  (`tests/test_wiktionary.py`, offline, from the committed cache). It carries a positive control: with overrides removed, exactly
   the 7 model-wrong words must fail. Never weaken that test to make a new
-  model pass; add overrides, and ask the owner about them.
+  model pass; add overrides backed by Wiktionary.
 - `enrich.py` exits 1 while anything waits in `pronunciation-review.json`.
   A word in review is **not** in `words.enriched.json`, so it never ships
   doubtful.
+- **Wiktionary (`wiktionary.py`) outranks the rule-based cross-checks.** It
+  is fetched once per word into `content/wiktionary-paiboon.json` (committed,
+  CC BY-SA, attributed in the file) and refuses after ~10 unthrottled
+  requests, so the fetcher waits 2 s between words and honours Retry-After.
+  The cross-checks only decide words Wiktionary has no entry for.
 - The cross-check is blind to words spoken with a tone other than their
   spelling (เขา, ฉัน, ไหม). Both the model and the rules read the spelling.
   `SPOKEN_TONE_WORDS` in `pronounce.py` forces the known ones into review.

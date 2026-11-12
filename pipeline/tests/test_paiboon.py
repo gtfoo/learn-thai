@@ -22,9 +22,11 @@ def test_onsets_and_clusters(ipa, expected):
 
 @pytest.mark.parametrize("ipa,expected", [
     ("m ɯː ˧", "mʉʉ"), ("m ɛː ˧", "mɛɛ"), ("m ɔː ˧", "mɔɔ"), ("m əː ˧", "məə"),
-    ("m ia ˧", "mia"), ("m ɯa ˧", "mʉa"), ("m ua ˧", "mua"),
+    ("m ia ˧", "miia"), ("m ɯa ˧", "mʉʉa"), ("m ua ˧", "muua"),
     ("m aːj ˧", "maai"), ("m aj ˧", "mai"), ("m aːw ˧", "maao"), ("m aw ˧", "mao"),
     ("h i w ˩˩˦", "hǐu"), ("m ɛːw ˧", "mɛɛo"), ("r ɔj ˨˩", "rɔ̀i"),
+    # notation first seen in the seed list
+    ("ph ɯa̯ n ˥˩", "pʉ̂ʉan"), ("kh ia̯ n ˩˩˦", "kǐian"), ("s ua̯j ˩˩˦", "sǔai"), ("ŋ ɤ n ˧", "ngən"),
 ])
 def test_vowels_and_glides(ipa, expected):
     assert paiboon(ipa) == expected
@@ -41,6 +43,10 @@ def test_trailing_empty_syllable_is_ignored():
 
 def test_vowel_length_is_reported():
     assert [s.long for s in syllables("s a ˨˩ . b aːj ˧")] == [False, True]
+
+
+def test_diphthongs_written_non_syllabic_count_as_long():
+    assert syllables("ph ɯa̯ n ˥˩")[0].long is True
 
 
 @pytest.mark.parametrize("bad", ["kh aː ˥", "q aː ˧", "kh xx ˧", "kh ˧"])

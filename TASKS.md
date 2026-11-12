@@ -14,9 +14,12 @@ letter or the build plan, and a bare task strands the *why*.
           thaig2p-v2.0 right on 23 of 30 hard words. The owner ruled on
           the other 7 (spoken tone, dictionary length, one phantom syllable),
           now overrides. The fixture carries a positive control.
-    - [ ] 3. Seed vocabulary: **waiting on the owner's word list.**
-          Idempotent upsert by `thai` at startup that never touches cards.
-          Read-only `/words`.
+    - [ ] 3. Seed vocabulary. **List done 2026-11-12:** 100 words, owner
+          kept the draft (64 from thailandstarterkit.com's learner list, the
+          rest numbers, food, family and directions, ranked on the TTC textbook
+          corpus). All 100 enriched and Wiktionary-verified. Still to build:
+          idempotent upsert by `thai` at startup that never touches cards,
+          and a read-only `/words` page.
     - [ ] 4. Word audio: bake-off, hash cache, 18,000-credit guard, usage
           log, `/audio/[file]`. Transport needs the droplet agent's reply first.
     - [ ] 5. Review screen: due first, then 10 new a day (Asia/Singapore),

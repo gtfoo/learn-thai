@@ -1,0 +1,10 @@
+{
+ "_about": "Model results the cross-check doubts. Add the correct IPA to pronunciation-overrides.json, then re-run enrich.py.",
+ "words": [],
+ "compounds": {
+  "วันนี้": [
+   "วัน",
+   "นี้"
+  ]
+ }
+}

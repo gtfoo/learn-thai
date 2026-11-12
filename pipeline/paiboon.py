@@ -27,8 +27,12 @@ VOWEL = {
     "a": "a", "aː": "aa", "i": "i", "iː": "ii", "ɯ": "ʉ", "ɯː": "ʉʉ", "u": "u", "uː": "uu",
     "e": "e", "eː": "ee", "ɛ": "ɛ", "ɛː": "ɛɛ", "o": "o", "oː": "oo", "ɔ": "ɔ", "ɔː": "ɔɔ",
     "ə": "ə", "əː": "əə", "ia": "ia", "iːa": "ia", "ɯa": "ʉa", "ɯːa": "ʉa", "ua": "ua", "uːa": "ua",
+    # Seen first in the 100-word seed list, 2026-11-11: diphthongs written with
+    # U+032F (non-syllabic), and ɤ for the vowel of เงิน, which Paiboon+ writes ə.
+    "ia̯": "ia", "ɯa̯": "ʉa", "ua̯": "ua", "ɤ": "ə", "ɤː": "əə",
 }
-VOWEL_LETTERS = set("aeiouɛɔəʉ")
+DIPHTHONGS = {"ia", "ɯa", "ua", "iːa", "ɯːa", "uːa", "ia̯", "ɯa̯", "ua̯"}
+VOWEL_START = set("aeiouɛɔəɯɤ")
 
 
 @dataclass(frozen=True)
@@ -51,7 +55,12 @@ def _vowel(token: str) -> tuple[str, str | None, bool]:
     if t not in VOWEL:
         raise ValueError(f"unknown vowel {token!r}")
     v = VOWEL[t]
-    long = "ː" in t or t in ("ia", "ɯa", "ua")
+    long = "ː" in t or t in DIPHTHONGS
+    if t in DIPHTHONGS and glide is None:
+        # Paiboon+ doubles the first letter of a long diphthong (เพื่อน pʉ̂ʉan,
+        # เขียน kǐian, ตัว dtuua) but not before an i glide (ช่วย chûai, สวย
+        # sǔai). Checked against Wiktionary's Paiboon rows, 2026-11-12.
+        v = {"ia": "iia", "ʉa": "ʉʉa", "ua": "uua"}[v]
     if glide == "j":
         return v, "i", long
     if glide == "w":
@@ -69,7 +78,7 @@ def _syllable(tokens: list[str]) -> Syllable:
     seen_vowel = False
     for p in phones:
         base = p.removesuffix("ʔ").rstrip("jw") or p
-        is_vowel = p.removesuffix("ʔ") in VOWEL or base in VOWEL or (p[:1] in "aeiouɛɔəɯ")
+        is_vowel = p.removesuffix("ʔ") in VOWEL or base in VOWEL or p[:1] in VOWEL_START
         if not seen_vowel and not is_vowel:
             if p not in ONSET:
                 raise ValueError(f"unknown onset {p!r} in {tokens}")

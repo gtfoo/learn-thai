@@ -21,6 +21,7 @@ import json
 import sys
 from pathlib import Path
 
+import wiktionary
 from pronounce import load_overrides, pronounce
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,17 +43,38 @@ def compounds(words: list[str]) -> dict[str, list[str]]:
     return found
 
 
-def enrich(entries: list[dict], overrides: dict[str, str] | None = None, model=None) -> tuple[list[dict], list[dict], dict]:
+def enrich(entries: list[dict], overrides: dict[str, str] | None = None, model=None, wikt=None) -> tuple[list[dict], list[dict], dict]:
+    """wikt: words -> {word: Paiboon rows}. Defaults to the committed Wiktionary cache."""
     overrides = load_overrides() if overrides is None else overrides
+    rows_for = (wikt or wiktionary.lookup)([e["thai"].strip() for e in entries])
     seen, enriched, review = set(), [], []
     for e in entries:
         thai = e["thai"].strip()
         if thai in seen:
             raise ValueError(f"duplicate entry {thai!r}: thai is the import key and must be unique")
         seen.add(thai)
-        p = pronounce(thai, overrides=overrides, model=model)
-        if p.review:
-            review.append({"thai": thai, "english": e["english"], "model_ipa": p.ipa, "model_paiboon": p.paiboon, "reasons": p.review})
+        try:
+            p = pronounce(thai, overrides=overrides, model=model)
+        except ValueError as err:
+            # The converter refuses notation it does not know. One such word
+            # must not abort the whole list: it waits for review like any
+            # other doubtful word, with the reason.
+            review.append({"thai": thai, "english": e["english"], "model_ipa": None, "model_paiboon": None, "reasons": [f"model notation not understood: {err}"]})
+            continue
+        # Wiktionary outranks the cross-checks. Agreement clears their doubts
+        # (the hidden-vowel syllable-count false alarms); disagreement holds a
+        # word even when the cross-checks passed it, and even an override,
+        # since an override is a claim and this is the evidence.
+        rows = rows_for.get(thai) or []
+        verified = None
+        reasons = list(p.review)
+        if rows:
+            if wiktionary.agrees(p.paiboon, rows):
+                verified, reasons = "wiktionary", []
+            else:
+                reasons.append(f"Wiktionary Paiboon says {' / '.join(rows)}; we have {p.paiboon}")
+        if reasons:
+            review.append({"thai": thai, "english": e["english"], "model_ipa": p.ipa, "model_paiboon": p.paiboon, "reasons": reasons})
             continue
         enriched.append({
             "thai": thai,
@@ -61,6 +83,7 @@ def enrich(entries: list[dict], overrides: dict[str, str] | None = None, model=N
             "paiboon": p.paiboon,
             "syllables": p.syllables,
             "pronunciation": p.source,
+            "verified": verified,  # "wiktionary", or None when it has no entry
         })
     return enriched, review, compounds(sorted(seen))
 

@@ -1,0 +1,175 @@
+import { and, asc, eq, gte, inArray, lte, ne, sql } from "drizzle-orm";
+import { fsrs, generatorParameters, type Card, type Grade, Rating, State } from "ts-fsrs";
+import { cards, reviews, words } from "@/db/schema";
+import { db } from "@/lib/db";
+
+// The daily session, per the build plan: cards that are due come first
+// (oldest first), then up to NEW_PER_DAY new ones. "Day" is the learner's
+// day, Asia/Singapore by default. A new card introduced at 23:50 counts
+// against that day, not the next.
+
+export const NEW_PER_DAY = Number(process.env.NEW_PER_DAY ?? 10);
+export const TIME_ZONE = process.env.LEARNER_TZ ?? "Asia/Singapore";
+
+const scheduler = fsrs(generatorParameters({ enable_fuzz: true, request_retention: 0.9 }));
+
+/** The UTC instant at which the learner's current day began. */
+export function dayStart(now: Date, timeZone: string = TIME_ZONE): Date {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(now)
+      .map((p) => [p.type, p.value]),
+  );
+  // The local wall-clock time, read as if it were UTC, minus the real
+  // instant, is the zone's offset at that moment.
+  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  const offset = asUtc - Math.floor(now.getTime() / 1000) * 1000;
+  return new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day) - offset);
+}
+
+type CardRow = typeof cards.$inferSelect;
+type WordRow = typeof words.$inferSelect;
+export type QueueItem = { card: CardRow; word: WordRow };
+export type Session = { next: QueueItem | null; due: number; newLeft: number; doneToday: number; laterToday: number };
+
+/** How many new cards the learner has started today. */
+function newStartedToday(now: Date): number {
+  // A review whose logged state is New is the first review of that card.
+  return (
+    db()
+      .select({ n: sql<number>`count(*)` })
+      .from(reviews)
+      .where(and(eq(reviews.state, State.New), gte(reviews.reviewedAt, dayStart(now))))
+      .get()?.n ?? 0
+  );
+}
+
+export function session(now: Date = new Date()): Session {
+  const d = db();
+  const dueRows = d
+    .select()
+    .from(cards)
+    .innerJoin(words, and(eq(cards.itemType, "word"), eq(words.id, cards.itemId)))
+    .where(and(ne(cards.state, State.New), lte(cards.due, now)))
+    .orderBy(asc(cards.due), asc(cards.id))
+    .all();
+  const newLeft = Math.max(0, NEW_PER_DAY - newStartedToday(now));
+  const newRows = newLeft
+    ? d
+        .select()
+        .from(cards)
+        .innerJoin(words, and(eq(cards.itemType, "word"), eq(words.id, cards.itemId)))
+        .where(eq(cards.state, State.New))
+        .orderBy(asc(words.id))
+        .limit(newLeft)
+        .all()
+    : [];
+  const doneToday =
+    d.select({ n: sql<number>`count(*)` }).from(reviews).where(gte(reviews.reviewedAt, dayStart(now))).get()?.n ?? 0;
+  const endOfDay = new Date(dayStart(now).getTime() + 86_400_000);
+  const laterToday =
+    d
+      .select({ n: sql<number>`count(*)` })
+      .from(cards)
+      .where(and(ne(cards.state, State.New), sql`${cards.due} > ${now.getTime()}`, sql`${cards.due} < ${endOfDay.getTime()}`))
+      .get()?.n ?? 0;
+  const first = dueRows[0] ?? newRows[0];
+  return {
+    next: first ? { card: first.cards, word: first.words } : null,
+    due: dueRows.length,
+    newLeft: newRows.length,
+    doneToday,
+    laterToday,
+  };
+}
+
+const toFsrs = (c: CardRow): Card => ({
+  due: c.due,
+  stability: c.stability,
+  difficulty: c.difficulty,
+  scheduled_days: c.scheduledDays,
+  learning_steps: c.learningSteps,
+  reps: c.reps,
+  lapses: c.lapses,
+  state: c.state as State,
+  last_review: c.lastReview ?? undefined,
+});
+
+/**
+ * The plan's promotion rule: a word is known once its card's stability passes
+ * KNOWN_STABILITY_DAYS and none of its last 3 reviews was Again.
+ */
+export const KNOWN_STABILITY_DAYS = 7;
+export function isKnown(stability: number, lastRatings: number[]): boolean {
+  return stability >= KNOWN_STABILITY_DAYS && lastRatings.length >= 3 && !lastRatings.slice(0, 3).includes(Rating.Again);
+}
+
+export type GradeResult = { status: WordRow["status"]; due: Date; state: State };
+
+/** Rate one card: schedule it, log the review and move the word's status, in one transaction. */
+export function grade(cardId: number, rating: Grade, responseMs: number | null, now: Date = new Date()): GradeResult {
+  if (![Rating.Again, Rating.Hard, Rating.Good, Rating.Easy].includes(rating)) throw new Error(`bad rating ${rating}`);
+  return db().transaction((tx) => {
+    const row = tx.select().from(cards).where(eq(cards.id, cardId)).get();
+    if (!row) throw new Error(`no card ${cardId}`);
+    const { card, log } = scheduler.next(toFsrs(row), now, rating);
+
+    tx.update(cards)
+      .set({
+        due: card.due,
+        stability: card.stability,
+        difficulty: card.difficulty,
+        scheduledDays: card.scheduled_days,
+        learningSteps: card.learning_steps,
+        reps: card.reps,
+        lapses: card.lapses,
+        state: card.state,
+        lastReview: card.last_review ?? now,
+      })
+      .where(eq(cards.id, cardId))
+      .run();
+    tx.insert(reviews)
+      .values({
+        cardId,
+        rating,
+        state: log.state, // the state BEFORE this review, as ts-fsrs logs it
+        due: log.due,
+        stability: log.stability,
+        difficulty: log.difficulty,
+        scheduledDays: log.scheduled_days,
+        learningSteps: log.learning_steps,
+        reviewedAt: now,
+        responseMs: responseMs === null ? null : Math.max(0, Math.round(responseMs)),
+      })
+      .run();
+
+    const word = tx.select().from(words).where(eq(words.id, row.itemId)).get();
+    if (!word) throw new Error(`card ${cardId} has no word`);
+    const last = tx
+      .select({ rating: reviews.rating })
+      .from(reviews)
+      .where(eq(reviews.cardId, cardId))
+      .orderBy(sql`${reviews.reviewedAt} desc, ${reviews.id} desc`)
+      .limit(3)
+      .all()
+      .map((r) => r.rating);
+    const status: WordRow["status"] = isKnown(card.stability, last)
+      ? "known"
+      : rating === Rating.Again || word.status === "new"
+        ? "learning"
+        : word.status === "known"
+          ? "known"
+          : "learning";
+    if (status !== word.status) tx.update(words).set({ status }).where(inArray(words.id, [word.id])).run();
+    return { status, due: card.due, state: card.state };
+  });
+}

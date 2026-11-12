@@ -25,8 +25,11 @@ letter or the build plan, and a bare task strands the *why*.
           `/audio/[file]` from DATA_DIR, a player on `/words`. Waiting on:
           the owner's ElevenLabs key + voice + model in `pipeline/.env`, and
           the upload route (letter to the droplet agent, 2026-11-12).
-    - [ ] 5. Review screen: due first, then 10 new a day (Asia/Singapore),
-          FSRS in one transaction, "done for today".
+    - [x] 5. Review screen. **Built 2026-11-12:** `/` is today's session,
+          due first then 10 new a day (Asia/Singapore, `NEW_PER_DAY` and
+          `LEARNER_TZ` env), FSRS + review log + status in one transaction,
+          "done for today". Owner still to do: a real morning session on the
+          phone, the plan's milestone.
       `from: build plan Phase 1 + research 2026-11-11`
 - [ ] **Ask the droplet agent for an audio transport** (step 4): a laptop key
       for `deploy`, `rrsync`-restricted to `/home/deploy/learn-thai-data/audio/`.

@@ -133,6 +133,14 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
 - The server applies migrations at startup (`src/instrumentation.ts`), from
   `drizzle/` at the release root. CI copies it in, and `deploy.sh` refuses a
   bundle without it. A bundle missing it fails to start, and the box rolls back.
+- **Reviews go through `grade()` in `src/lib/srs.ts` only**, which updates
+  the card, logs the review and moves the word's status in one transaction.
+  Its test proves the rollback, with a control: the same test fails when the
+  transaction is removed. The Server Action (`src/app/review/actions.ts`)
+  validates everything it receives, since it is a public POST behind the login.
+- Never test ratings on the live site: every rating is a real review in the
+  owner's deck. Drive the production bundle locally against a throwaway
+  `DATA_DIR` (POST `/` with `Next-Action: <id>` and a JSON argument array).
 - Content import must never write learning state (`status`, `cards`,
   `reviews`). Those belong to the learner and survive every deploy.
 

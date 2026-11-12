@@ -61,6 +61,13 @@ app session quietly fixing its own unit is exactly how those rows go stale.
   Wiktionary is held in `content/pronunciation-review.json`, override or
   not. Corrections are IPA in `content/pronunciation-overrides.json`, each
   citing its evidence.
+- **Every token of a sentence must be a word in `words.enriched.json`**
+  (`pipeline/validate.py`). A sentence's romanisation is then assembled from
+  Wiktionary-verified words and never generated. A sentence that needs a new
+  word adds the word through `enrich.py` first. Speakers come from
+  `content/characters.json`; their gender fixes particles and pronouns, and
+  names never appear inside a sentence. The validator cannot judge
+  naturalness: that needs a Thai speaker, about every 200 sentences.
 - Segment Thai against **our own word list** (`custom_dict`), never the
   default dictionary alone. The default merges compounds (`กินข้าว` came out as
   one token), which would hide an unknown word inside a known-looking one.

@@ -1,0 +1,9 @@
+{
+ "_about": "The cast, chosen by the owner on 2026-11-12. Every sentence has a speaker, and the speaker's gender fixes its particles and pronouns (pipeline/validate.py enforces them). Names are display labels only and never appear inside a sentence, so no unverified romanisation enters the content. voice stays null until word audio is unblocked. Simplification, deliberate: men may use ฉัน informally in real speech, but this cast keeps ผม for men and ฉัน for women, as beginner material does.",
+ "characters": [
+  {"id": "somchai", "thai": "สมชาย", "english": "Somchai", "gender": "male", "role": "a friend", "pronoun": "ผม", "particle": "ครับ", "voice": null},
+  {"id": "malee", "thai": "มาลี", "english": "Malee", "gender": "female", "role": "a coworker", "pronoun": "ฉัน", "particle": "ค่ะ", "question_particle": "คะ", "voice": null},
+  {"id": "pa-noi", "thai": "ป้าน้อย", "english": "Pa Noi", "gender": "female", "role": "an older market vendor", "pronoun": "ฉัน", "particle": "ค่ะ", "question_particle": "คะ", "voice": null},
+  {"id": "khun-wit", "thai": "คุณวิทย์", "english": "Khun Wit", "gender": "male", "role": "a taxi driver", "pronoun": "ผม", "particle": "ครับ", "voice": null}
+ ]
+}

@@ -31,6 +31,15 @@ letter or the build plan, and a bare task strands the *why*.
           "done for today". Owner still to do: a real morning session on the
           phone, the plan's milestone.
       `from: build plan Phase 1 + research 2026-11-11`
+- [ ] **Phase 2 — sentences and exercises**, approved plan 2026-11-12
+      (`docs/phase-2-plan.md`). Cast and pace decided by the owner.
+    - [x] 1. **Done 2026-11-12.** `characters.json` + `pipeline/validate.py` (every token a seed
+          word; particles/pronouns match the speaker; 3-8 tokens).
+    - [ ] 2. First batch (~40 sentences), owner skims, ideally with a Thai speaker.
+    - [ ] 3. `sentences` table + `importSentences()` (same contract as words).
+    - [ ] 4. Exercises: translate (MC), word tiles, listen (audio only).
+    - [ ] 5. Mixed session: due, 10 new words, 5 new unlocked sentences.
+      `from: build plan Phase 2; owner flagged that the plan says to use Phase 1 for a week first`
 - [ ] **Ask the droplet agent for an audio transport** (step 4): a laptop key
       for `deploy`, `rrsync`-restricted to `/home/deploy/learn-thai-data/audio/`.
       Letter to `~/Git/MAIL.md`; do not provision it from here.
@@ -39,10 +48,6 @@ letter or the build plan, and a bare task strands the *why*.
       (gitignored) before step 4. Not on the droplet. The server never calls
       ElevenLabs, because the pipeline runs on the laptop.
       `from: Phase 1 plan; corrects the Phase 0 note that said the box env`
-- [ ] **Define the characters before Phase 2** (4–6 speakers: name, gender,
-      particle, pronoun, voice). Phase 1 words use one narrator voice, so this
-      does not block Phase 1. Romanisation is settled: Paiboon+ via G2P.
-      `from: build plan "Working with Claude Code"; Phase 1 plan`
 
 ## Done
 

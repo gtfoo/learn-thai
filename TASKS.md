@@ -35,7 +35,10 @@ letter or the build plan, and a bare task strands the *why*.
       (`docs/phase-2-plan.md`). Cast and pace decided by the owner.
     - [x] 1. **Done 2026-11-12.** `characters.json` + `pipeline/validate.py` (every token a seed
           word; particles/pronouns match the speaker; 3-8 tokens).
-    - [ ] 2. First batch (~40 sentences), owner skims, ideally with a Thai speaker.
+    - [ ] 2. First batch. **Written and validated 2026-11-12:** 42 sentences,
+          42 accepted (`content/batches/001.json` → `content/sentences.json`).
+          Waiting on: the owner's skim, ideally with a Thai speaker, since
+          the validator cannot judge naturalness.
     - [ ] 3. `sentences` table + `importSentences()` (same contract as words).
     - [ ] 4. Exercises: translate (MC), word tiles, listen (audio only).
     - [ ] 5. Mixed session: due, 10 new words, 5 new unlocked sentences.

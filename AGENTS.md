@@ -89,12 +89,17 @@ outputs reach the box; the pipeline itself never does.
 - **Content JSON** (validated batches) is committed to the repo and ships with
   each release. Importing it into the live database must be idempotent
   (upsert by a stable key), because every deploy may run it again.
-- **Audio is data, not code.** It lives in `$DATA_DIR/audio/`, never in
-  `public/`. A release directory is replaced on every deploy, so anything
-  written into one is lost. And the audio represents spent ElevenLabs credits.
-  Serve it from a route handler that reads `DATA_DIR`. How audio files travel
-  laptop → box is an open task in `TASKS.md`; ask the droplet agent for the
-  transport rather than inventing one.
+- **Audio is committed in `public/audio/` and ships with every release**
+  (owner's decision, 2026-11-12). `pipeline/audio.py` writes it there;
+  commit the MP3s with the `content/audio-manifest.json` that names them.
+  GitHub is the backup of spent ElevenLabs credit, and a deploy delivers
+  it, so no key, copy or route is involved. This replaced an earlier rule
+  that kept audio in `$DATA_DIR`, because "a release is replaced on every
+  deploy" only loses files git does not have. Names are content hashes:
+  never rewrite or delete a committed MP3 that the manifest points at. The
+  test `every committed manifest entry has its file in public/audio` fails
+  in CI if one is forgotten. Size is ~7 KB a word; if releases grow heavy
+  (hundreds of MB), sentence audio can move out separately.
 
 ## Pipeline (laptop only)
 
@@ -190,7 +195,7 @@ restarts. A failed health check rolls back to the previous release.
 | dev block | 3980-89 (`npm run dev` binds 3006) |
 | service | `learn-thai` (deploy may `systemctl restart|status` it) |
 | code | `/home/deploy/learn-thai/current` → `releases/…` |
-| data | `/home/deploy/learn-thai-data` (db, `env`, later `audio/`) |
+| data | `/home/deploy/learn-thai-data` (db, `env`); audio ships in the release |
 
 ## Known traps ahead
 

@@ -26,10 +26,9 @@ letter or the build plan, and a bare task strands the *why*.
           2026-11-12:** all 100 words in `eleven_v4_turbo` (owner: the cheaper
           model; the blind bake-off sounded the same to them), 416 of 18,000
           characters this month. Files are on the laptop in
-          `pipeline/out/audio/`. **Copied to the box once 2026-11-12** by the
-          droplet agent over existing access (the owner declined the upload
-          key); all 100 words play live. New audio reaches the box by asking
-          the droplet agent, until the owner wants it automated.
+          `public/audio/`, **committed and shipped with every release**
+          (owner's decision 2026-11-12: GitHub, not a key or a copy step).
+          All 100 words play live.
     - [x] 5. Review screen. **Built 2026-11-12:** `/` is today's session,
           due first then 10 new a day (Asia/Singapore, `NEW_PER_DAY` and
           `LEARNER_TZ` env), FSRS + review log + status in one transaction,

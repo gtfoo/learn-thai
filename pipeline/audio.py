@@ -22,8 +22,11 @@ The rules, each from the build plan's credit budget:
   - Characters are counted as Python code points, tone marks included. That
     is how a Thai string's length reads to any API, and it never undercounts.
 
-Audio files go to pipeline/out/audio/ (gitignored) and reach the droplet by
-push-audio.sh. They are data, not code, and never ship in a release.
+Audio files go to public/audio/ and are COMMITTED (owner's decision,
+2026-11-12): GitHub is their backup, and every deploy ships them with the
+app, so no key or copy step is needed. Names are content hashes, so a file
+never changes once committed. Never rewrite or delete one that a manifest
+points at.
 """
 from __future__ import annotations
 
@@ -38,7 +41,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
-OUT = ROOT / "pipeline" / "out" / "audio"
+OUT = ROOT / "public" / "audio"
 USAGE = CONTENT / "audio-usage.jsonl"
 MANIFEST = CONTENT / "audio-manifest.json"
 API = "https://api.elevenlabs.io/v1"

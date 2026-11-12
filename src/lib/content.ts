@@ -31,10 +31,11 @@ export const AUDIO_MANIFEST = audioManifest as Record<string, string>;
 
 export type ImportResult = { words: number; inserted: number; cardsCreated: number };
 
-// A word gets its audio only if the file is actually on disk. The manifest
-// says what was generated on the laptop; the files reach the box separately
-// (pipeline/push-audio.sh), and until they do, a player would only 404.
-// Checked at every start, so pushed files appear on the next restart or deploy.
+// A word gets its audio only if the file is actually there. Audio is
+// committed in public/audio and ships in every release (owner's decision,
+// 2026-11-12), so this guards one mistake: a manifest entry whose file was
+// never committed, which would otherwise render a player that 404s. The
+// release root is the working directory both in dev and in standalone.
 function presentAudio(manifest: Record<string, string>, dir: string | undefined): Record<string, string> {
   if (!dir) return {};
   return Object.fromEntries(Object.entries(manifest).filter(([, f]) => fs.existsSync(path.join(dir, f))));
@@ -44,7 +45,7 @@ export function importWords(
   entries: ContentWord[] = CONTENT_WORDS,
   now: Date = new Date(),
   manifest: Record<string, string> = AUDIO_MANIFEST,
-  audioDir: string | undefined = process.env.DATA_DIR && path.join(process.env.DATA_DIR, "audio"),
+  audioDir: string | undefined = path.join(process.cwd(), "public", "audio"),
 ): ImportResult {
   const audio = presentAudio(manifest, audioDir);
   const d = db();

@@ -70,7 +70,7 @@ test("a word dropped from the content is kept, with its card", () => {
 });
 
 test("a manifest entry whose file is not on disk gets no audio", () => {
-  content.importWords(content.CONTENT_WORDS, new Date(), { กิน: "d".repeat(64) + ".mp3" });
+  content.importWords(content.CONTENT_WORDS, new Date(), { กิน: "d".repeat(64) + ".mp3" }, path.join(dir, "audio"));
   expect(raw().prepare("select audio_file from words where thai = 'กิน'").get()).toEqual({ audio_file: null });
 });
 
@@ -78,8 +78,19 @@ test("audio files come from the manifest and are a content field", () => {
   const file = "c".repeat(64) + ".mp3";
   fs.mkdirSync(path.join(dir, "audio"), { recursive: true });
   fs.writeFileSync(path.join(dir, "audio", file), "ID3");
-  content.importWords(content.CONTENT_WORDS, new Date(), { กิน: file });
+  content.importWords(content.CONTENT_WORDS, new Date(), { กิน: file }, path.join(dir, "audio"));
   expect(raw().prepare("select audio_file from words where thai = 'กิน'").get()).toEqual({ audio_file: file });
-  content.importWords(content.CONTENT_WORDS, new Date(), {});
+  content.importWords(content.CONTENT_WORDS, new Date(), {}, path.join(dir, "audio"));
   expect(raw().prepare("select audio_file from words where thai = 'กิน'").get()).toEqual({ audio_file: null });
+});
+
+
+test("every committed manifest entry has its file in public/audio", () => {
+  // The real manifest against the real folder: a file forgotten in a commit
+  // fails here, in CI, instead of as a silent missing player in production.
+  const missing = Object.entries(content.AUDIO_MANIFEST).filter(
+    ([, f]) => !fs.existsSync(path.join(process.cwd(), "public", "audio", f)),
+  );
+  expect(missing).toEqual([]);
+  expect(Object.keys(content.AUDIO_MANIFEST).length).toBe(100);
 });

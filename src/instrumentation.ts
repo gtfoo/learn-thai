@@ -1,6 +1,6 @@
-// Runs once when the server process starts. Migrations go here, not in a
-// deploy step: the database lives in DATA_DIR, which only the running service
-// is configured to see, and the release is already live by the time it starts.
+// Runs once when the server process starts: migrations, then the content
+// import. Both belong here rather than in a deploy step, because the database
+// lives in DATA_DIR, which only the running service is configured to see.
 //
 // Measured 2026-11-11 on Next 16.4.6: `next build` does not call register(),
 // so no build-phase skip is needed. If a later Next starts calling it at
@@ -9,6 +9,8 @@
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   const { runMigrations } = await import("@/lib/migrate");
-  const n = runMigrations();
-  console.log(`migrations: ${n} applied`);
+  console.log(`migrations: ${runMigrations()} applied`);
+  const { importWords } = await import("@/lib/content");
+  const r = importWords();
+  console.log(`content: ${r.words} words (${r.inserted} new), ${r.cardsCreated} card(s) created`);
 }

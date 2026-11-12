@@ -20,15 +20,16 @@ letter or the build plan, and a bare task strands the *why*.
           corpus). All 100 enriched and Wiktionary-verified. Imported at
           startup by `src/lib/content.ts` (idempotent, never writes learning
           state, never deletes); read-only `/words`.
-    - [ ] 4. Word audio. **Built 2026-11-12:** `pipeline/audio.py`
+    - [x] 4. Word audio. **Done 2026-11-12:** `pipeline/audio.py`
           (hash cache, 18,000-character monthly guard, usage log, manifest),
           `/audio/[file]` from DATA_DIR, a player on `/words`. **Generated
           2026-11-12:** all 100 words in `eleven_v4_turbo` (owner: the cheaper
           model; the blind bake-off sounded the same to them), 416 of 18,000
           characters this month. Files are on the laptop in
-          `pipeline/out/audio/`. Waiting on: getting them to the box (upload
-          key on hold by the owner). The app attaches audio only once a file
-          is present, so nothing breaks meanwhile.
+          `pipeline/out/audio/`. **Copied to the box once 2026-11-12** by the
+          droplet agent over existing access (the owner declined the upload
+          key); all 100 words play live. New audio reaches the box by asking
+          the droplet agent, until the owner wants it automated.
     - [x] 5. Review screen. **Built 2026-11-12:** `/` is today's session,
           due first then 10 new a day (Asia/Singapore, `NEW_PER_DAY` and
           `LEARNER_TZ` env), FSRS + review log + status in one transaction,
@@ -47,15 +48,6 @@ letter or the build plan, and a bare task strands the *why*.
     - [ ] 4. Exercises: translate (MC), word tiles, listen (audio only).
     - [ ] 5. Mixed session: due, 10 new words, 5 new unlocked sentences.
       `from: build plan Phase 2; owner flagged that the plan says to use Phase 1 for a week first`
-- [ ] **Ask the droplet agent for an audio transport** (step 4): a laptop key
-      for `deploy`, `rrsync`-restricted to `/home/deploy/learn-thai-data/audio/`.
-      Letter to `~/Git/MAIL.md`; do not provision it from here.
-      `from: owner decision 2026-11-11, pipeline runs on the laptop`
-- [ ] **Owner: put `ELEVENLABS_API_KEY` in `pipeline/.env` on the laptop**
-      (gitignored) before step 4. Not on the droplet. The server never calls
-      ElevenLabs, because the pipeline runs on the laptop.
-      `from: Phase 1 plan; corrects the Phase 0 note that said the box env`
-
 ## Done
 
 - [x] **Phase 0 — repo, Next, Tailwind, SQLite, live hello-world behind a

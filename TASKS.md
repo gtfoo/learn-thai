@@ -20,8 +20,11 @@ letter or the build plan, and a bare task strands the *why*.
           corpus). All 100 enriched and Wiktionary-verified. Imported at
           startup by `src/lib/content.ts` (idempotent, never writes learning
           state, never deletes); read-only `/words`.
-    - [ ] 4. Word audio: bake-off, hash cache, 18,000-credit guard, usage
-          log, `/audio/[file]`. Transport needs the droplet agent's reply first.
+    - [ ] 4. Word audio. **Built 2026-11-12, not yet run:** `pipeline/audio.py`
+          (hash cache, 18,000-character monthly guard, usage log, manifest),
+          `/audio/[file]` from DATA_DIR, a player on `/words`. Waiting on:
+          the owner's ElevenLabs key + voice + model in `pipeline/.env`, and
+          the upload route (letter to the droplet agent, 2026-11-12).
     - [ ] 5. Review screen: due first, then 10 new a day (Asia/Singapore),
           FSRS in one transaction, "done for today".
       `from: build plan Phase 1 + research 2026-11-11`

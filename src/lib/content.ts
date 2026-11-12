@@ -1,5 +1,6 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { createEmptyCard } from "ts-fsrs";
+import audioManifest from "../../content/audio-manifest.json";
 import enriched from "../../content/words.enriched.json";
 import { cards, words, type Syllable } from "@/db/schema";
 import { db } from "@/lib/db";
@@ -8,7 +9,8 @@ import { db } from "@/lib/db";
 // the laptop, the release carries it (a static import, so the tracer bundles
 // it), and the server upserts it at every start.
 //
-// The import owns CONTENT fields only: english, paiboon, syllables, tags.
+// The import owns CONTENT fields only: english, paiboon, syllables, tags,
+// and audio_file (from content/audio-manifest.json, written by pipeline/audio.py).
 // It never writes status, never changes an existing card and never touches
 // reviews. Those are the learner's history and must survive every deploy.
 // A word dropped from the content file is left in place, not deleted: its
@@ -23,10 +25,15 @@ export type ContentWord = {
 };
 
 export const CONTENT_WORDS = enriched as ContentWord[];
+export const AUDIO_MANIFEST = audioManifest as Record<string, string>;
 
 export type ImportResult = { words: number; inserted: number; cardsCreated: number };
 
-export function importWords(entries: ContentWord[] = CONTENT_WORDS, now: Date = new Date()): ImportResult {
+export function importWords(
+  entries: ContentWord[] = CONTENT_WORDS,
+  now: Date = new Date(),
+  audio: Record<string, string> = AUDIO_MANIFEST,
+): ImportResult {
   const d = db();
   return d.transaction((tx) => {
     const before = tx.select({ n: sql<number>`count(*)` }).from(words).get()?.n ?? 0;
@@ -39,6 +46,7 @@ export function importWords(entries: ContentWord[] = CONTENT_WORDS, now: Date = 
           paiboon: w.paiboon,
           syllables: w.syllables,
           tags: w.tags,
+          audioFile: audio[w.thai] ?? null,
           source: "seed",
         })
         .onConflictDoUpdate({
@@ -48,6 +56,7 @@ export function importWords(entries: ContentWord[] = CONTENT_WORDS, now: Date = 
             paiboon: w.paiboon,
             syllables: w.syllables,
             tags: w.tags,
+            audioFile: audio[w.thai] ?? null,
             updatedAt: now,
           },
         })

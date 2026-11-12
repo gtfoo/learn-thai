@@ -76,6 +76,10 @@ async function WordList() {
                     <p className="text-xs text-zinc-500">
                       {w.syllables.map((s) => `${s.paiboon} ${TONE_LABEL[s.tone]}`).join(" · ")}
                     </p>
+                    {w.audioFile && (
+                      // preload="none": 100 words must not mean 100 downloads on open.
+                      <audio controls preload="none" src={`/audio/${w.audioFile}`} className="mt-2 h-8 w-full" />
+                    )}
                   </div>
                 </details>
               </li>

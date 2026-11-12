@@ -68,3 +68,11 @@ test("a word dropped from the content is kept, with its card", () => {
   expect(raw().prepare("select count(*) as n from words where thai = 'ข้าว'").get()).toEqual({ n: 1 });
   expect(card("ข้าว")).toBeTruthy();
 });
+
+test("audio files come from the manifest and are a content field", () => {
+  const file = "c".repeat(64) + ".mp3";
+  content.importWords(content.CONTENT_WORDS, new Date(), { กิน: file });
+  expect(raw().prepare("select audio_file from words where thai = 'กิน'").get()).toEqual({ audio_file: file });
+  content.importWords(content.CONTENT_WORDS, new Date(), {});
+  expect(raw().prepare("select audio_file from words where thai = 'กิน'").get()).toEqual({ audio_file: null });
+});

@@ -1,0 +1,176 @@
+"""Word audio from ElevenLabs, cached by content hash, behind a credit guard.
+
+    pipeline/.venv/bin/python pipeline/audio.py           # dry run: plan and cost, spends nothing
+    pipeline/.venv/bin/python pipeline/audio.py --go      # generate what is missing
+    pipeline/.venv/bin/python pipeline/audio.py models    # which models list Thai
+
+Reads pipeline/.env (gitignored): ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID,
+ELEVENLABS_MODEL_ID, and optionally AUDIO_MONTHLY_CAP (default 18000).
+
+The rules, each from the build plan's credit budget:
+  - A file is named sha256(model, voice, text).mp3, so nothing is ever
+    generated twice, and changing the voice or model makes new files rather
+    than silently overwriting the old ones.
+  - Credits are counted BEFORE a batch: if this month's logged spend plus
+    the batch would pass the cap, the whole batch is refused and nothing is
+    spent. Only cache misses count.
+  - Every successful generation is appended to content/audio-usage.jsonl at
+    once (committed: it is the spend record), and content/audio-manifest.json
+    maps each word to its file. The manifest ships in the release, and the
+    app reads it.
+  - Thai only. The English side never gets audio.
+  - Characters are counted as Python code points, tone marks included. That
+    is how a Thai string's length reads to any API, and it never undercounts.
+
+Audio files go to pipeline/out/audio/ (gitignored) and reach the droplet by
+push-audio.sh. They are data, not code, and never ship in a release.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content"
+OUT = ROOT / "pipeline" / "out" / "audio"
+USAGE = CONTENT / "audio-usage.jsonl"
+MANIFEST = CONTENT / "audio-manifest.json"
+API = "https://api.elevenlabs.io/v1"
+DEFAULT_CAP = 18000
+
+
+class BudgetExceeded(Exception):
+    pass
+
+
+def load_env(path: Path = ROOT / "pipeline" / ".env") -> dict[str, str]:
+    env = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                env[k.strip()] = v.strip()
+    return env
+
+
+def file_name(text: str, voice: str, model: str) -> str:
+    return hashlib.sha256(f"{model}\n{voice}\n{text}".encode("utf-8")).hexdigest() + ".mp3"
+
+
+def month_spent(month: str, usage: Path = USAGE) -> int:
+    if not usage.exists():
+        return 0
+    total = 0
+    for line in usage.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            rec = json.loads(line)
+            if rec["month"] == month:
+                total += rec["chars"]
+    return total
+
+
+def plan(words: list[str], voice: str, model: str, out: Path = OUT) -> list[tuple[str, str]]:
+    """(thai, file) for every word whose file does not exist yet."""
+    return [(w, f) for w in words if not (out / (f := file_name(w, voice, model))).exists()]
+
+
+def synthesize_elevenlabs(text: str, voice: str, model: str, key: str) -> bytes:
+    req = urllib.request.Request(
+        f"{API}/text-to-speech/{voice}?output_format=mp3_44100_64",
+        data=json.dumps({"text": text, "model_id": model}).encode("utf-8"),
+        headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as r:
+        ctype = r.headers.get("Content-Type", "")
+        body = r.read()
+    if not ctype.startswith("audio/") or not body:
+        raise RuntimeError(f"ElevenLabs returned {ctype or 'no content type'}, {len(body)} bytes, not audio")
+    return body
+
+
+def generate(words: list[str], voice: str, model: str, synth, cap: int = DEFAULT_CAP, now: datetime | None = None,
+             out: Path = OUT, usage: Path = USAGE, manifest: Path = MANIFEST) -> dict:
+    now = now or datetime.now(timezone.utc)
+    month = now.strftime("%Y-%m")
+    todo = plan(words, voice, model, out)
+    cost = sum(len(w) for w, _ in todo)
+    spent = month_spent(month, usage)
+    if spent + cost > cap:
+        raise BudgetExceeded(f"{month}: {spent} spent + {cost} for {len(todo)} word(s) = {spent + cost} > cap {cap}; nothing generated")
+
+    out.mkdir(parents=True, exist_ok=True)
+    mf = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
+    done = 0
+    for w in words:  # cache hits still get a manifest entry
+        f = file_name(w, voice, model)
+        if (out / f).exists():
+            mf[w] = f
+    for w, f in todo:
+        body = synth(w, voice, model)
+        tmp = out / (f + ".partial")
+        tmp.write_bytes(body)
+        tmp.rename(out / f)  # a crash leaves .partial, never a truncated .mp3 that the cache would trust
+        with usage.open("a", encoding="utf-8") as u:
+            u.write(json.dumps({"at": now.isoformat(timespec="seconds"), "month": month, "thai": w, "chars": len(w),
+                                "file": f, "model": model, "voice": voice}, ensure_ascii=False) + "\n")
+        mf[w] = f
+        manifest.write_text(json.dumps(mf, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        done += 1
+    manifest.write_text(json.dumps(mf, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return {"generated": done, "chars": cost, "cached": len(words) - len(todo), "month_total": spent + cost}
+
+
+def thai_models(key: str) -> list[str]:
+    req = urllib.request.Request(f"{API}/models", headers={"xi-api-key": key})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        models = json.load(r)
+    return [
+        f"{m['model_id']}  ({m.get('name', '')})"
+        for m in models
+        if m.get("can_do_text_to_speech") and any(l.get("language_id") == "th" for l in m.get("languages", []))
+    ]
+
+
+def main(argv: list[str]) -> int:
+    env = {**load_env(), **{k: v for k, v in os.environ.items() if k.startswith(("ELEVENLABS_", "AUDIO_"))}}
+    key = env.get("ELEVENLABS_API_KEY")
+    if argv[:1] == ["models"]:
+        if not key:
+            print("ELEVENLABS_API_KEY missing from pipeline/.env")
+            return 2
+        print("\n".join(thai_models(key)) or "no model lists Thai")
+        return 0
+    voice, model = env.get("ELEVENLABS_VOICE_ID"), env.get("ELEVENLABS_MODEL_ID")
+    missing = [k for k, v in (("ELEVENLABS_API_KEY", key), ("ELEVENLABS_VOICE_ID", voice), ("ELEVENLABS_MODEL_ID", model)) if not v]
+    words = [w["thai"] for w in json.loads((CONTENT / "words.enriched.json").read_text(encoding="utf-8"))]
+    cap = int(env.get("AUDIO_MONTHLY_CAP", DEFAULT_CAP))
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    if voice and model:
+        todo = plan(words, voice, model)
+        print(f"{len(words)} words, {len(words) - len(todo)} cached, {len(todo)} to generate: "
+              f"{sum(len(w) for w, _ in todo)} characters. {month}: {month_spent(month)} of {cap} spent.")
+    if missing:
+        print("missing from pipeline/.env: " + ", ".join(missing))
+        return 2
+    if "--go" not in argv:
+        print("dry run; nothing spent. Re-run with --go to generate.")
+        return 0
+    try:
+        r = generate(words, voice, model, lambda t, v, m: synthesize_elevenlabs(t, v, m, key), cap=cap)
+    except BudgetExceeded as e:
+        print(f"refused: {e}")
+        return 1
+    print(f"generated {r['generated']} ({r['chars']} characters), {r['cached']} cached; {month} total {r['month_total']} of {cap}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

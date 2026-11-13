@@ -80,3 +80,52 @@ export const reviews = sqliteTable(
   },
   (t) => [index("reviews_card").on(t.cardId)],
 );
+
+// ---------------------------------------------------------------- sign-in
+// Auth.js tables for one owner: magic-link tokens, the owner's user row, and
+// passkeys. Sessions are JWTs, so there is no sessions table. Shapes follow
+// the sibling apps (indie-degree, 1-percent-more-fluent), which read them
+// with raw SQL through src/server/auth-adapter.ts.
+
+export const users = sqliteTable("users", {
+  id: text("id").primaryKey(),
+  email: text("email").unique(),
+  name: text("name"),
+  image: text("image"),
+  emailVerified: text("email_verified"),
+  createdAt: text("created_at").notNull(),
+});
+
+export const accounts = sqliteTable(
+  "accounts",
+  {
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    provider: text("provider").notNull(),
+    providerAccountId: text("provider_account_id").notNull(),
+    type: text("type").notNull(),
+  },
+  (t) => [uniqueIndex("accounts_provider").on(t.provider, t.providerAccountId)],
+);
+
+export const verificationTokens = sqliteTable(
+  "verification_tokens",
+  {
+    identifier: text("identifier").notNull(),
+    token: text("token").notNull(),
+    expires: text("expires").notNull(),
+  },
+  (t) => [uniqueIndex("verification_tokens_pair").on(t.identifier, t.token)],
+);
+
+export const authenticators = sqliteTable("authenticators", {
+  credentialId: text("credential_id").primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  providerAccountId: text("provider_account_id").notNull(),
+  credentialPublicKey: text("credential_public_key").notNull(),
+  // Bumped by the authenticator on each use; going backwards means a cloned credential.
+  counter: integer("counter").notNull(),
+  credentialDeviceType: text("credential_device_type").notNull(),
+  credentialBackedUp: integer("credential_backed_up").notNull(),
+  transports: text("transports"),
+  createdAt: text("created_at").notNull(),
+});

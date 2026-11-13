@@ -1,0 +1,318 @@
+{
+ "_about": "Thai letter pages from English Wiktionary (https://en.wiktionary.org), CC BY-SA 4.0, by Wiktionary contributors: the page's Thai section (wikitext) and its rendered Paiboon rows. Fetched once by pipeline/letters_fetch.py; interpreted by pipeline/script.py.",
+ "ก": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "gɔɔ gɔɔ gài"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ข": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "kɔ̌ɔ kɔ̌ɔ kài"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฃ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "kɔ̌ɔ kɔ̌ɔ kùuat"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ค": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "kɔɔ kɔɔ kwaai"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฅ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "kɔɔ kɔɔ kon"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฆ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "kɔɔ kɔɔ rá-kang"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ง": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "ngɔɔ ngɔɔ nguu"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "จ": {
+  "thai_section": "==Thai==\n",
+  "paiboon_rows": [
+   "jɔɔ jɔɔ jaan",
+   "jà"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฉ": {
+  "thai_section": "==Thai==\n",
+  "paiboon_rows": [
+   "chɔ̌ɔ chɔ̂ɔ chà",
+   "chɔ̌ɔ chɔ̌ɔ chìng"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ช": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "chɔɔ chɔɔ cháang"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ซ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "sɔɔ sɔɔ sôo"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฌ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "chɔɔ chɔɔ chəə"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ญ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "yɔɔ yɔɔ yǐng"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฎ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "dɔɔ dɔɔ chá-daa"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฏ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "dtɔɔ dtɔɔ bpà-dtàk"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฐ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "tɔ̌ɔ tɔ̌ɔ tǎan"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฑ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "tɔɔ tɔɔ mon-too"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฒ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "tɔɔ tɔɔ pûu-tâo"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ณ": {
+  "thai_section": "==Thai==\n",
+  "paiboon_rows": [
+   "nɔɔ nɔɔ neen",
+   "ná"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ด": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "dɔɔ dɔɔ dèk"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ต": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "dtɔɔ dtɔɔ dtào"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ถ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "tɔ̌ɔ tɔ̌ɔ tǔng"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ท": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "tɔɔ tɔɔ tá-hǎan"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ธ": {
+  "thai_section": "==Thai==\n",
+  "paiboon_rows": [
+   "tɔɔ tɔɔ tong",
+   "tá"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "น": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "nɔɔ nɔɔ nǔu"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "บ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "bɔɔ bɔɔ bai-mái"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ป": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "bpɔɔ bpɔɔ bplaa"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ผ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "pɔ̌ɔ pɔ̌ɔ pʉ̂ng",
+   "pɔ̌ɔ"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฝ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "fɔ̌ɔ fɔ̌ɔ fǎa"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "พ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "pɔɔ pɔɔ paan"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฟ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "fɔɔ fɔɔ fan"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ภ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "pɔɔ pɔɔ sǎm-pao"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ม": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "mɔɔ mɔɔ máa"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ย": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "yɔɔ yɔɔ yák"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ร": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "rɔɔ rɔɔ rʉʉa",
+   "rɔɔ"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ล": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "lɔɔ lɔɔ ling"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ว": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "wɔɔ wɔɔ wɛ̌ɛn"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ศ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "sɔ̌ɔ sɔ̌ɔ sǎa-laa"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ษ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "sɔ̌ɔ sɔ̌ɔ rʉʉ-sǐi"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ส": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "sɔ̌ɔ sɔ̌ɔ sʉ̌ʉa"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ห": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "hɔ̌ɔ hɔ̌ɔ hìip"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฬ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "lɔɔ lɔɔ-jù-laa"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "อ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "ɔɔ ɔɔ àang",
+   "à-"
+  ],
+  "fetched": "2026-11-13"
+ },
+ "ฮ": {
+  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "paiboon_rows": [
+   "hɔɔ hɔɔ nók-hûuk"
+  ],
+  "fetched": "2026-11-13"
+ }
+}

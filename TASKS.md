@@ -35,7 +35,16 @@ letter or the build plan, and a bare task strands the *why*.
           "done for today". Owner still to do: a real morning session on the
           phone, the plan's milestone.
       `from: build plan Phase 1 + research 2026-11-11`
-- [ ] **Phase 2 — sentences and exercises**, approved plan 2026-11-12
+- [ ] **Script refresher + Duolingo-style format** (the build plan's Phase 3,
+      moved ahead of Phase 2 steps 3-5 by the owner, 2026-11-13).
+      Plan: `docs/phase-3-plan.md`.
+    - [ ] 1. Verified script data (`pipeline/script.py` → `content/script.json`)
+    - [ ] 2. Exercise kit, instant feedback, tap-to-answer daily review
+    - [ ] 3. Lesson path `/learn`, placement checks, misses → letter cards
+    - [ ] 4. Tone-rules drill and tone listening
+    - [ ] 5. Home, forgiving streak, weekly goal, finish screen
+      `from: owner 2026-11-13: "i need refresher. also following duolingo fun format and UX"`
+- [ ] **Phase 2 — sentences and exercises** (steps 3-5 paused behind the refresher), approved plan 2026-11-12
       (`docs/phase-2-plan.md`). Cast and pace decided by the owner.
     - [x] 1. **Done 2026-11-12.** `characters.json` + `pipeline/validate.py` (every token a seed
           word; particles/pronouns match the speaker; 3-8 tokens).

@@ -50,24 +50,42 @@ def _save(cache: dict) -> None:
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def api_get(url: str, what: str) -> dict:
+    """GET a MediaWiki API URL, retrying refusals rather than reading them as data.
+
+    Two refusals look like answers and must not be cached as one. HTTP 429:
+    measured, unthrottled requests are refused after about 10. And a maxlag
+    error, which arrives as HTTP 200 with an "error" body when the database
+    replicas lag. On 2026-11-13 that came back for 18 letter pages in a row,
+    and the first version stored all 18 as "no data". Only "missingtitle"
+    means the page is absent; any other error raises, never returns empty.
+    """
+    for attempt in range(8):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=20) as r:
+                data = json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+            time.sleep(float(e.headers.get("Retry-After") or 5 * (attempt + 1)))
+            continue
+        code = data.get("error", {}).get("code")
+        if code == "maxlag":
+            time.sleep(5 * (attempt + 1))
+            continue
+        if code and code != "missingtitle":
+            raise RuntimeError(f"Wiktionary error for {what}: {code}")
+        return data
+    raise RuntimeError(f"Wiktionary still refusing after 8 tries: {what}")
+
+
 def _fetch_rows(word: str) -> list[str]:
     url = API + "?" + urllib.parse.urlencode(
         {"action": "parse", "page": word, "prop": "text", "format": "json", "formatversion": "2", "maxlag": "5"}
     )
-    for attempt in range(6):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=20) as r:
-                data = json.load(r)
-            break
-        except urllib.error.HTTPError as e:
-            if e.code != 429:
-                raise
-            # Measured: unthrottled requests are refused after about 10.
-            time.sleep(float(e.headers.get("Retry-After") or 5 * (attempt + 1)))
-    else:
-        raise RuntimeError(f"Wiktionary still rate-limiting after 6 tries: {word}")
-    if "error" in data:  # missingtitle: no such page
-        return []
+    data = api_get(url, word)
+    if data.get("error", {}).get("code") == "missingtitle":
+        return []  # the page genuinely does not exist
     text = data.get("parse", {}).get("text", "")
     return [
         re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))).strip()

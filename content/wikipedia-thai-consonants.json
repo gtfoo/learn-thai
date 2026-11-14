@@ -1,0 +1,384 @@
+{
+ "_about": "Consonant table from English Wikipedia, 'Thai script' (https://en.wikipedia.org/wiki/Thai_script), CC BY-SA 4.0, Wikipedia contributors. Fetched 2026-11-14 by pipeline/wikipedia_fetch.py.",
+ "ก": {
+  "name": "ก ไก่",
+  "meaning": "chicken",
+  "ipa_initial": "k",
+  "ipa_finals": [
+   "k"
+  ],
+  "class": "mid"
+ },
+ "ข": {
+  "name": "ข ไข่",
+  "meaning": "egg",
+  "ipa_initial": "kʰ",
+  "ipa_finals": [
+   "k"
+  ],
+  "class": "high"
+ },
+ "ฃ": {
+  "name": "ฃ ขวด",
+  "meaning": "bottle (obsolete)",
+  "ipa_initial": "kʰ",
+  "ipa_finals": [],
+  "class": "high"
+ },
+ "ค": {
+  "name": "ค ควาย",
+  "meaning": "water buffalo",
+  "ipa_initial": "kʰ",
+  "ipa_finals": [
+   "k"
+  ],
+  "class": "low"
+ },
+ "ฅ": {
+  "name": "ฅ คน",
+  "meaning": "human, person (obsolete)",
+  "ipa_initial": "kʰ",
+  "ipa_finals": [],
+  "class": "low"
+ },
+ "ฆ": {
+  "name": "ฆ ระฆัง",
+  "meaning": "bell",
+  "ipa_initial": "kʰ",
+  "ipa_finals": [
+   "k"
+  ],
+  "class": "low"
+ },
+ "ง": {
+  "name": "ง งู",
+  "meaning": "snake",
+  "ipa_initial": "ŋ",
+  "ipa_finals": [
+   "ŋ"
+  ],
+  "class": "low"
+ },
+ "จ": {
+  "name": "จ จาน",
+  "meaning": "plate",
+  "ipa_initial": "tɕ",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "mid"
+ },
+ "ฉ": {
+  "name": "ฉ ฉิ่ง",
+  "meaning": "ching",
+  "ipa_initial": "tɕʰ",
+  "ipa_finals": [],
+  "class": "high"
+ },
+ "ช": {
+  "name": "ช ช้าง",
+  "meaning": "elephant",
+  "ipa_initial": "tɕʰ",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "low"
+ },
+ "ซ": {
+  "name": "ซ โซ่",
+  "meaning": "chain",
+  "ipa_initial": "s",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "low"
+ },
+ "ฌ": {
+  "name": "ฌ เฌอ",
+  "meaning": "tree",
+  "ipa_initial": "tɕʰ",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "low"
+ },
+ "ญ": {
+  "name": "ญ หญิง",
+  "meaning": "woman",
+  "ipa_initial": "j",
+  "ipa_finals": [
+   "n"
+  ],
+  "class": "low"
+ },
+ "ฎ": {
+  "name": "ฎ ชฎา",
+  "meaning": "makuṭa",
+  "ipa_initial": "d",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "mid"
+ },
+ "ฏ": {
+  "name": "ฏ ปฏัก",
+  "meaning": "goad, javelin, spear",
+  "ipa_initial": "t",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "mid"
+ },
+ "ฐ": {
+  "name": "ฐ ฐาน",
+  "meaning": "pedestal",
+  "ipa_initial": "tʰ",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "high"
+ },
+ "ฑ": {
+  "name": "ฑ มณโฑ",
+  "meaning": "Montho",
+  "ipa_initial": "tʰ/ or /d",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "low"
+ },
+ "ฒ": {
+  "name": "ฒ ผู้เฒ่า",
+  "meaning": "elder",
+  "ipa_initial": "tʰ",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "low"
+ },
+ "ณ": {
+  "name": "ณ เณร",
+  "meaning": "samanera",
+  "ipa_initial": "n",
+  "ipa_finals": [
+   "n"
+  ],
+  "class": "low"
+ },
+ "ด": {
+  "name": "ด เด็ก",
+  "meaning": "child",
+  "ipa_initial": "d",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "mid"
+ },
+ "ต": {
+  "name": "ต เต่า",
+  "meaning": "turtle",
+  "ipa_initial": "t",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "mid"
+ },
+ "ถ": {
+  "name": "ถ ถุง",
+  "meaning": "sack",
+  "ipa_initial": "tʰ",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "high"
+ },
+ "ท": {
+  "name": "ท ทหาร",
+  "meaning": "soldier",
+  "ipa_initial": "tʰ",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "low"
+ },
+ "ธ": {
+  "name": "ธ ธง",
+  "meaning": "flag",
+  "ipa_initial": "tʰ",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "low"
+ },
+ "น": {
+  "name": "น หนู",
+  "meaning": "mouse, rat",
+  "ipa_initial": "n",
+  "ipa_finals": [
+   "n"
+  ],
+  "class": "low"
+ },
+ "บ": {
+  "name": "บ ใบไม้",
+  "meaning": "leaf",
+  "ipa_initial": "b",
+  "ipa_finals": [
+   "p"
+  ],
+  "class": "mid"
+ },
+ "ป": {
+  "name": "ป ปลา",
+  "meaning": "fish",
+  "ipa_initial": "p",
+  "ipa_finals": [
+   "p"
+  ],
+  "class": "mid"
+ },
+ "ผ": {
+  "name": "ผ ผึ้ง",
+  "meaning": "bee",
+  "ipa_initial": "pʰ",
+  "ipa_finals": [],
+  "class": "high"
+ },
+ "ฝ": {
+  "name": "ฝ ฝา",
+  "meaning": "lid",
+  "ipa_initial": "f",
+  "ipa_finals": [],
+  "class": "high"
+ },
+ "พ": {
+  "name": "พ พาน",
+  "meaning": "phan",
+  "ipa_initial": "pʰ",
+  "ipa_finals": [
+   "p"
+  ],
+  "class": "low"
+ },
+ "ฟ": {
+  "name": "ฟ ฟัน",
+  "meaning": "tooth",
+  "ipa_initial": "f",
+  "ipa_finals": [
+   "p"
+  ],
+  "class": "low"
+ },
+ "ภ": {
+  "name": "ภ สำเภา",
+  "meaning": "junk",
+  "ipa_initial": "pʰ",
+  "ipa_finals": [
+   "p"
+  ],
+  "class": "low"
+ },
+ "ม": {
+  "name": "ม ม้า",
+  "meaning": "horse",
+  "ipa_initial": "m",
+  "ipa_finals": [
+   "m"
+  ],
+  "class": "low"
+ },
+ "ย": {
+  "name": "ย ยักษ์",
+  "meaning": "giant, yaksha",
+  "ipa_initial": "j",
+  "ipa_finals": [
+   "j"
+  ],
+  "class": "low"
+ },
+ "ร": {
+  "name": "ร เรือ",
+  "meaning": "boat, ship",
+  "ipa_initial": "r",
+  "ipa_finals": [
+   "n"
+  ],
+  "class": "low"
+ },
+ "ล": {
+  "name": "ล ลิง",
+  "meaning": "monkey",
+  "ipa_initial": "l",
+  "ipa_finals": [
+   "n",
+   "w"
+  ],
+  "class": "low"
+ },
+ "ว": {
+  "name": "ว แหวน",
+  "meaning": "ring",
+  "ipa_initial": "w",
+  "ipa_finals": [
+   "w"
+  ],
+  "class": "low"
+ },
+ "ศ": {
+  "name": "ศ ศาลา",
+  "meaning": "pavilion, sala",
+  "ipa_initial": "s",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "high"
+ },
+ "ษ": {
+  "name": "ษ ฤๅษี",
+  "meaning": "rishi",
+  "ipa_initial": "s",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "high"
+ },
+ "ส": {
+  "name": "ส เสือ",
+  "meaning": "tiger, big cat",
+  "ipa_initial": "s",
+  "ipa_finals": [
+   "t"
+  ],
+  "class": "high"
+ },
+ "ห": {
+  "name": "ห หีบ",
+  "meaning": "chest, box",
+  "ipa_initial": "h",
+  "ipa_finals": [],
+  "class": "high"
+ },
+ "ฬ": {
+  "name": "ฬ จุฬา",
+  "meaning": "chula kite",
+  "ipa_initial": "l",
+  "ipa_finals": [
+   "n"
+  ],
+  "class": "low"
+ },
+ "อ": {
+  "name": "อ อ่าง",
+  "meaning": "basin, tub",
+  "ipa_initial": "ʔ",
+  "ipa_finals": [],
+  "class": "mid"
+ },
+ "ฮ": {
+  "name": "ฮ นกฮูก",
+  "meaning": "owl",
+  "ipa_initial": "h",
+  "ipa_finals": [],
+  "class": "low"
+ }
+}

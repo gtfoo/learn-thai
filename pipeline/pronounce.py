@@ -58,7 +58,7 @@ for _letters, _snd in [
         _SOUNDS.setdefault(_c, set()).add(_snd)
 # Codas, which sound different from the same letter as an onset.
 _CODA_FROM = {
-    "k̚": "กขคฆ", "t̚": "จชซฎฏฐฑฒดตถทธศษส", "p̚": "บปพฟภ",
+    "k̚": "กขคฆ", "t̚": "จชซฌฎฏฐฑฒดตถทธศษส", "p̚": "บปพฟภ",  # ฌ added 2026-11-14: Wikipedia's table caught it missing
     "n": "ณนญรลฬ",  # ร ล ญ ฬ end a syllable as n (อาหาร, ผลไม้)
     "m": "มำ",      # ำ is a vowel with an m in it (ทำ, น้ำ)
 }

@@ -1,318 +1,318 @@
 {
  "_about": "Thai letter pages from English Wiktionary (https://en.wiktionary.org), CC BY-SA 4.0, by Wiktionary contributors: the page's Thai section (wikitext) and its rendered Paiboon rows. Fetched once by pipeline/letters_fetch.py; interpreted by pipeline/script.py.",
  "ก": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Etymology===\nCognate with {{cog|lo|ກ}} and {{cog|km|ក}}.\n\n===Pronunciation===\n{{th-pron|กอ|กอ ไก่}}\n* {{homophone|th|กอ}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|กอ ไก่}}''' ({{lang|th|ก [[ไก่]]}}), the [[first]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai mid-consonant class}}\n\n{{cln|th|mid consonants}}",
   "paiboon_rows": [
    "gɔɔ gɔɔ gài"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ข": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ขอ|ขอ ไข่}}\n* {{homophone|th|ฃ|ขอ}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ขอ ไข่}}''' ({{lang|th|ข [[ไข่]]}}), the [[second]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n\n{{cln|th|high consonants}}",
   "paiboon_rows": [
    "kɔ̌ɔ kɔ̌ɔ kài"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฃ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ขอ|ขอ ขวด}}\n* {{homophone|th|ข|ขอ}}\n\n===Letter===\n{{th-letter}}\n\n# {{lb|th|obsolete}} '''{{xlit|th|ขอ ขวด}}''' ({{lang|th|ฃ [[ขวด]]}}), the [[third]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n* There are no words with the letter ฃ in the Thai dictionary, because this letter is obsolete.\n\n{{cln|th|high consonants}}",
   "paiboon_rows": [
    "kɔ̌ɔ kɔ̌ɔ kùuat"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ค": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|คอ|คอ ควาย}}\n\n===Etymology 1===\n\n====Letter====\n{{th-letter}}\n\n# '''{{xlit|th|คอ ควาย}}''' ({{lang|th|ค [[ควาย]]}}), the [[fourth]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n=====Usage notes=====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n===Etymology 2===\n{{initialism|th|ควย|gloss=[[penis]]}}.\n\n====Interjection====\n{{th-interj}}\n\n# {{lb|th|internet slang|texting|jocular|vulgar}} {{n-g|an expression of anger, frustration, disapproval, or disagreement.}}\n\n====Noun====\n{{th-noun}}\n\n# {{lb|th|internet slang|texting|jocular|vulgar}} [[penis]]\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "kɔɔ kɔɔ kwaai"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฅ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|คอ|คอ คน}}\n\n===Letter===\n{{th-letter}}\n\n# {{lb|th|obsolete}} '''{{xlit|th|คอ คน}}''' ({{lang|th|ค [[คน]]}}), the [[fifth]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n* The letter ฅ is rarely used in [[Thailand]] now. There are very few words that begin with the letter ฅ in the Thai dictionary.\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "kɔɔ kɔɔ kon"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฆ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|คอ|คอ ระ-คัง}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|คอ ระ-คัง}}''' ({{lang|th|ฆ [[ระฆัง]]}}), the [[sixth]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "kɔɔ kɔɔ rá-kang"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ง": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|งอ|งอ งู}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|งอ งู}}''' ({{lang|th|ง [[งู]]}}), the [[seventh]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "ngɔɔ ngɔɔ nguu"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "จ": {
-  "thai_section": "==Thai==\n",
+  "thai_section": "==Thai==\n\n===Etymology 1===\n\n====Pronunciation====\n{{th-pron|จอ|จอ จาน}}\n\n====Letter====\n{{th-letter}}\n\n# '''{{xlit|th|จอ จาน}}''' ({{lang|th|จ [[จาน]]}}), the [[eighth]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n=====Usage notes=====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai mid consonant class}}\n\n===Etymology 2===\n\n====Pronunciation====\n{{th-pron|จะ}}\n\n====Verb====\n{{th-verb form|phon=jà}}\n\n# {{lb|th|auxiliary}} {{obsolete form of|th|จะ}}\n\n====Adverb====\n{{th-adv form|phon=jà}}\n\n# {{obsolete form of|th|จะ}}\n\n{{cln|th|mid consonants}}",
   "paiboon_rows": [
    "jɔɔ jɔɔ jaan",
    "jà"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฉ": {
-  "thai_section": "==Thai==\n",
+  "thai_section": "==Thai==\n\n===Etymology 1===\n{{bor+|th|pi|cha|ฉ|t=[[six]]}}.\n\n====Alternative forms====\n* {{alt|th|ษัฑ|ษัษ|ษัฏ|ษัณ}}\n\n====Pronunciation====\n{{th-pron|ฉอ|ช่อ|ฉะ}}\n\n=====Usage notes=====\n* Pronounced {{lang|th|ฉะ}} (''chà'') when used in law.<ref>{{cite-web|th|author=ราชบัณฑิตยสถาน|authorlink=w:Royal Society of Thailand|title=ภาษาทางกฎหมาย|work=คลังความรู้|titleurl=http://www.royin.go.th/?knowledges=ภาษาทางกฎหมาย|year=1997|publisher=ราชบัณฑิตยสถาน|accessdate=2017-05-03|location=กรุงเทพฯ}}</ref>\n\n====Adjective====\n{{th-adj|-}}\n\n# [[sixth]].\n\n====Numeral====\n{{th-num}}\n\n# [[six]].\n#* '''2016''', ''[http://www.ratchakitcha.soc.go.th/DATA/PDF/2559/A/092/1.PDF กฎกระทรวงแบ่งส่วนราชการสำนักเลขาธิการคณะรัฐมนตรี สำนักนายกรัฐมนตรี พ.ศ. ๒๕๕๙]''\n#*: {{ux|th|[[อาศัย]][[อำนาจ]][[ตาม]][[ความ]][[ใน]][[มาตรา]] [[๘]] [[ฉ]] [[แห่ง]][[พระราชบัญญัติ]][[ระเบียบบริหาร]][[ราชการ]][[แผ่นดิน]] [[พ.ศ.]] [[๒]][[๕]][[๓]][[๔]] [[ซึ่ง]][[แก้ไขเพิ่มเติม]][[โดย]][[พระราชบัญญัติ]][[ระเบียบบริหาร]][[ราชการ]][[แผ่นดิน]] [[(]][[ฉบับ]][[ที่]] [[๔]][[)]] [[พ.ศ.]] [[๒]][[๕]][[๔]][[๓]] [[นายกรัฐมนตรี]][[จึง]][[ออก]][[กฎกระทรวง]][[ไว้]][[ดังต่อไปนี้]]|t=By virtue of Section 8 '''''sex'''''<!--\"sex\" is Latin for \"six\", used in law--> of the National Government Organisation Act 1991, which has been amended by the National Government Organisation Act (No. 4) 2000, the Prime Minister hereby lays down the following ministerial regulation:|tr=aa-sǎi am-nâat dtaam kwaam nai mâat-dtraa bpɛ̀ɛt '''chà''' hɛ̀ng prá-râat-chá-ban-yàt rá-bìiap-bɔɔ-rí-hǎan râat-chá-gaan pɛ̀n-din pút-tá-sàk-gà-ràat sɔ̌ɔng pan hâa rɔ́ɔi sǎam-sìp sìi sʉ̂ng gɛ̂ɛ-kǎi-pə̂əm-dtəəm dooi prá-râat-chá-ban-yàt rá-bìiap-bɔɔ-rí-hǎan râat-chá-gaan pɛ̀n-din (chà-bàp tîi sìi) pút-tá-sàk-gà-ràat sɔ̌ɔng pan hâa rɔ́ɔi sìi-sìp sǎam naa-yók-rát-tà-mon-dtrii jʉng ɔ̀ɔk gòt-grà-suuang wái dang-dtɔ̀ɔ-bpai-níi}}\n\n=====Derived terms=====\n{{col3\n|th|{{l|th|ฉกษัตริย์}}\n|{{l|th|ฉกามาพจร}}\n|{{l|th|ฉกามาวจร}}\n|{{l|th|ฉทวาร}}\n|{{l|th|ฉทานศาลา}}\n|{{l|th|ฉศก}}\n}}\n\n===Etymology 2===\n\n====Pronunciation====\n{{th-pron|ฉอ|ฉอ ฉิ่ง}}\n\n====Letter====\n{{th-letter}}\n{{wp|th:}}\n\n# '''{{xlit|th|ฉอ ฉิ่ง}}''' ({{lang|th|ฉ [[ฉิ่ง]]}}), the [[ninth]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n=====Usage notes=====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n\n===References===\n{{reflist}}\n\n{{cln|th|high consonants|1-letter words|terms with irregular pronunciations}}\n{{C|th|Six}}",
   "paiboon_rows": [
    "chɔ̌ɔ chɔ̂ɔ chà",
    "chɔ̌ɔ chɔ̌ɔ chìng"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ช": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ชอ|ชอ ช้าง}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ชอ ช้าง}}''' ({{lang|th|ช [[ช้าง]]}}), the [[tenth]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "chɔɔ chɔɔ cháang"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ซ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ซอ|ซอ โซ่}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ซอ โซ่}}''' ({{lang|th|ซ [[โซ่]]}}), the 11th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "sɔɔ sɔɔ sôo"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฌ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ชอ|ชอ เชอ}}\n\n===Letter===\n{{th-letter}}\n\n# {{xlit|th|ชอ เชอ}} ({{lang|th|ฌ [[เฌอ]]}}), the 12th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "chɔɔ chɔɔ chəə"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ญ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ยอ|ยอ หฺยิง}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ยอ หฺยิง}}''' ({{lang|th|ญ [[หญิง]]}}), the 13th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n* In the final position letter ญ is pronounced as \"n\", not \"y\" [j], e.g. {{l|th|บุญ}} /bun˧/\n* When it has a below vowel, its below mark disappears. It occurs automatically in computer system.\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "yɔɔ yɔɔ yǐng"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฎ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ดอ|ดอ ชะ-ดา}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ดอ ชะ-ดา}}''' ({{lang|th|ฎ [[ชฎา]]}}), the 14th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai mid-consonant class}}\n* This is a rare Thai letter.\n\n===See also===\n* {{th-l|ด|p=ดอ เด็ก}} (''a Thai letter with the same pronunciation of the same class'')\n\n{{cln|th|mid consonants}}",
   "paiboon_rows": [
    "dɔɔ dɔɔ chá-daa"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฏ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ตอ|ตอ ปะ-ตัก}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ตอ ปะ-ตัก}}''' ({{lang|th|ฏ [[ปฏัก]]}}), the 15th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai mid-consonant class}}\n* This is a rare Thai letter.\n\n===See also===\n* {{th-l|ต|p=ตอ เต่า}} (''a Thai letter with the same pronunciation of the same class'')\n\n{{cln|th|mid consonants}}",
   "paiboon_rows": [
    "dtɔɔ dtɔɔ bpà-dtàk"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฐ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ถอ|ถอ ถาน}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ถอ ถาน}}''' ({{lang|th|ฐ [[ฐาน]]}}), the 16th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n* This is a rare Thai letter.\n* Any diacritic attached below this letter will replace the default mark underneath, which is automatically performed by computers.\n\n===See also===\n* {{th-l|ถ|p=ถอ สามถา}} (''a Thai letter with the same pronunciation of the same class'')\n\n{{cln|th|high consonants}}",
   "paiboon_rows": [
    "tɔ̌ɔ tɔ̌ɔ tǎan"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฑ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ทอ|ทอ มน-โท}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ทอ มน-โท}}''' ({{lang|th|ฑ [[มณโฑ]]}}), the 17th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n* This is a rare Thai letter.\n\n===See also===\n* {{th-l|ท|p=ทอ ทะ-หาน}} (''a Thai letter with the same pronunciation of the same class'')\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "tɔɔ tɔɔ mon-too"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฒ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ทอ|ทอ พู่-เท่า}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ทอ พู่-เท่า}}''' ({{lang|th|ฒ [[ผู้เฒ่า]]}}), the 18th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n* This is a rare Thai letter.\n\n===See also===\n* {{th-l|ท|p=ทอ ทะ-หาน}} (''a Thai letter with the same pronunciation of the same class'')\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "tɔɔ tɔɔ pûu-tâo"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ณ": {
-  "thai_section": "==Thai==\n",
+  "thai_section": "==Thai==\n\n===Etymology 1===\n{{wp|th:}}\n\n====Pronunciation====\n{{th-pron|นอ|นอ เนน}}\n\n====Letter====\n{{th-letter}}\n\n# '''{{xlit|th|นอ เนน}}''' ({{lang|th|ณ [[เณร]]}}), the 19th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n=====Usage notes=====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n====See also====\n* {{th-l|น|p=นอ หฺนู}} (''a Thai letter with the same pronunciation of the same class'')\n\n===Etymology 2===\n{{unc|th}}. Probably a [[corrupt]]ed form of {{l|th|ใน}}, according to some. Compare {{der|th|okz|ណា|tr=ṇā}}, {{m|okz|នា|tr=nā|gloss=[[place]], [[position]], [[site]], [[location]]; [[destination]]; [[time]], [[moment]], [[occasion]]; etc}}; Modern {{cog|km|ណា}}, {{m|km|នា}}; {{cog|omx|na}}, {{cog|lo|ນະ}}.\n\n====Alternative forms====\n* {{sense|archaic}} {{l|th|ณะ}}\n\n====Pronunciation====\n{{th-pron|นะ}}\n\n====Preposition====\n{{th-prep|phon=นะ}}\n\n# [[at]]; [[in]]; [[on]].\n# {{lb|th|[[use]]d as [[part]] of [[noble]] [[family]] [[name]]s}} [[of]]; [[from]].\n\n====See also====\n* nobiliary particles in other languages: German \"[[von]]\"; French, Spanish, and Portuguese \"[[de]]\"\n\n{{cln|th|low consonants|1-letter words|terms with irregular pronunciations}}",
   "paiboon_rows": [
    "nɔɔ nɔɔ neen",
    "ná"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ด": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ดอ|ดอ เด็ก}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ดอ เด็ก}}''' ({{lang|th|ด [[เด็ก]]}}), the 20th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai mid-consonant class}}\n\n{{cln|th|mid consonants}}",
   "paiboon_rows": [
    "dɔɔ dɔɔ dèk"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ต": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ตอ|ตอ เต่า}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ตอ เต่า}}''' ({{lang|th|ต [[เต่า]]}}), the 21st [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n#: (All words started with '''ต''':) {{th-x|ตา ตี๋ ตก ต้น ตาล ตอ ตาล ตำ ตูด ตาย ใต้ ต้น ตาล|A [[Chinese]] [[old man]] [[falls]] from a [[palm tree]]. A palm tree's [[stump]] [[stabs]] him. He [[dies]] under a palm tree.}}\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai mid-consonant class}}\n\n{{cln|th|mid consonants}}",
   "paiboon_rows": [
    "dtɔɔ dtɔɔ dtào"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ถ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ถอ|ถอ ถุง}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ถอ ถุง}}''' ({{lang|th|ถ [[ถุง]]}}), the 22nd [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n\n{{cln|th|high consonants}}",
   "paiboon_rows": [
    "tɔ̌ɔ tɔ̌ɔ tǔng"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ท": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ทอ|ทอ ทะ-หาน}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ทอ ทะ-หาน}}''' ({{lang|th|ท [[ทหาร]]}}), the 23rd [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "tɔɔ tɔɔ tá-hǎan"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ธ": {
-  "thai_section": "==Thai==\n",
+  "thai_section": "==Thai==\n\n===Etymology 1===\n{{wp|th:}}\n\n====Pronunciation====\n{{th-pron|ทอ|ทอ ทง}}\n\n====Letter====\n{{th-letter}}\n\n# '''{{xlit|th|ทอ ทง}}''' ({{lang|th|ธ [[ธง]]}}), the [[twenty-fourth]] [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]].\n\n=====Usage notes=====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n===Etymology 2===\n{{rfe|th|The \"dh-\" consonant suggests a loanword from an Indic language, though comparanda appear lacking.}}\n\n====Pronunciation====\n{{th-pron|ทะ}}\n\n====Pronoun====\n{{th-pronoun|phon=ทะ}}\n\n# {{lb|th|chiefly|poetic}} {{n-g|a [[third person]] [[pronoun]], [[often]] [[use]]d to [[refer]] to a [[person]] in [[authority]].}}\n#* ''{{w|th:ลิลิตพระลอ|ลิลิตพระลอ}}'':\n#*: {{ux|th|[[เมื่อนั้น]][[อนงค์]][[เทพี]] [[ชนนี]][[นาฏ]][[ราช]][[รันทด]] [[สลด]][[หฤทัย]][[ดั่ง]][[จะ]][[หว่า]] [[ท้าว]] [[ธ]] [[ก็]][[ว่า]][[เจ้า]][[ลอ]][[ลักษณ์]] [[แม่]][[รัก]][[เจ้า]][[แม่]][[นา]] [[รัก]][[ยิ่ง]][[ตา]][[ยิ่ง]][[ตัว]] [[รัก]][[ยิ่ง]][[หัว]][[ยิ่ง]][[ชีพ]]|tr=mʉ̂ʉa-nán à-nong tee-pii · chon-ná-nii nâat râat ran-tót · sà-lòt hà-rʉ́-tai dàng jà wàa · táao '''tá''' gɔ̂ɔ wâa jâo lɔɔ lák · mɛ̂ɛ rák jâo mɛ̂ɛ naa · rák yîng dtaa yîng dtuua · rák yîng hǔua yîng chîip|t=At that time, Her Majesty the Queen Mother weeps and wails as if to die. '''She''', the queen, then says: \"Lo the beautiful son of mine, I do love you. I do love you more than my own eyes and body. I do love you even more than my own head and life.\"}}\n#* ''{{w|th:ลิลิตพระลอ|ลิลิตพระลอ}}'':\n#*: {{ux|th|[[ส่วน]][[สมเด็จ]][[ดาราวดี]] [[พระชนนี]][[รู้]][[ข่าว]]...[[ธ]] [[ก็]][[ทรง]][[คานหาม]] [[ให้]][[ตาม]][[เสด็จ]][[เดียรดาษ]] [[ถึง]][[ปราสาท]][[สอง]][[ศรี]]|tr=sùuan sǒm-dèt daa-raa-wá-dii · prá-chon-ná-nii rúu kàao · ...'''tá''' gɔ̂ɔ song kaan-hǎam · hâi dtaam sà-dèt diia-rá-dàat · tʉ̌ng bpraa-sàat sɔ̌ɔng sǐi|t=As for Her Majesty Tārāvatī the Queen Mother, upon learning the news...'''she''' then proceeds in a palanquin, with a great many people following her till reaching the palace of the two princesses.}}\n#* ''{{w|Yuan Phai|ยวนพ่าย}}'':\n#*: {{ux|th|[[บัดนั้น]][[ข้า]][[ผู้]][[หื่น]] [[เหน]][[กล]] [[แกว่น]][[นา]] [[ธ]] [[สั่ง]][[ใด]][[ตน]][[ตรา]] [[ถ่อง]][[ถ้วน]] [[ยัง]][[ชยงชื่น]][[ดล]][[โดย]] [[คำ]][[ราช]] [[เร็ว]][[แฮ]] [[เชอง]][[ชอบ]][[เชอง]][[ใด]][[ล้วน]] [[เลือก]][[แถลง]] [[ฯ]]|t=At that time, the fervent servant found the stated stratagems beneficial. So whatever '''His Majesty''' declared to him he committed to his memory clearly. Thereupon he departed to Chiang Chuen with dispatch as commanded by the royal edict. There he demonstrated to them whatever trick or tactic that he found excellent.|tr=bàt-nán kâa pûu hʉ̀ʉn · hěn gon · gwɛ̀n naa · '''tá''' sàng dai dton dtraa · tɔ̀ng tûuan · yang chiiang-chʉ̂ʉn don dooi · kam râat · reo hɛɛ · chəəng chɔ̂ɔp chəəng dai lúuan · lʉ̂ʉak tà-lɛ̌ɛng}}\n#* '''1913''', {{w|Narisara Nuwattiwong|สมเด็จพระเจ้าบรมวงศ์เธอ เจ้าฟ้าจิตรเจริญ กรมพระยานริศรานุวัดติวงศ์}}, ''{{w|Sansoen Phra Barami|สรรเสริญพระบารมี}}'':\n#*: {{ux|th|[[ธ]] [[ประสงค์]][[ใด]]|tr='''tá''' bprà-sǒng dai|t=Whatever '''he''' [the king] wishes for.}}\n\n===Further reading===\n* {{R:th:TDP}}\n\n{{cln|th|low consonants|1-letter words|personal pronouns|third person pronouns}}",
   "paiboon_rows": [
    "tɔɔ tɔɔ tong",
    "tá"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "น": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|นอ|นอ หฺนู}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|นอ หฺนู}}''' ({{lang|th|น [[หนู]]}}), the 25th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "nɔɔ nɔɔ nǔu"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "บ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|บอ|บอ ใบ-ไม้}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|บอ ไบ-ม้าย}}''' ({{lang|th|บ [[ใบไม้]]}}), the 26th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai mid-consonant class}}\n\n===Adverb===\n{{th-adv|-}}\n\n# [[no]]; [[not]].\n\n{{cln|th|mid consonants|1-letter words}}",
   "paiboon_rows": [
    "bɔɔ bɔɔ bai-mái"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ป": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ปอ|ปอ ปฺลา}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ปอ ปฺลา}}''' ({{lang|th|ป [[ปลา]]}}), the 27th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai mid-consonant class}}\n\n{{cln|th|mid consonants}}",
   "paiboon_rows": [
    "bpɔɔ bpɔɔ bplaa"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ผ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Etymology 1===\n\n====Pronunciation====\n{{th-pron|ผอ|ผอ ผึ้ง}}\n\n====Letter====\n{{th-letter}}\n\n# '''{{xlit|th|ผอ ผึ้ง}}''' ({{lang|th|ผ [[ผึ้ง]]}}), the 28th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n=====Usage notes=====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n\n===Etymology 2===\n\n====Pronunciation====\n{{th-pron|ผอ}}\n\n====Noun====\n{{th-noun}}\n\n# {{initialism of|th|ผ่าน||passed; satisfied}}, used as a [[grade]].\n\n{{cln|th|high consonants}}\n{{C|th|Education}}",
   "paiboon_rows": [
    "pɔ̌ɔ pɔ̌ɔ pʉ̂ng",
    "pɔ̌ɔ"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฝ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ฝอ|ฝอ ฝา}}\n\n===Etymology 1===\n\n====Letter====\n{{th-letter}}\n\n# '''{{xlit|th|ฝอ ฝา}}''' ({{lang|th|ฝ [[ฝา]]}}), the 29th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n=====Usage notes=====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n\n===Etymology 2===\nAbbreviation of [[ฝรั่ง]]\n\n====Noun====\n{{th-noun}}\n\n# {{lb|th|slang}} {{abbreviation of|th|ฝรั่ง}}\n\n{{cln|th|high consonants}}",
   "paiboon_rows": [
    "fɔ̌ɔ fɔ̌ɔ fǎa"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "พ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|พอ|พอ พาน}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|พอ พาน}}''' ({{lang|th|พ [[พาน]]}}), the 30th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "pɔɔ pɔɔ paan"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฟ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ฟอ|ฟอ ฟัน}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ฟอ ฟัน}}''' ({{lang|th|ฟ [[ฟัน]]}}), the 31st [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "fɔɔ fɔɔ fan"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ภ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|พอ|พอ สำ-เพา}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|พอ สำ-เพา}}''' ({{lang|th|ภ [[สำเภา]]}}), the 32nd [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n===See also===\n* {{th-l|พ|p=พอ พาน}} (''a Thai letter with the same pronunciation of the same class'')\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "pɔɔ pɔɔ sǎm-pao"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ม": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|มอ|มอ ม้า}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|มอ ม้า}}''' ({{lang|th|ม [[ม้า]]}}), the 33rd [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "mɔɔ mɔɔ máa"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ย": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ยอ|ยอ ยัก}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ยอ ยัก}}''' ({{lang|th|ย [[ยักษ์]]}}), the 34th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "yɔɔ yɔɔ yák"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ร": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Etymology 1===\n\n====Pronunciation====\n{{th-pron|รอ|รอ เรือ}}\n\n====Letter====\n{{th-letter}}\n\n# '''{{xlit|th|รอ เรือ}}''' ({{lang|th|ร [[เรือ]]}}), the 35th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n=====Usage notes=====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n===Etymology 2===\n\n====Pronunciation====\n{{th-pron|รอ}}\n\n====Noun====\n{{th-noun}}\n\n# {{initialism of|th|[[รอ]][[ประเมิน]][[ผล]]||awaiting evaluation; incomplete}}, used as a [[grade]].\n\n{{cln|th|low consonants}}\n{{C|th|Education}}",
   "paiboon_rows": [
    "rɔɔ rɔɔ rʉʉa",
    "rɔɔ"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ล": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ลอ|ลอ ลิง}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ลอ ลิง}}''' ({{lang|th|ล [[ลิง]]}}), the 36th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "lɔɔ lɔɔ ling"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ว": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|วอ|วอ แหฺวน}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|วอ แหฺวน}}''' ({{lang|th|ว [[แหวน]]}}), the 37th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n* When ว ends a syllable, it's always part of a vowel\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "wɔɔ wɔɔ wɛ̌ɛn"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ศ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|สอ|สอ สา-ลา}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ศอ สา-ลา}}''' ({{lang|th|ศ [[ศาลา]]}}), the 38th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n* {{th-l|ษ|p=สอ รือ-สี}} (''a Thai letter with the same pronunciation of the same class'')\n* {{th-l|ส|p=สอ เสือ}} (''a Thai letter with the same pronunciation of the same class'')\n\n{{cln|th|high consonants}}",
   "paiboon_rows": [
    "sɔ̌ɔ sɔ̌ɔ sǎa-laa"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ษ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|สอ|สอ รือ-สี}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ศอ รือ-สี}}''' ({{lang|th|ษ [[ฤๅษี]]}}), the 39th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n* {{th-l|ศ|p=สอ สา-ลา}} (''a Thai letter with the same pronunciation of the same class'')\n* {{th-l|ส|p=สอ เสือ}} (''a Thai letter with the same pronunciation of the same class'')\n\n{{cln|th|high consonants}}",
   "paiboon_rows": [
    "sɔ̌ɔ sɔ̌ɔ rʉʉ-sǐi"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ส": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|สอ|สอ เสือ}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ศอ เสือ}}''' ({{lang|th|ส [[เสือ]]}}), the 40th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n* {{th-l|ศ|p=สอ สา-ลา}} (''a Thai letter with the same pronunciation of the same class'')\n* {{th-l|ษ|p=สอ รือ-สี}} (''a Thai letter with the same pronunciation of the same class'')\n\n{{cln|th|high consonants}}",
   "paiboon_rows": [
    "sɔ̌ɔ sɔ̌ɔ sʉ̌ʉa"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ห": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|หอ|หอ หีบ}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|หอ หีบ}}''' ({{lang|th|ห [[หีบ]]}}), the 41st [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai high consonant class}}\n* A silent, high-class ห \"leads\" low-class nasal stops ({{m|th|ง}}, {{m|th|ญ}}, {{m|th|น}} and {{m|th|ม}}) and non-plosives ({{m|th|ว}}, {{m|th|ย}}, {{m|th|ร}} and {{m|th|ล}}), which have no corresponding high-class phonetic match, into the tone properties of a high-class consonant. In polysyllabic words, an initial mid- or high-class consonant with an implicit vowel similarly \"leads\" these same low-class consonants into the higher class tone rules, with the tone marker borne by the low-class consonant.\n\n{{cln|th|high consonants}}",
   "paiboon_rows": [
    "hɔ̌ɔ hɔ̌ɔ hìip"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฬ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ลอ|ลอ-จุ-ลา}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ฬอ จุ-ลา}}''' ({{lang|th|ฬ [[จุฬา]]}}), the 42nd [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "lɔɔ lɔɔ-jù-laa"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "อ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Etymology 1===\n\n====Pronunciation====\n{{th-pron|ออ|ออ อ่าง}}\n\n====Letter====\n{{th-letter}}\n\n# '''{{xlit|th|ออ อ่าง}}''' ({{lang|th|อ [[อ่าง]]}}), the 43rd [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n=====Usage notes=====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai mid-consonant class}}\n* อ is a special case in that at the beginning of a word it is used as a silent initial for syllables that start with a vowel (all vowels are written relative to a consonant). The same symbol is used as a vowel in non-initial position.\n\n===Etymology 2===\n{{bor+|th|pi|a-}} or {{bor|th|sa|अ-}}.\n\n====Pronunciation====\n{{th-pron|อะ-}}\n\n====Prefix====\n{{th-prefix}}\n\n# {{lb|th|in compounds}} [[a-]], [[un-]]\n\n=====Derived terms=====\n{{col|th\n|อกรรมกริยา\n|อคติ\n|อธรรม\n|อภัย\n|อภัยโทษ\n|อมนุษย์\n|อยุติธรรม\n|อโศก\n|อสุจิ\n}}\n\n===Further reading===\n* {{R:th:TDP}}\n\n{{cln|th|mid consonants}}",
   "paiboon_rows": [
    "ɔɔ ɔɔ àang",
    "à-"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  },
  "ฮ": {
-  "thai_section": "==Thai==\n{{wp|th:}}\n",
+  "thai_section": "==Thai==\n{{wp|th:}}\n\n===Pronunciation===\n{{th-pron|ฮอ|ฮอ นก-ฮูก}}\n\n===Letter===\n{{th-letter}}\n\n# '''{{xlit|th|ฮอ นก-ฮูก}}''' ({{lang|th|ฮ [[นก]][[ฮูก]]}}), the 44th [[consonant]] [[letter]] of the [[Appendix:Thai alphabet|Thai alphabet]]\n\n====Usage notes====\n* This letter belongs to the {{w|Thai_alphabet#Consonants|Thai low consonant class}}\n\n{{cln|th|low consonants}}",
   "paiboon_rows": [
    "hɔɔ hɔɔ nók-hûuk"
   ],
-  "fetched": "2026-11-13"
+  "fetched": "2026-11-14"
  }
 }

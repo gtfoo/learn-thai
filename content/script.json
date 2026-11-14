@@ -1,0 +1,607 @@
+{
+ "consonants": [
+  {
+   "letter": "ก",
+   "class": "mid",
+   "keyword": "ไก่",
+   "name": "ก ไก่",
+   "name_paiboon": "gɔɔ gài",
+   "meaning": "chicken",
+   "initial": "g",
+   "other_initials": [],
+   "finals": [
+    "k"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ข",
+   "class": "high",
+   "keyword": "ไข่",
+   "name": "ข ไข่",
+   "name_paiboon": "kɔ̌ɔ kài",
+   "meaning": "egg",
+   "initial": "k",
+   "other_initials": [],
+   "finals": [
+    "k"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฃ",
+   "class": "high",
+   "keyword": "ขวด",
+   "name": "ฃ ขวด",
+   "name_paiboon": "kɔ̌ɔ kùuat",
+   "meaning": "bottle",
+   "initial": "k",
+   "other_initials": [],
+   "finals": [],
+   "obsolete": true
+  },
+  {
+   "letter": "ค",
+   "class": "low",
+   "keyword": "ควาย",
+   "name": "ค ควาย",
+   "name_paiboon": "kɔɔ kwaai",
+   "meaning": "water buffalo",
+   "initial": "k",
+   "other_initials": [],
+   "finals": [
+    "k"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฅ",
+   "class": "low",
+   "keyword": "คน",
+   "name": "ฅ คน",
+   "name_paiboon": "kɔɔ kon",
+   "meaning": "human, person",
+   "initial": "k",
+   "other_initials": [],
+   "finals": [],
+   "obsolete": true
+  },
+  {
+   "letter": "ฆ",
+   "class": "low",
+   "keyword": "ระฆัง",
+   "name": "ฆ ระฆัง",
+   "name_paiboon": "kɔɔ rá-kang",
+   "meaning": "bell",
+   "initial": "k",
+   "other_initials": [],
+   "finals": [
+    "k"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ง",
+   "class": "low",
+   "keyword": "งู",
+   "name": "ง งู",
+   "name_paiboon": "ngɔɔ nguu",
+   "meaning": "snake",
+   "initial": "ng",
+   "other_initials": [],
+   "finals": [
+    "ng"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "จ",
+   "class": "mid",
+   "keyword": "จาน",
+   "name": "จ จาน",
+   "name_paiboon": "jɔɔ jaan",
+   "meaning": "plate",
+   "initial": "j",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฉ",
+   "class": "high",
+   "keyword": "ฉิ่ง",
+   "name": "ฉ ฉิ่ง",
+   "name_paiboon": "chɔ̌ɔ chìng",
+   "meaning": "ching",
+   "initial": "ch",
+   "other_initials": [],
+   "finals": [],
+   "obsolete": false
+  },
+  {
+   "letter": "ช",
+   "class": "low",
+   "keyword": "ช้าง",
+   "name": "ช ช้าง",
+   "name_paiboon": "chɔɔ cháang",
+   "meaning": "elephant",
+   "initial": "ch",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ซ",
+   "class": "low",
+   "keyword": "โซ่",
+   "name": "ซ โซ่",
+   "name_paiboon": "sɔɔ sôo",
+   "meaning": "chain",
+   "initial": "s",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฌ",
+   "class": "low",
+   "keyword": "เฌอ",
+   "name": "ฌ เฌอ",
+   "name_paiboon": "chɔɔ chəə",
+   "meaning": "tree",
+   "initial": "ch",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ญ",
+   "class": "low",
+   "keyword": "หญิง",
+   "name": "ญ หญิง",
+   "name_paiboon": "yɔɔ yǐng",
+   "meaning": "woman",
+   "initial": "y",
+   "other_initials": [],
+   "finals": [
+    "n"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฎ",
+   "class": "mid",
+   "keyword": "ชฎา",
+   "name": "ฎ ชฎา",
+   "name_paiboon": "dɔɔ chá-daa",
+   "meaning": "makuṭa",
+   "initial": "d",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฏ",
+   "class": "mid",
+   "keyword": "ปฏัก",
+   "name": "ฏ ปฏัก",
+   "name_paiboon": "dtɔɔ bpà-dtàk",
+   "meaning": "goad, javelin, spear",
+   "initial": "dt",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฐ",
+   "class": "high",
+   "keyword": "ฐาน",
+   "name": "ฐ ฐาน",
+   "name_paiboon": "tɔ̌ɔ tǎan",
+   "meaning": "pedestal",
+   "initial": "t",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฑ",
+   "class": "low",
+   "keyword": "มณโฑ",
+   "name": "ฑ มณโฑ",
+   "name_paiboon": "tɔɔ mon-too",
+   "meaning": "Montho",
+   "initial": "t",
+   "other_initials": [
+    "d"
+   ],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฒ",
+   "class": "low",
+   "keyword": "ผู้เฒ่า",
+   "name": "ฒ ผู้เฒ่า",
+   "name_paiboon": "tɔɔ pûu-tâo",
+   "meaning": "elder",
+   "initial": "t",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ณ",
+   "class": "low",
+   "keyword": "เณร",
+   "name": "ณ เณร",
+   "name_paiboon": "nɔɔ neen",
+   "meaning": "samanera",
+   "initial": "n",
+   "other_initials": [],
+   "finals": [
+    "n"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ด",
+   "class": "mid",
+   "keyword": "เด็ก",
+   "name": "ด เด็ก",
+   "name_paiboon": "dɔɔ dèk",
+   "meaning": "child",
+   "initial": "d",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ต",
+   "class": "mid",
+   "keyword": "เต่า",
+   "name": "ต เต่า",
+   "name_paiboon": "dtɔɔ dtào",
+   "meaning": "turtle",
+   "initial": "dt",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ถ",
+   "class": "high",
+   "keyword": "ถุง",
+   "name": "ถ ถุง",
+   "name_paiboon": "tɔ̌ɔ tǔng",
+   "meaning": "sack",
+   "initial": "t",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ท",
+   "class": "low",
+   "keyword": "ทหาร",
+   "name": "ท ทหาร",
+   "name_paiboon": "tɔɔ tá-hǎan",
+   "meaning": "soldier",
+   "initial": "t",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ธ",
+   "class": "low",
+   "keyword": "ธง",
+   "name": "ธ ธง",
+   "name_paiboon": "tɔɔ tong",
+   "meaning": "flag",
+   "initial": "t",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "น",
+   "class": "low",
+   "keyword": "หนู",
+   "name": "น หนู",
+   "name_paiboon": "nɔɔ nǔu",
+   "meaning": "mouse, rat",
+   "initial": "n",
+   "other_initials": [],
+   "finals": [
+    "n"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "บ",
+   "class": "mid",
+   "keyword": "ใบไม้",
+   "name": "บ ใบไม้",
+   "name_paiboon": "bɔɔ bai-mái",
+   "meaning": "leaf",
+   "initial": "b",
+   "other_initials": [],
+   "finals": [
+    "p"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ป",
+   "class": "mid",
+   "keyword": "ปลา",
+   "name": "ป ปลา",
+   "name_paiboon": "bpɔɔ bplaa",
+   "meaning": "fish",
+   "initial": "bp",
+   "other_initials": [],
+   "finals": [
+    "p"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ผ",
+   "class": "high",
+   "keyword": "ผึ้ง",
+   "name": "ผ ผึ้ง",
+   "name_paiboon": "pɔ̌ɔ pʉ̂ng",
+   "meaning": "bee",
+   "initial": "p",
+   "other_initials": [],
+   "finals": [],
+   "obsolete": false
+  },
+  {
+   "letter": "ฝ",
+   "class": "high",
+   "keyword": "ฝา",
+   "name": "ฝ ฝา",
+   "name_paiboon": "fɔ̌ɔ fǎa",
+   "meaning": "lid",
+   "initial": "f",
+   "other_initials": [],
+   "finals": [],
+   "obsolete": false
+  },
+  {
+   "letter": "พ",
+   "class": "low",
+   "keyword": "พาน",
+   "name": "พ พาน",
+   "name_paiboon": "pɔɔ paan",
+   "meaning": "phan",
+   "initial": "p",
+   "other_initials": [],
+   "finals": [
+    "p"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ฟ",
+   "class": "low",
+   "keyword": "ฟัน",
+   "name": "ฟ ฟัน",
+   "name_paiboon": "fɔɔ fan",
+   "meaning": "tooth",
+   "initial": "f",
+   "other_initials": [],
+   "finals": [
+    "p"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ภ",
+   "class": "low",
+   "keyword": "สำเภา",
+   "name": "ภ สำเภา",
+   "name_paiboon": "pɔɔ sǎm-pao",
+   "meaning": "junk",
+   "initial": "p",
+   "other_initials": [],
+   "finals": [
+    "p"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ม",
+   "class": "low",
+   "keyword": "ม้า",
+   "name": "ม ม้า",
+   "name_paiboon": "mɔɔ máa",
+   "meaning": "horse",
+   "initial": "m",
+   "other_initials": [],
+   "finals": [
+    "m"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ย",
+   "class": "low",
+   "keyword": "ยักษ์",
+   "name": "ย ยักษ์",
+   "name_paiboon": "yɔɔ yák",
+   "meaning": "giant, yaksha",
+   "initial": "y",
+   "other_initials": [],
+   "finals": [
+    "y"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ร",
+   "class": "low",
+   "keyword": "เรือ",
+   "name": "ร เรือ",
+   "name_paiboon": "rɔɔ rʉʉa",
+   "meaning": "boat, ship",
+   "initial": "r",
+   "other_initials": [],
+   "finals": [
+    "n"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ล",
+   "class": "low",
+   "keyword": "ลิง",
+   "name": "ล ลิง",
+   "name_paiboon": "lɔɔ ling",
+   "meaning": "monkey",
+   "initial": "l",
+   "other_initials": [],
+   "finals": [
+    "n",
+    "w"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ว",
+   "class": "low",
+   "keyword": "แหวน",
+   "name": "ว แหวน",
+   "name_paiboon": "wɔɔ wɛ̌ɛn",
+   "meaning": "ring",
+   "initial": "w",
+   "other_initials": [],
+   "finals": [
+    "w"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ศ",
+   "class": "high",
+   "keyword": "ศาลา",
+   "name": "ศ ศาลา",
+   "name_paiboon": "sɔ̌ɔ sǎa-laa",
+   "meaning": "pavilion, sala",
+   "initial": "s",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ษ",
+   "class": "high",
+   "keyword": "ฤๅษี",
+   "name": "ษ ฤๅษี",
+   "name_paiboon": "sɔ̌ɔ rʉʉ-sǐi",
+   "meaning": "rishi",
+   "initial": "s",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ส",
+   "class": "high",
+   "keyword": "เสือ",
+   "name": "ส เสือ",
+   "name_paiboon": "sɔ̌ɔ sʉ̌ʉa",
+   "meaning": "tiger, big cat",
+   "initial": "s",
+   "other_initials": [],
+   "finals": [
+    "t"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "ห",
+   "class": "high",
+   "keyword": "หีบ",
+   "name": "ห หีบ",
+   "name_paiboon": "hɔ̌ɔ hìip",
+   "meaning": "chest, box",
+   "initial": "h",
+   "other_initials": [],
+   "finals": [],
+   "obsolete": false
+  },
+  {
+   "letter": "ฬ",
+   "class": "low",
+   "keyword": "จุฬา",
+   "name": "ฬ จุฬา",
+   "name_paiboon": "lɔɔ jù-laa",
+   "meaning": "chula kite",
+   "initial": "l",
+   "other_initials": [],
+   "finals": [
+    "n"
+   ],
+   "obsolete": false
+  },
+  {
+   "letter": "อ",
+   "class": "mid",
+   "keyword": "อ่าง",
+   "name": "อ อ่าง",
+   "name_paiboon": "ɔɔ àang",
+   "meaning": "basin, tub",
+   "initial": "",
+   "other_initials": [],
+   "finals": [],
+   "obsolete": false
+  },
+  {
+   "letter": "ฮ",
+   "class": "low",
+   "keyword": "นกฮูก",
+   "name": "ฮ นกฮูก",
+   "name_paiboon": "hɔɔ nók-hûuk",
+   "meaning": "owl",
+   "initial": "h",
+   "other_initials": [],
+   "finals": [],
+   "obsolete": false
+  }
+ ]
+}

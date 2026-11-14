@@ -23,3 +23,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), var(--font-thai), sans-serif;
 }
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

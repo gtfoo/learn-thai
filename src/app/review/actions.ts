@@ -1,18 +1,16 @@
 "use server";
 
-import { refresh } from "next/cache";
-import type { Grade } from "ts-fsrs";
 import { requireOwner } from "@/auth";
-import { grade } from "@/lib/srs";
+import { gradeWordAnswer, type AnswerResult } from "@/lib/exercise";
 
-// The only write the review screen makes. Everything a client sends is
-// checked here, since a Server Action is a public POST endpoint. The owner
-// check comes first, and here rather than only in the proxy.
-export async function rate(cardId: number, rating: number, responseMs: number): Promise<void> {
-  await requireOwner(); // the boundary: the proxy is only a convenience
+// The review screen's only write. A Server Action is a public POST endpoint,
+// so the owner check comes first (here, not only in the proxy) and every
+// argument is validated. No refresh() here: the page shows its feedback
+// first, and asks for the next card when the learner taps Continue.
+export async function answerWord(cardId: number, chosen: string, responseMs: number): Promise<AnswerResult> {
+  await requireOwner();
   if (!Number.isInteger(cardId) || cardId <= 0) throw new Error("bad card");
-  if (![1, 2, 3, 4].includes(rating)) throw new Error("bad rating");
+  if (typeof chosen !== "string" || !chosen.trim() || chosen.length > 500) throw new Error("bad answer");
   const ms = Number.isFinite(responseMs) && responseMs >= 0 && responseMs < 3_600_000 ? responseMs : null;
-  grade(cardId, rating as Grade, ms);
-  refresh(); // the next card renders from the server
+  return gradeWordAnswer(cardId, chosen, ms);
 }

@@ -77,6 +77,9 @@ export const reviews = sqliteTable(
     learningSteps: integer("learning_steps").notNull(),
     reviewedAt: integer("reviewed_at", { mode: "timestamp_ms" }).notNull(),
     responseMs: integer("response_ms"),
+    // What the learner chose, when it was wrong, for the build plan's mistake
+    // log (Phase 4). Null for a right answer or a self-rated card.
+    answer: text("answer"),
   },
   (t) => [index("reviews_card").on(t.cardId)],
 );

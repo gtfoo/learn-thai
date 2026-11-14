@@ -45,7 +45,11 @@ letter or the build plan, and a bare task strands the *why*.
           (ก็ listed as irregular). 44 letter-name recordings. Fixed on the
           way: ia+w romanised "iau" (it is "iao"), ฌ missing from the
           final-t table.
-    - [ ] 2. Exercise kit, instant feedback, tap-to-answer daily review
+    - [x] 2. Exercise kit. **Done 2026-11-14:** multiple choice, match
+          pairs, tiles and tone pick, with instant feedback, Web Audio sounds
+          and a slide-up bar; progress bar; finish screen with validated
+          character lines; daily review now tap-to-answer, graded on the
+          server, wrong answers recorded for the mistake log.
     - [ ] 3. Lesson path `/learn`, placement checks, misses → letter cards
     - [ ] 4. Tone-rules drill and tone listening
     - [ ] 5. Home, forgiving streak, weekly goal, finish screen

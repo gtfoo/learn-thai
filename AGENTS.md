@@ -61,6 +61,10 @@ app session quietly fixing its own unit is exactly how those rows go stale.
   Wiktionary is held in `content/pronunciation-review.json`, override or
   not. Corrections are IPA in `content/pronunciation-overrides.json`, each
   citing its evidence.
+- **Thai shown anywhere in the app is verified, UI included.** Character lines
+  (`content/lines.json`) pass `validate.py` like lesson sentences, and
+  `pipeline/tests/test_lines.py` re-checks them. The first done screen showed
+  เก่งมาก, written by the agent; the validator rejected เก่ง when asked.
 - **Every token of a sentence must be a word in `words.enriched.json`**
   (`pipeline/validate.py`). A sentence's romanisation is then assembled from
   Wiktionary-verified words and never generated. A sentence that needs a new
@@ -162,8 +166,11 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
 - **Reviews go through `grade()` in `src/lib/srs.ts` only**, which updates
   the card, logs the review and moves the word's status in one transaction.
   Its test proves the rollback, with a control: the same test fails when the
-  transaction is removed. The Server Action (`src/app/review/actions.ts`)
-  validates everything it receives, since it is a public POST behind the login.
+  transaction is removed. Daily review is tap-to-answer: `answerWord`
+  (`src/app/review/actions.ts`) checks the owner, then `gradeWordAnswer`
+  decides right or wrong **from the database**, never from what the page
+  claims. Right is Good, wrong is Again, and a wrong choice is recorded in
+  `reviews.answer`.
 - Never test ratings on the live site: every rating is a real review in the
   owner's deck. Drive the production bundle locally against a throwaway
   `DATA_DIR` (POST `/` with `Next-Action: <id>` and a JSON argument array).

@@ -1,0 +1,53 @@
+{
+ "_about": "Character lines for the finish screen. Written by Claude Code, validated by pipeline/validate.py (seed words only, particles match the speaker); romanisation assembled from verified words. tests/test_lines.py re-validates them.",
+ "finish": [
+  {
+   "thai": "วันนี้ดีมากครับ",
+   "english": "Today went really well.",
+   "speaker": "somchai",
+   "paiboon": "wan-níi dii mâak kráp"
+  },
+  {
+   "thai": "พรุ่งนี้ผมจะมาครับ",
+   "english": "I'll come tomorrow.",
+   "speaker": "somchai",
+   "paiboon": "prûng-níi pǒm jà maa kráp"
+  },
+  {
+   "thai": "ดีมากค่ะ ขอบคุณค่ะ",
+   "english": "Very good. Thank you.",
+   "speaker": "malee",
+   "paiboon": "dii mâak kâ kɔ̀ɔp-kun kâ"
+  },
+  {
+   "thai": "พรุ่งนี้ฉันจะมาค่ะ",
+   "english": "I'll come tomorrow.",
+   "speaker": "malee",
+   "paiboon": "prûng-níi chán jà maa kâ"
+  },
+  {
+   "thai": "วันนี้ดีมากค่ะ",
+   "english": "Today was very good.",
+   "speaker": "pa-noi",
+   "paiboon": "wan-níi dii mâak kâ"
+  },
+  {
+   "thai": "อร่อยไหมคะ",
+   "english": "Was it tasty?",
+   "speaker": "pa-noi",
+   "paiboon": "à-rɔ̀i mái ká"
+  },
+  {
+   "thai": "ใกล้แล้วครับ",
+   "english": "Almost there.",
+   "speaker": "khun-wit",
+   "paiboon": "glâi lɛ́ɛo kráp"
+  },
+  {
+   "thai": "ดีมากครับ",
+   "english": "Very good.",
+   "speaker": "khun-wit",
+   "paiboon": "dii mâak kráp"
+  }
+ ]
+}

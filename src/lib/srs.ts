@@ -39,7 +39,14 @@ export function dayStart(now: Date, timeZone: string = TIME_ZONE): Date {
 type CardRow = typeof cards.$inferSelect;
 type WordRow = typeof words.$inferSelect;
 export type QueueItem = { card: CardRow; word: WordRow };
-export type Session = { next: QueueItem | null; due: number; newLeft: number; doneToday: number; laterToday: number };
+export type Session = {
+  next: QueueItem | null;
+  due: number;
+  newLeft: number;
+  doneToday: number;
+  correctToday: number;
+  laterToday: number;
+};
 
 /** How many new cards the learner has started today. */
 function newStartedToday(now: Date): number {
@@ -75,6 +82,9 @@ export function session(now: Date = new Date()): Session {
     : [];
   const doneToday =
     d.select({ n: sql<number>`count(*)` }).from(reviews).where(gte(reviews.reviewedAt, dayStart(now))).get()?.n ?? 0;
+  const correctToday =
+    d.select({ n: sql<number>`count(*)` }).from(reviews)
+      .where(and(gte(reviews.reviewedAt, dayStart(now)), sql`${reviews.rating} > 1`)).get()?.n ?? 0;
   const endOfDay = new Date(dayStart(now).getTime() + 86_400_000);
   const laterToday =
     d
@@ -88,6 +98,7 @@ export function session(now: Date = new Date()): Session {
     due: dueRows.length,
     newLeft: newRows.length,
     doneToday,
+    correctToday,
     laterToday,
   };
 }
@@ -116,7 +127,13 @@ export function isKnown(stability: number, lastRatings: number[]): boolean {
 export type GradeResult = { status: WordRow["status"]; due: Date; state: State };
 
 /** Rate one card: schedule it, log the review and move the word's status, in one transaction. */
-export function grade(cardId: number, rating: Grade, responseMs: number | null, now: Date = new Date()): GradeResult {
+export function grade(
+  cardId: number,
+  rating: Grade,
+  responseMs: number | null,
+  now: Date = new Date(),
+  answer: string | null = null,
+): GradeResult {
   if (![Rating.Again, Rating.Hard, Rating.Good, Rating.Easy].includes(rating)) throw new Error(`bad rating ${rating}`);
   return db().transaction((tx) => {
     const row = tx.select().from(cards).where(eq(cards.id, cardId)).get();
@@ -149,6 +166,7 @@ export function grade(cardId: number, rating: Grade, responseMs: number | null, 
         learningSteps: log.learning_steps,
         reviewedAt: now,
         responseMs: responseMs === null ? null : Math.max(0, Math.round(responseMs)),
+        answer,
       })
       .run();
 

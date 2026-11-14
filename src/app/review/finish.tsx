@@ -1,0 +1,44 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { playDone } from "@/components/exercise/sound";
+
+/** "Done for today": a short celebration, one character line, then a clear end. No streak pressure. */
+export function Finish({ line, done, correct, later }: {
+  line: { thai: string; english: string; paiboon: string; name: string; role: string };
+  done: number;
+  correct: number;
+  later: number;
+}) {
+  const [roman, setRoman] = useState(false);
+  useEffect(() => {
+    if (done > 0) playDone();
+  }, [done]);
+  const accuracy = done ? Math.round((correct / done) * 100) : null;
+  return (
+    <div className="mt-10 w-full max-w-md text-center">
+      <h1 className="text-2xl font-bold">{done > 0 ? "Done for today" : "Nothing due right now"}</h1>
+      <div className="mt-8 rounded-2xl border-2 border-zinc-200 p-5 dark:border-zinc-800">
+        <p className="text-sm text-zinc-500">{line.name}, {line.role}</p>
+        <p lang="th" className="mt-2 font-[family-name:var(--font-thai)] text-3xl">{line.thai}</p>
+        <p className="mt-1 text-sm text-zinc-500">
+          {roman ? line.paiboon : <button onClick={() => setRoman(true)} className="underline">show romanisation</button>}
+        </p>
+        <p className="mt-2">{line.english}</p>
+      </div>
+      {done > 0 && (
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          <div className="rounded-2xl border-2 border-sky-200 p-3 dark:border-sky-900">
+            <p className="text-2xl font-bold">{done}</p><p className="text-xs text-zinc-500">answered today</p>
+          </div>
+          <div className="rounded-2xl border-2 border-emerald-200 p-3 dark:border-emerald-900">
+            <p className="text-2xl font-bold">{accuracy}%</p><p className="text-xs text-zinc-500">right</p>
+          </div>
+        </div>
+      )}
+      {later > 0 && <p className="mt-4 text-sm text-zinc-500">{later} card{later === 1 ? " comes" : "s come"} back later today.</p>}
+      <Link href="/words" className="mt-8 inline-block text-sm text-zinc-500 underline">Your words</Link>
+    </div>
+  );
+}

@@ -2,20 +2,21 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { State } from "ts-fsrs";
+import lines from "../../content/lines.json";
+import characters from "../../content/characters.json";
 import { ReviewCard } from "@/app/review/card";
-import { session } from "@/lib/srs";
+import { ProgressBar } from "@/components/exercise/progress";
+import { Finish } from "@/app/review/finish";
+import { db } from "@/lib/db";
+import { wordOptions } from "@/lib/exercise";
+import { dayStart, session } from "@/lib/srs";
+import { words } from "@/db/schema";
 
 const TONE = { mid: "mid", low: "low", falling: "falling", high: "high", rising: "rising" } as const;
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 px-4 py-10">
-      <header className="flex w-full max-w-md items-baseline justify-between">
-        <h1 className="text-lg font-semibold">Today</h1>
-        <Link href="/words" className="text-sm text-zinc-600 underline dark:text-zinc-400">
-          Your words
-        </Link>
-      </header>
+    <main className="flex flex-1 flex-col items-center gap-6 px-4 pb-32 pt-6">
       <Suspense fallback={<p className="text-sm text-zinc-500">Loading today&apos;s cards…</p>}>
         <Today />
       </Suspense>
@@ -23,32 +24,43 @@ export default function Home() {
   );
 }
 
-// Per request: the queue depends on the clock and on the last rating.
+// Per request: the queue depends on the clock and the last answer.
 async function Today() {
   await connection();
-  const s = session();
+  const now = new Date();
+  const s = session(now);
+  const total = s.doneToday + s.due + s.newLeft;
+
+  const header = (
+    <header className="flex w-full max-w-md items-center gap-4">
+      <Link href="/words" aria-label="Your words" className="text-2xl text-zinc-400">✕</Link>
+      <ProgressBar value={total ? s.doneToday / total : 1} />
+    </header>
+  );
 
   if (!s.next) {
+    // One verified line a day, rotating through the cast.
+    const day = Math.floor(dayStart(now).getTime() / 86_400_000);
+    const line = lines.finish[day % lines.finish.length];
+    const who = characters.characters.find((c) => c.id === line.speaker)!;
     return (
-      <div className="mt-16 max-w-md text-center">
-        <p lang="th" className="font-[family-name:var(--font-thai)] text-4xl">
-          เก่งมาก
-        </p>
-        <h2 className="mt-4 text-xl font-semibold">Done for today</h2>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-          {s.doneToday} review{s.doneToday === 1 ? "" : "s"} today.
-          {s.laterToday > 0 && ` ${s.laterToday} card${s.laterToday === 1 ? " comes" : "s come"} back later today.`}
-        </p>
-      </div>
+      <>
+        {header}
+        <Finish
+          line={{ ...line, name: who.english, role: who.role }}
+          done={s.doneToday}
+          correct={s.correctToday}
+          later={s.laterToday}
+        />
+      </>
     );
   }
 
   const { card, word } = s.next;
+  const pool = db().select({ english: words.english, tags: words.tags }).from(words).all();
   return (
     <>
-      <p className="text-sm text-zinc-500">
-        {s.due} due · {s.newLeft} new left today
-      </p>
+      {header}
       <ReviewCard
         key={card.id}
         card={{
@@ -59,6 +71,8 @@ async function Today() {
           paiboon: word.paiboon,
           tones: word.syllables.map((x) => TONE[x.tone]).join(", "),
           audioFile: word.audioFile,
+          // Seeded by card and review count: a refresh shows the same options.
+          options: wordOptions(word, pool.filter((p) => p.english !== word.english), card.id * 7919 + card.reps),
         }}
       />
     </>

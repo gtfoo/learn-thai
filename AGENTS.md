@@ -23,7 +23,7 @@ receipt. Before writing a letter, read `~/Git/COMMS.md`.
 # Rules for this app
 
 A personal Thai learning web app for one learner, served at
-`learn-thai.gtfoo.com` behind Caddy `basic_auth`. There are no accounts, no
+`learn-thai.gtfoo.com` behind its own owner-only login (`src/auth.ts`). There are no accounts, no
 multi-user features, no payments. The build plan is the owner's Claude Doc
 "Thai Learning App — Build Plan"
 (https://claude.ai/artifact/TTcdPJwEgDhmFsHXSLkjzC). Work it one checklist
@@ -136,6 +136,20 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   length follows the **dictionary**, not casual speech: ข้าว is kâao, so it
   stays distinct from เข้า kâo.
 
+## Sign-in
+
+- `src/auth.ts`: Auth.js `next-auth@5.0.0-beta.32` (the siblings' version).
+  An owner-only magic link (`OWNER_EMAIL`), and passkeys behind
+  `AUTH_PASSKEYS` with fluent's guard: a passkey is only *added* by someone
+  signed in by email. A stranger's request sees the same check-email page
+  and gets nothing sent.
+- `src/proxy.ts` redirects every signed-out request to `/signin`, except the
+  sign-in pages, Auth.js, static assets and `/api/health`. **Every write
+  also calls `requireOwner()` itself**: the proxy is a convenience, not the
+  boundary.
+- The settings live in the box env, written by the droplet agent. The Resend
+  key is shared with indie-degree.
+
 ## Schema and migrations
 
 - Schema in `src/db/schema.ts`. After changing it, run `npm run db:generate`
@@ -190,7 +204,7 @@ restarts. A failed health check rolls back to the previous release.
 
 | | |
 |---|---|
-| host | `learn-thai.gtfoo.com` (Caddy `basic_auth`, whole site) |
+| host | `learn-thai.gtfoo.com` (app login: owner-only magic link + passkeys; no `basic_auth` since 2026-11-14) |
 | port | 3006, `127.0.0.1` only |
 | dev block | 3980-89 (`npm run dev` binds 3006) |
 | service | `learn-thai` (deploy may `systemctl restart|status` it) |
@@ -199,12 +213,9 @@ restarts. A failed health check rolls back to the previous release.
 
 ## Known traps ahead
 
-- **PWA install behind `basic_auth` (Phase 4).** Browsers fetch the web
-  manifest without credentials unless the link carries
-  `crossorigin="use-credentials"`, so it 401s and install silently fails.
-  Add that attribute when you add the manifest. If the service worker still
-  cannot install, mail the droplet agent: the answer is a Caddy exemption for
-  the manifest and icons, not removing the login.
+- **PWA install (Phase 4):** the proxy gates everything signed out, so the
+  web manifest and icons must be added to `src/proxy.ts`'s open list, or
+  install fails for a signed-out fetch.
 - **ElevenLabs credits are the only real spend.** Count characters before a
   batch and refuse past the monthly cap (plan: start at 18,000). Cache audio
   by hash of text + voice + model, so nothing is generated twice.

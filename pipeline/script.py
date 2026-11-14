@@ -140,16 +140,178 @@ def build(wikt: dict, wiki: dict) -> tuple[list[dict], list[dict]]:
     return accepted, held
 
 
+# ---------------------------------------------------------------- syllables
+# Verified one-syllable items: Thai spelling + Wiktionary-backed Paiboon+.
+TONE_MARKS = "\u0e48\u0e49\u0e4a\u0e4b"
+LEADING_VOWELS = "เแโใไ"
+LOW_SONORANTS = "งญนมยรลว"
+PB_VOWELS = set("aeiouɛɔəʉ")
+TONE_OF_MARK = {"\u0300": "low", "\u0302": "falling", "\u0301": "high", "\u030c": "rising"}
+# Spelled one way, read another, and therefore never used to drill the rules.
+IRREGULAR_TONE = {"ก็": "spelled like a mid-tone syllable, always read gɔ̂ɔ (falling)"}
+CHART_TONE = {"middle": "mid", "low": "low", "high": "high", "falling": "falling", "rising": "rising"}
+
+
+def verified_syllables(consonants: list[dict]) -> list[tuple[str, str, str]]:
+    """(thai, paiboon, source) for every verified single syllable we hold."""
+    out = []
+    for c in consonants:
+        out.append((c["letter"] + "อ", c["name_paiboon"].split()[0], "letter sound"))
+        kw_pb = c["name_paiboon"].split()[1:]
+        if len(kw_pb) == 1 and "-" not in kw_pb[0]:
+            out.append((c["keyword"], kw_pb[0], "letter keyword"))
+    for w in json.loads((CONTENT / "words.enriched.json").read_text(encoding="utf-8")):
+        if "-" not in w["paiboon"]:
+            out.append((w["thai"], w["paiboon"], "seed word"))
+    # Words chosen only to exemplify vowels the seed list lacks; romanised by Wiktionary.
+    import wiktionary
+    vx = json.loads((ROOT / "pipeline" / "fixtures" / "vowel-examples.json").read_text(encoding="utf-8"))["words"]
+    for word, rows in wiktionary.lookup(vx).items():
+        for v in sorted(wiktionary.variants(rows)):
+            if " " not in v and "-" not in v:
+                out.append((word, v, "vowel example"))
+        fx = json.loads((ROOT / "pipeline" / "fixtures" / "pronunciation-30.json").read_text(encoding="utf-8"))["words"]
+    for w in fx:
+        if "-" not in w["paiboon"]:
+            out.append((w["thai"], w["paiboon"], "fixture word"))
+    seen, uniq = set(), []
+    for t in out:
+        if (t[0], t[1]) not in seen:
+            seen.add((t[0], t[1])); uniq.append(t)
+    return uniq
+
+
+def spelled_class(thai: str) -> str | None:
+    cons = [ch for ch in thai.lstrip(LEADING_VOWELS) if ch in pronounce.THAI_CONSONANTS]
+    if not cons:
+        return None
+    if cons[0] == "ห" and len(cons) > 1 and cons[1] in LOW_SONORANTS:
+        return "high"  # ห นำ: a silent ห lends its class (หญิง, หมู)
+    if cons[0] == "อ" and len(cons) > 1 and cons[1] == "ย":
+        return "mid"   # อ นำ ย (อยู่)
+    return pronounce.consonant_class(cons[0])
+
+
+def paiboon_shape(pb: str) -> dict:
+    """Length, ending and tone of one Paiboon+ syllable."""
+    nfd = unicodedata.normalize("NFD", pb)
+    tone = next((TONE_OF_MARK[ch] for ch in nfd if ch in TONE_OF_MARK), "mid")
+    bare = strip_marks(pb)
+    i = next(k for k, ch in enumerate(bare) if ch in PB_VOWELS)
+    rest = bare[i:]
+    j = len(rest)
+    while j and rest[j - 1] not in PB_VOWELS:
+        j -= 1
+    nucleus, final = rest[:j], rest[j:]
+    long_ = any(nucleus[k] == nucleus[k + 1] for k in range(len(nucleus) - 1))
+    if final in ("k", "t", "p"):
+        kind = "dead long" if long_ else "dead short"
+    elif final:
+        kind = "live"
+    elif long_ or (len(nucleus) >= 2 and nucleus[-2:] not in ("ia", "ʉa", "ua")):
+        kind = "live"  # a long vowel, or a short one closed by a glide (ai, ao, iu)
+    else:
+        kind = "dead short"
+    return {"tone": tone, "kind": kind, "long": long_, "nucleus": nucleus, "final": final}
+
+
+def check_tones(chart: dict, syllables: list[tuple[str, str, str]]) -> tuple[list[dict], list[dict]]:
+    """Predict each verified syllable's tone from the chart; return (agree, disagree)."""
+    agree, disagree = [], []
+    # A word with several Wiktionary variants (แกะ gɛ̀ / gɛ̌) agrees if any variant does.
+    tones_of: dict[str, set] = {}
+    for thai, pb, _ in syllables:
+        tones_of.setdefault(thai, set()).add(paiboon_shape(pb)["tone"])
+    done = set()
+    for thai, pb, src in syllables:
+        if thai in pronounce.SPOKEN_TONE_WORDS or thai in IRREGULAR_TONE or thai in done:
+            continue
+        done.add(thai)
+        cls = spelled_class(thai)
+        mark = next((m for m in thai if m in TONE_MARKS), None)
+        shape = paiboon_shape(pb)
+        row = chart.get(mark) if mark else chart.get(shape["kind"])
+        predicted = CHART_TONE.get(row[cls]) if row and cls else None
+        rec = {"thai": thai, "paiboon": pb, "source": src, "class": cls, "mark": mark, "kind": shape["kind"],
+               "predicted": predicted, "actual": shape["tone"]}
+        (agree if predicted in tones_of[thai] else disagree).append(rec)
+    return agree, disagree
+
+
+# ------------------------------------------------------------------- vowels
+def form_regex(form: str) -> re.Pattern:
+    """A vowel form with ◌ placeholders → a whole-syllable regex (tone marks removed first)."""
+    parts, first = [], True
+    for ch in form:
+        if ch == "◌":
+            parts.append("[ก-ฮ]{1,2}" if first else "[ก-ฮ]")
+            first = False
+        else:
+            parts.append(re.escape(ch))
+    return re.compile("^" + "".join(parts) + "$")
+
+
+def expected_nucleus(ipa: str) -> str | None:
+    from paiboon import _vowel  # the converter's own vowel table
+    short_diphthong = "ʔ" in ipa  # read BEFORE stripping the mark that signals it
+    ipa = ipa.replace("ʔ", "")
+    if ipa == "am":
+        return "a"
+    try:
+        v, glide, _ = _vowel(ipa)
+    except ValueError:
+        return None
+    if short_diphthong and v in ("iia", "ʉʉa", "uua") and not glide:
+        v = v[1:]  # Paiboon+ doubles only the LONG diphthongs (เ◌ียะ is ia)
+    return v + (glide or "")
+
+
+def build_vowels(rows: list[dict], syllables: list[tuple[str, str, str]]) -> tuple[list[dict], list[dict]]:
+    accepted, held = [], []
+    for r in rows:
+        for length in ("short", "long"):
+            side = r[length]
+            if not side:
+                continue
+            want = {n for n in (expected_nucleus(x) for x in side["ipa"]) if n}
+            examples = []
+            for thai, pb, src in syllables:
+                bare_thai = "".join(ch for ch in thai if ch not in TONE_MARKS)
+                if any(form_regex(f).match(bare_thai) for f in side["forms"]):
+                    shape = paiboon_shape(pb)
+                    if shape["nucleus"] in want and (side["ipa"] != ["am"] or shape["final"] == "m"):
+                        examples.append({"thai": thai, "paiboon": pb, "source": src})
+            entry = {"group": r["group"], "length": length, "forms": side["forms"], "ipa": side["ipa"],
+                     "paiboon": sorted(want), "examples": examples[:4]}
+            (accepted if examples else held).append(entry if examples else {**entry, "reasons": ["no verified example word"]})
+    return accepted, held
+
+
 def main() -> int:
     wikt = json.loads((CONTENT / "wiktionary-letters.json").read_text(encoding="utf-8"))
     wiki = json.loads((CONTENT / "wikipedia-thai-consonants.json").read_text(encoding="utf-8"))
-    accepted, held = build(wikt, wiki)
-    (CONTENT / "script.json").write_text(json.dumps({"consonants": accepted}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (CONTENT / "script-review.json").write_text(json.dumps({"consonants": held}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"consonants: {len(accepted)} verified, {len(held)} held")
-    for h in held:
+    vt = json.loads((CONTENT / "wikipedia-thai-vowels-tones.json").read_text(encoding="utf-8"))
+    consonants, held_c = build(wikt, wiki)
+    syll = verified_syllables(consonants)
+    vowels, held_v = build_vowels(vt["vowels"], syll)
+    agree, disagree = check_tones(vt["tones"], syll)
+    chart = {k: {c: CHART_TONE.get(v[c]) for c in ("low", "mid", "high")} | {"name": v["name"]} for k, v in vt["tones"].items()}
+    (CONTENT / "script.json").write_text(json.dumps({
+        "_about": "Built by pipeline/script.py from Wiktionary and Wikipedia (CC BY-SA 4.0); see content/wiktionary-letters.json, "
+                  "content/wikipedia-thai-consonants.json and content/wikipedia-thai-vowels-tones.json.",
+        "consonants": consonants, "vowels": vowels, "tone_chart": chart,
+        "tone_chart_evidence": {"agree": len(agree), "disagree": len(disagree)},
+        "irregular_tone": IRREGULAR_TONE}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (CONTENT / "script-review.json").write_text(json.dumps(
+        {"consonants": held_c, "vowels": held_v, "tone_disagreements": disagree}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"consonants: {len(consonants)} verified, {len(held_c)} held")
+    print(f"vowels: {len(vowels)} forms verified by example, {len(held_v)} held (no verified example)")
+    print(f"tone chart vs {len(agree) + len(disagree)} verified syllables: {len(agree)} agree, {len(disagree)} disagree")
+    for d in disagree:
+        print(f"  tone {d['thai']} {d['paiboon']} ({d['source']}): class {d['class']}, mark {d['mark']!r}, {d['kind']} -> chart {d['predicted']}, actual {d['actual']}")
+    for h in held_c:
         print(f"  held {h['letter']}: {'; '.join(h['reasons'])}")
-    return 1 if held else 0
+    return 1 if (held_c or disagree) else 0
 
 
 if __name__ == "__main__":

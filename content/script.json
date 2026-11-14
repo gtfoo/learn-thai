@@ -1,4 +1,5 @@
 {
+ "_about": "Built by pipeline/script.py from Wiktionary and Wikipedia (CC BY-SA 4.0); see content/wiktionary-letters.json, content/wikipedia-thai-consonants.json and content/wikipedia-thai-vowels-tones.json.",
  "consonants": [
   {
    "letter": "ก",
@@ -603,5 +604,1055 @@
    "finals": [],
    "obsolete": false
   }
- ]
+ ],
+ "vowels": [
+  {
+   "group": "simple vowels",
+   "length": "short",
+   "forms": [
+    "◌ะ",
+    "◌",
+    "◌ั◌"
+   ],
+   "ipa": [
+    "aʔ",
+    "a"
+   ],
+   "paiboon": [
+    "a"
+   ],
+   "examples": [
+    {
+     "thai": "ฟัน",
+     "paiboon": "fan",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ครับ",
+     "paiboon": "kráp",
+     "source": "seed word"
+    },
+    {
+     "thai": "ค่ะ",
+     "paiboon": "kâ",
+     "source": "seed word"
+    },
+    {
+     "thai": "คะ",
+     "paiboon": "ká",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "long",
+   "forms": [
+    "◌า",
+    "◌า◌"
+   ],
+   "ipa": [
+    "aː"
+   ],
+   "paiboon": [
+    "aa"
+   ],
+   "examples": [
+    {
+     "thai": "จาน",
+     "paiboon": "jaan",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ช้าง",
+     "paiboon": "cháang",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ฐาน",
+     "paiboon": "tǎan",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ปลา",
+     "paiboon": "bplaa",
+     "source": "letter keyword"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "short",
+   "forms": [
+    "◌ิ",
+    "◌ิ◌"
+   ],
+   "ipa": [
+    "iʔ",
+    "i"
+   ],
+   "paiboon": [
+    "i"
+   ],
+   "examples": [
+    {
+     "thai": "ฉิ่ง",
+     "paiboon": "chìng",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "หญิง",
+     "paiboon": "yǐng",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ลิง",
+     "paiboon": "ling",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "กิน",
+     "paiboon": "gin",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "long",
+   "forms": [
+    "◌ี",
+    "◌ี◌"
+   ],
+   "ipa": [
+    "iː"
+   ],
+   "paiboon": [
+    "ii"
+   ],
+   "examples": [
+    {
+     "thai": "หีบ",
+     "paiboon": "hìip",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "พี่",
+     "paiboon": "pîi",
+     "source": "seed word"
+    },
+    {
+     "thai": "มี",
+     "paiboon": "mii",
+     "source": "seed word"
+    },
+    {
+     "thai": "ที่",
+     "paiboon": "tîi",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "short",
+   "forms": [
+    "◌ึ",
+    "◌ึ◌"
+   ],
+   "ipa": [
+    "ɯʔ",
+    "ɯ"
+   ],
+   "paiboon": [
+    "ʉ"
+   ],
+   "examples": [
+    {
+     "thai": "ผึ้ง",
+     "paiboon": "pʉ̂ng",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "หนึ่ง",
+     "paiboon": "nʉ̀ng",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "long",
+   "forms": [
+    "◌ือ",
+    "◌ื◌"
+   ],
+   "ipa": [
+    "ɯː"
+   ],
+   "paiboon": [
+    "ʉʉ"
+   ],
+   "examples": [
+    {
+     "thai": "ดื่ม",
+     "paiboon": "dʉ̀ʉm",
+     "source": "seed word"
+    },
+    {
+     "thai": "ซื้อ",
+     "paiboon": "sʉ́ʉ",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "short",
+   "forms": [
+    "◌ุ",
+    "◌ุ◌"
+   ],
+   "ipa": [
+    "uʔ",
+    "u"
+   ],
+   "paiboon": [
+    "u"
+   ],
+   "examples": [
+    {
+     "thai": "ถุง",
+     "paiboon": "tǔng",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "คุณ",
+     "paiboon": "kun",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "long",
+   "forms": [
+    "◌ู",
+    "◌ู◌"
+   ],
+   "ipa": [
+    "uː"
+   ],
+   "paiboon": [
+    "uu"
+   ],
+   "examples": [
+    {
+     "thai": "งู",
+     "paiboon": "nguu",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "หนู",
+     "paiboon": "nǔu",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "อยู่",
+     "paiboon": "yùu",
+     "source": "seed word"
+    },
+    {
+     "thai": "รู้",
+     "paiboon": "rúu",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "short",
+   "forms": [
+    "เ◌ะ",
+    "เ◌็◌"
+   ],
+   "ipa": [
+    "eʔ",
+    "e"
+   ],
+   "paiboon": [
+    "e"
+   ],
+   "examples": [
+    {
+     "thai": "เด็ก",
+     "paiboon": "dèk",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "เป็น",
+     "paiboon": "bpen",
+     "source": "seed word"
+    },
+    {
+     "thai": "เล็ก",
+     "paiboon": "lék",
+     "source": "seed word"
+    },
+    {
+     "thai": "เย็น",
+     "paiboon": "yen",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "long",
+   "forms": [
+    "เ◌",
+    "เ◌◌"
+   ],
+   "ipa": [
+    "eː"
+   ],
+   "paiboon": [
+    "ee"
+   ],
+   "examples": [
+    {
+     "thai": "เณร",
+     "paiboon": "neen",
+     "source": "letter keyword"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "short",
+   "forms": [
+    "แ◌ะ",
+    "แ◌็◌"
+   ],
+   "ipa": [
+    "ɛʔ",
+    "ɛ"
+   ],
+   "paiboon": [
+    "ɛ"
+   ],
+   "examples": [
+    {
+     "thai": "แกะ",
+     "paiboon": "gɛ̀",
+     "source": "vowel example"
+    },
+    {
+     "thai": "แกะ",
+     "paiboon": "gɛ̌",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "long",
+   "forms": [
+    "แ◌",
+    "แ◌◌"
+   ],
+   "ipa": [
+    "ɛː"
+   ],
+   "paiboon": [
+    "ɛɛ"
+   ],
+   "examples": [
+    {
+     "thai": "แหวน",
+     "paiboon": "wɛ̌ɛn",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "แม่",
+     "paiboon": "mɛ̂ɛ",
+     "source": "seed word"
+    },
+    {
+     "thai": "แต่",
+     "paiboon": "dtɛ̀ɛ",
+     "source": "seed word"
+    },
+    {
+     "thai": "แพง",
+     "paiboon": "pɛɛng",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "short",
+   "forms": [
+    "โ◌ะ",
+    "◌◌"
+   ],
+   "ipa": [
+    "oʔ",
+    "o"
+   ],
+   "paiboon": [
+    "o"
+   ],
+   "examples": [
+    {
+     "thai": "คน",
+     "paiboon": "kon",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ธง",
+     "paiboon": "tong",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ผม",
+     "paiboon": "pǒm",
+     "source": "seed word"
+    },
+    {
+     "thai": "หก",
+     "paiboon": "hòk",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "long",
+   "forms": [
+    "โ◌",
+    "โ◌◌"
+   ],
+   "ipa": [
+    "oː"
+   ],
+   "paiboon": [
+    "oo"
+   ],
+   "examples": [
+    {
+     "thai": "โซ่",
+     "paiboon": "sôo",
+     "source": "letter keyword"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "short",
+   "forms": [
+    "เ◌าะ",
+    "◌็อ◌"
+   ],
+   "ipa": [
+    "ɔʔ",
+    "ɔ"
+   ],
+   "paiboon": [
+    "ɔ"
+   ],
+   "examples": [
+    {
+     "thai": "เกาะ",
+     "paiboon": "gɔ̀",
+     "source": "vowel example"
+    },
+    {
+     "thai": "เกาะ",
+     "paiboon": "gɔ̌",
+     "source": "vowel example"
+    },
+    {
+     "thai": "เพราะ",
+     "paiboon": "prɔ́",
+     "source": "fixture word"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "long",
+   "forms": [
+    "◌อ",
+    "◌อ◌",
+    "◌◌",
+    "◌็"
+   ],
+   "ipa": [
+    "ɔː"
+   ],
+   "paiboon": [
+    "ɔɔ"
+   ],
+   "examples": [
+    {
+     "thai": "กอ",
+     "paiboon": "gɔɔ",
+     "source": "letter sound"
+    },
+    {
+     "thai": "ขอ",
+     "paiboon": "kɔ̌ɔ",
+     "source": "letter sound"
+    },
+    {
+     "thai": "ฃอ",
+     "paiboon": "kɔ̌ɔ",
+     "source": "letter sound"
+    },
+    {
+     "thai": "คอ",
+     "paiboon": "kɔɔ",
+     "source": "letter sound"
+    }
+   ]
+  },
+  {
+   "group": "simple vowels",
+   "length": "long",
+   "forms": [
+    "เ◌อ",
+    "เ◌ิ◌",
+    "เ◌อ◌"
+   ],
+   "ipa": [
+    "ɤː",
+    "ɤ"
+   ],
+   "paiboon": [
+    "ə",
+    "əə"
+   ],
+   "examples": [
+    {
+     "thai": "เฌอ",
+     "paiboon": "chəə",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "เงิน",
+     "paiboon": "ngən",
+     "source": "seed word"
+    },
+    {
+     "thai": "เปิด",
+     "paiboon": "bpə̀ət",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "diphthongs",
+   "length": "long",
+   "forms": [
+    "เ◌ีย",
+    "เ◌ีย◌"
+   ],
+   "ipa": [
+    "ia"
+   ],
+   "paiboon": [
+    "iia"
+   ],
+   "examples": [
+    {
+     "thai": "เขียน",
+     "paiboon": "kǐian",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "diphthongs",
+   "length": "long",
+   "forms": [
+    "เ◌ือ",
+    "เ◌ือ◌"
+   ],
+   "ipa": [
+    "ɯa"
+   ],
+   "paiboon": [
+    "ʉʉa"
+   ],
+   "examples": [
+    {
+     "thai": "เรือ",
+     "paiboon": "rʉʉa",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "เสือ",
+     "paiboon": "sʉ̌ʉa",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "เพื่อน",
+     "paiboon": "pʉ̂ʉan",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "diphthongs",
+   "length": "long",
+   "forms": [
+    "◌ัว",
+    "◌ว◌"
+   ],
+   "ipa": [
+    "ua"
+   ],
+   "paiboon": [
+    "uua"
+   ],
+   "examples": [
+    {
+     "thai": "ขวด",
+     "paiboon": "kùuat",
+     "source": "letter keyword"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "short",
+   "forms": [
+    "◌ิว"
+   ],
+   "ipa": [
+    "iw"
+   ],
+   "paiboon": [
+    "iu"
+   ],
+   "examples": [
+    {
+     "thai": "หิว",
+     "paiboon": "hǐu",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "short",
+   "forms": [
+    "เ◌็ว"
+   ],
+   "ipa": [
+    "ew"
+   ],
+   "paiboon": [
+    "eo"
+   ],
+   "examples": [
+    {
+     "thai": "เร็ว",
+     "paiboon": "reo",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "เ◌ว"
+   ],
+   "ipa": [
+    "eːw"
+   ],
+   "paiboon": [
+    "eeo"
+   ],
+   "examples": [
+    {
+     "thai": "เลว",
+     "paiboon": "leeo",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "แ◌ว"
+   ],
+   "ipa": [
+    "ɛːw"
+   ],
+   "paiboon": [
+    "ɛɛo"
+   ],
+   "examples": [
+    {
+     "thai": "แล้ว",
+     "paiboon": "lɛ́ɛo",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "short",
+   "forms": [
+    "เ◌า"
+   ],
+   "ipa": [
+    "aw"
+   ],
+   "paiboon": [
+    "ao"
+   ],
+   "examples": [
+    {
+     "thai": "เต่า",
+     "paiboon": "dtào",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "เขา",
+     "paiboon": "káo",
+     "source": "seed word"
+    },
+    {
+     "thai": "เรา",
+     "paiboon": "rao",
+     "source": "seed word"
+    },
+    {
+     "thai": "เอา",
+     "paiboon": "ao",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "◌าว"
+   ],
+   "ipa": [
+    "aːw"
+   ],
+   "paiboon": [
+    "aao"
+   ],
+   "examples": [
+    {
+     "thai": "ข้าว",
+     "paiboon": "kâao",
+     "source": "seed word"
+    },
+    {
+     "thai": "ขาว",
+     "paiboon": "kǎao",
+     "source": "fixture word"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "เ◌ียว"
+   ],
+   "ipa": [
+    "iaw"
+   ],
+   "paiboon": [
+    "iao"
+   ],
+   "examples": [
+    {
+     "thai": "เขียว",
+     "paiboon": "kǐao",
+     "source": "vowel example"
+    },
+    {
+     "thai": "เที่ยว",
+     "paiboon": "tîao",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "short",
+   "forms": [
+    "◌ัย",
+    "ใ◌",
+    "ไ◌",
+    "ไ◌ย"
+   ],
+   "ipa": [
+    "aj"
+   ],
+   "paiboon": [
+    "ai"
+   ],
+   "examples": [
+    {
+     "thai": "ไก่",
+     "paiboon": "gài",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ไข่",
+     "paiboon": "kài",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ใคร",
+     "paiboon": "krai",
+     "source": "seed word"
+    },
+    {
+     "thai": "ไหม",
+     "paiboon": "mái",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "◌าย"
+   ],
+   "ipa": [
+    "aːj"
+   ],
+   "paiboon": [
+    "aai"
+   ],
+   "examples": [
+    {
+     "thai": "ควาย",
+     "paiboon": "kwaai",
+     "source": "letter keyword"
+    },
+    {
+     "thai": "ซ้าย",
+     "paiboon": "sáai",
+     "source": "seed word"
+    },
+    {
+     "thai": "ทราย",
+     "paiboon": "saai",
+     "source": "fixture word"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "◌อย"
+   ],
+   "ipa": [
+    "ɔːj"
+   ],
+   "paiboon": [
+    "ɔɔi"
+   ],
+   "examples": [
+    {
+     "thai": "ร้อย",
+     "paiboon": "rɔ́ɔi",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "โ◌ย"
+   ],
+   "ipa": [
+    "oːj"
+   ],
+   "paiboon": [
+    "ooi"
+   ],
+   "examples": [
+    {
+     "thai": "โดย",
+     "paiboon": "dooi",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "short",
+   "forms": [
+    "◌ุย"
+   ],
+   "ipa": [
+    "uj"
+   ],
+   "paiboon": [
+    "ui"
+   ],
+   "examples": [
+    {
+     "thai": "คุย",
+     "paiboon": "kui",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "เ◌ย"
+   ],
+   "ipa": [
+    "ɤːj"
+   ],
+   "paiboon": [
+    "əəi"
+   ],
+   "examples": [
+    {
+     "thai": "เลย",
+     "paiboon": "ləəi",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "◌วย"
+   ],
+   "ipa": [
+    "uaj"
+   ],
+   "paiboon": [
+    "uai"
+   ],
+   "examples": [
+    {
+     "thai": "ช่วย",
+     "paiboon": "chûai",
+     "source": "seed word"
+    },
+    {
+     "thai": "สวย",
+     "paiboon": "sǔai",
+     "source": "seed word"
+    }
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "long",
+   "forms": [
+    "เ◌ือย"
+   ],
+   "ipa": [
+    "ɯaj"
+   ],
+   "paiboon": [
+    "ʉai"
+   ],
+   "examples": [
+    {
+     "thai": "เหนื่อย",
+     "paiboon": "nʉ̀ai",
+     "source": "vowel example"
+    }
+   ]
+  },
+  {
+   "group": "extra vowels",
+   "length": "short",
+   "forms": [
+    "◌ำ"
+   ],
+   "ipa": [
+    "am"
+   ],
+   "paiboon": [
+    "a"
+   ],
+   "examples": [
+    {
+     "thai": "ทำ",
+     "paiboon": "tam",
+     "source": "seed word"
+    }
+   ]
+  }
+ ],
+ "tone_chart": {
+  "live": {
+   "low": "mid",
+   "mid": "mid",
+   "high": "rising",
+   "name": "(ไม่มี)"
+  },
+  "dead short": {
+   "low": "high",
+   "mid": "low",
+   "high": "low",
+   "name": "(ไม่มี)"
+  },
+  "dead long": {
+   "low": "falling",
+   "mid": "low",
+   "high": "low",
+   "name": "(ไม่มี)"
+  },
+  "่": {
+   "low": "falling",
+   "mid": "low",
+   "high": "low",
+   "name": "ไม้เอก"
+  },
+  "้": {
+   "low": "high",
+   "mid": "falling",
+   "high": "falling",
+   "name": "ไม้โท"
+  },
+  "๊": {
+   "low": null,
+   "mid": "high",
+   "high": null,
+   "name": "ไม้ตรี"
+  },
+  "๋": {
+   "low": null,
+   "mid": "rising",
+   "high": null,
+   "name": "ไม้จัตวา"
+  }
+ },
+ "tone_chart_evidence": {
+  "agree": 169,
+  "disagree": 0
+ },
+ "irregular_tone": {
+  "ก็": "spelled like a mid-tone syllable, always read gɔ̂ɔ (falling)"
+ }
 }

@@ -38,7 +38,13 @@ letter or the build plan, and a bare task strands the *why*.
 - [ ] **Script refresher + Duolingo-style format** (the build plan's Phase 3,
       moved ahead of Phase 2 steps 3-5 by the owner, 2026-11-13).
       Plan: `docs/phase-3-plan.md`.
-    - [ ] 1. Verified script data (`pipeline/script.py` → `content/script.json`)
+    - [x] 1. Verified script data. **Done 2026-11-14:** 44 consonants
+          (Wiktionary + Wikipedia + our table must agree), 36 vowel forms
+          each with a Wiktionary-verified example (9 rare ones held), and
+          Wikipedia's tone chart, which predicts 169/169 verified syllables
+          (ก็ listed as irregular). 44 letter-name recordings. Fixed on the
+          way: ia+w romanised "iau" (it is "iao"), ฌ missing from the
+          final-t table.
     - [ ] 2. Exercise kit, instant feedback, tap-to-answer daily review
     - [ ] 3. Lesson path `/learn`, placement checks, misses → letter cards
     - [ ] 4. Tone-rules drill and tone listening

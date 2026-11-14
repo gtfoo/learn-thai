@@ -1,3 +1,153 @@
 {
- "consonants": []
+ "consonants": [],
+ "vowels": [
+  {
+   "group": "simple vowels",
+   "length": "short",
+   "forms": [
+    "เ◌อะ"
+   ],
+   "ipa": [
+    "ɤʔ"
+   ],
+   "paiboon": [
+    "ə"
+   ],
+   "examples": [],
+   "reasons": [
+    "no verified example word"
+   ]
+  },
+  {
+   "group": "diphthongs",
+   "length": "short",
+   "forms": [
+    "เ◌ียะ"
+   ],
+   "ipa": [
+    "iaʔ"
+   ],
+   "paiboon": [
+    "ia"
+   ],
+   "examples": [],
+   "reasons": [
+    "no verified example word"
+   ]
+  },
+  {
+   "group": "diphthongs",
+   "length": "short",
+   "forms": [
+    "เ◌ือะ"
+   ],
+   "ipa": [
+    "ɯaʔ"
+   ],
+   "paiboon": [
+    "ʉa"
+   ],
+   "examples": [],
+   "reasons": [
+    "no verified example word"
+   ]
+  },
+  {
+   "group": "diphthongs",
+   "length": "short",
+   "forms": [
+    "◌ัวะ"
+   ],
+   "ipa": [
+    "uaʔ"
+   ],
+   "paiboon": [
+    "ua"
+   ],
+   "examples": [],
+   "reasons": [
+    "no verified example word"
+   ]
+  },
+  {
+   "group": "phonemic diphthongs",
+   "length": "short",
+   "forms": [
+    "◌็อย"
+   ],
+   "ipa": [
+    "ɔj"
+   ],
+   "paiboon": [
+    "ɔi"
+   ],
+   "examples": [],
+   "reasons": [
+    "no verified example word"
+   ]
+  },
+  {
+   "group": "extra vowels",
+   "length": "short",
+   "forms": [
+    "ฤ"
+   ],
+   "ipa": [
+    "rɯ",
+    "ri",
+    "rɤː"
+   ],
+   "paiboon": [],
+   "examples": [],
+   "reasons": [
+    "no verified example word"
+   ]
+  },
+  {
+   "group": "extra vowels",
+   "length": "long",
+   "forms": [
+    "ฤๅ"
+   ],
+   "ipa": [
+    "rɯː"
+   ],
+   "paiboon": [],
+   "examples": [],
+   "reasons": [
+    "no verified example word"
+   ]
+  },
+  {
+   "group": "extra vowels",
+   "length": "short",
+   "forms": [
+    "ฦ"
+   ],
+   "ipa": [
+    "lɯ"
+   ],
+   "paiboon": [],
+   "examples": [],
+   "reasons": [
+    "no verified example word"
+   ]
+  },
+  {
+   "group": "extra vowels",
+   "length": "long",
+   "forms": [
+    "ฦๅ"
+   ],
+   "ipa": [
+    "lɯː"
+   ],
+   "paiboon": [],
+   "examples": [],
+   "reasons": [
+    "no verified example word"
+   ]
+  }
+ ],
+ "tone_disagreements": []
 }

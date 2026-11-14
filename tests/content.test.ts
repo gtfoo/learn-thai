@@ -92,5 +92,5 @@ test("every committed manifest entry has its file in public/audio", () => {
     ([, f]) => !fs.existsSync(path.join(process.cwd(), "public", "audio", f)),
   );
   expect(missing).toEqual([]);
-  expect(Object.keys(content.AUDIO_MANIFEST).length).toBe(100);
+  expect(Object.keys(content.AUDIO_MANIFEST).length).toBeGreaterThanOrEqual(100);
 });

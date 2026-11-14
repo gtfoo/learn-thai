@@ -1,0 +1,582 @@
+{
+ "_about": "Vowel table and tone chart from English Wikipedia, 'Thai script' (https://en.wikipedia.org/wiki/Thai_script), CC BY-SA 4.0, Wikipedia contributors. Fetched 2026-11-14 by pipeline/wikipedia_fetch.py.",
+ "vowels": [
+  {
+   "group": "simple vowels",
+   "short": {
+    "forms": [
+     "◌ะ",
+     "◌",
+     "◌ั◌"
+    ],
+    "ipa": [
+     "aʔ",
+     "a"
+    ],
+    "rtgs": "a"
+   },
+   "long": {
+    "forms": [
+     "◌า",
+     "◌า◌"
+    ],
+    "ipa": [
+     "aː"
+    ],
+    "rtgs": "a"
+   }
+  },
+  {
+   "group": "simple vowels",
+   "short": {
+    "forms": [
+     "◌ิ",
+     "◌ิ◌"
+    ],
+    "ipa": [
+     "iʔ",
+     "i"
+    ],
+    "rtgs": "i"
+   },
+   "long": {
+    "forms": [
+     "◌ี",
+     "◌ี◌"
+    ],
+    "ipa": [
+     "iː"
+    ],
+    "rtgs": "i"
+   }
+  },
+  {
+   "group": "simple vowels",
+   "short": {
+    "forms": [
+     "◌ึ",
+     "◌ึ◌"
+    ],
+    "ipa": [
+     "ɯʔ",
+     "ɯ"
+    ],
+    "rtgs": "ue"
+   },
+   "long": {
+    "forms": [
+     "◌ือ",
+     "◌ื◌"
+    ],
+    "ipa": [
+     "ɯː"
+    ],
+    "rtgs": "ue"
+   }
+  },
+  {
+   "group": "simple vowels",
+   "short": {
+    "forms": [
+     "◌ุ",
+     "◌ุ◌"
+    ],
+    "ipa": [
+     "uʔ",
+     "u"
+    ],
+    "rtgs": "u"
+   },
+   "long": {
+    "forms": [
+     "◌ู",
+     "◌ู◌"
+    ],
+    "ipa": [
+     "uː"
+    ],
+    "rtgs": "u"
+   }
+  },
+  {
+   "group": "simple vowels",
+   "short": {
+    "forms": [
+     "เ◌ะ",
+     "เ◌็◌"
+    ],
+    "ipa": [
+     "eʔ",
+     "e"
+    ],
+    "rtgs": "e"
+   },
+   "long": {
+    "forms": [
+     "เ◌",
+     "เ◌◌"
+    ],
+    "ipa": [
+     "eː"
+    ],
+    "rtgs": "e"
+   }
+  },
+  {
+   "group": "simple vowels",
+   "short": {
+    "forms": [
+     "แ◌ะ",
+     "แ◌็◌"
+    ],
+    "ipa": [
+     "ɛʔ",
+     "ɛ"
+    ],
+    "rtgs": "ae"
+   },
+   "long": {
+    "forms": [
+     "แ◌",
+     "แ◌◌"
+    ],
+    "ipa": [
+     "ɛː"
+    ],
+    "rtgs": "ae"
+   }
+  },
+  {
+   "group": "simple vowels",
+   "short": {
+    "forms": [
+     "โ◌ะ",
+     "◌◌"
+    ],
+    "ipa": [
+     "oʔ",
+     "o"
+    ],
+    "rtgs": "o"
+   },
+   "long": {
+    "forms": [
+     "โ◌",
+     "โ◌◌"
+    ],
+    "ipa": [
+     "oː"
+    ],
+    "rtgs": "o"
+   }
+  },
+  {
+   "group": "simple vowels",
+   "short": {
+    "forms": [
+     "เ◌าะ",
+     "◌็อ◌"
+    ],
+    "ipa": [
+     "ɔʔ",
+     "ɔ"
+    ],
+    "rtgs": "o"
+   },
+   "long": {
+    "forms": [
+     "◌อ",
+     "◌อ◌",
+     "◌◌",
+     "◌็"
+    ],
+    "ipa": [
+     "ɔː"
+    ],
+    "rtgs": "o"
+   }
+  },
+  {
+   "group": "simple vowels",
+   "short": {
+    "forms": [
+     "เ◌อะ"
+    ],
+    "ipa": [
+     "ɤʔ"
+    ],
+    "rtgs": "oe"
+   },
+   "long": {
+    "forms": [
+     "เ◌อ",
+     "เ◌ิ◌",
+     "เ◌อ◌"
+    ],
+    "ipa": [
+     "ɤː",
+     "ɤ"
+    ],
+    "rtgs": "oe"
+   }
+  },
+  {
+   "group": "diphthongs",
+   "short": {
+    "forms": [
+     "เ◌ียะ"
+    ],
+    "ipa": [
+     "iaʔ"
+    ],
+    "rtgs": "ia"
+   },
+   "long": {
+    "forms": [
+     "เ◌ีย",
+     "เ◌ีย◌"
+    ],
+    "ipa": [
+     "ia"
+    ],
+    "rtgs": "ia"
+   }
+  },
+  {
+   "group": "diphthongs",
+   "short": {
+    "forms": [
+     "เ◌ือะ"
+    ],
+    "ipa": [
+     "ɯaʔ"
+    ],
+    "rtgs": "uea"
+   },
+   "long": {
+    "forms": [
+     "เ◌ือ",
+     "เ◌ือ◌"
+    ],
+    "ipa": [
+     "ɯa"
+    ],
+    "rtgs": "uea"
+   }
+  },
+  {
+   "group": "diphthongs",
+   "short": {
+    "forms": [
+     "◌ัวะ"
+    ],
+    "ipa": [
+     "uaʔ"
+    ],
+    "rtgs": "ua"
+   },
+   "long": {
+    "forms": [
+     "◌ัว",
+     "◌ว◌"
+    ],
+    "ipa": [
+     "ua"
+    ],
+    "rtgs": "ua"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": {
+    "forms": [
+     "◌ิว"
+    ],
+    "ipa": [
+     "iw"
+    ],
+    "rtgs": "io"
+   },
+   "long": null
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": {
+    "forms": [
+     "เ◌็ว"
+    ],
+    "ipa": [
+     "ew"
+    ],
+    "rtgs": "eo"
+   },
+   "long": {
+    "forms": [
+     "เ◌ว"
+    ],
+    "ipa": [
+     "eːw"
+    ],
+    "rtgs": "eo"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": null,
+   "long": {
+    "forms": [
+     "แ◌ว"
+    ],
+    "ipa": [
+     "ɛːw"
+    ],
+    "rtgs": "aeo"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": {
+    "forms": [
+     "เ◌า"
+    ],
+    "ipa": [
+     "aw"
+    ],
+    "rtgs": "ao"
+   },
+   "long": {
+    "forms": [
+     "◌าว"
+    ],
+    "ipa": [
+     "aːw"
+    ],
+    "rtgs": "ao"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": null,
+   "long": {
+    "forms": [
+     "เ◌ียว"
+    ],
+    "ipa": [
+     "iaw"
+    ],
+    "rtgs": "iao"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": {
+    "forms": [
+     "◌ัย",
+     "ใ◌",
+     "ไ◌",
+     "ไ◌ย"
+    ],
+    "ipa": [
+     "aj"
+    ],
+    "rtgs": "ai"
+   },
+   "long": {
+    "forms": [
+     "◌าย"
+    ],
+    "ipa": [
+     "aːj"
+    ],
+    "rtgs": "ai"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": {
+    "forms": [
+     "◌็อย"
+    ],
+    "ipa": [
+     "ɔj"
+    ],
+    "rtgs": "oi"
+   },
+   "long": {
+    "forms": [
+     "◌อย"
+    ],
+    "ipa": [
+     "ɔːj"
+    ],
+    "rtgs": "oi"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": null,
+   "long": {
+    "forms": [
+     "โ◌ย"
+    ],
+    "ipa": [
+     "oːj"
+    ],
+    "rtgs": "oi"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": {
+    "forms": [
+     "◌ุย"
+    ],
+    "ipa": [
+     "uj"
+    ],
+    "rtgs": "ui"
+   },
+   "long": null
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": null,
+   "long": {
+    "forms": [
+     "เ◌ย"
+    ],
+    "ipa": [
+     "ɤːj"
+    ],
+    "rtgs": "oei"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": null,
+   "long": {
+    "forms": [
+     "◌วย"
+    ],
+    "ipa": [
+     "uaj"
+    ],
+    "rtgs": "uai"
+   }
+  },
+  {
+   "group": "phonemic diphthongs",
+   "short": null,
+   "long": {
+    "forms": [
+     "เ◌ือย"
+    ],
+    "ipa": [
+     "ɯaj"
+    ],
+    "rtgs": "ueai"
+   }
+  },
+  {
+   "group": "extra vowels",
+   "short": {
+    "forms": [
+     "◌ำ"
+    ],
+    "ipa": [
+     "am"
+    ],
+    "rtgs": "am"
+   },
+   "long": null
+  },
+  {
+   "group": "extra vowels",
+   "short": {
+    "forms": [
+     "ฤ"
+    ],
+    "ipa": [
+     "rɯ",
+     "ri",
+     "rɤː"
+    ],
+    "rtgs": "rue, ri, roe"
+   },
+   "long": {
+    "forms": [
+     "ฤๅ"
+    ],
+    "ipa": [
+     "rɯː"
+    ],
+    "rtgs": "rue"
+   }
+  },
+  {
+   "group": "extra vowels",
+   "short": {
+    "forms": [
+     "ฦ"
+    ],
+    "ipa": [
+     "lɯ"
+    ],
+    "rtgs": "lue"
+   },
+   "long": {
+    "forms": [
+     "ฦๅ"
+    ],
+    "ipa": [
+     "lɯː"
+    ],
+    "rtgs": "lue"
+   }
+  }
+ ],
+ "tones": {
+  "live": {
+   "low": "middle",
+   "mid": "middle",
+   "high": "rising",
+   "name": "(ไม่มี)"
+  },
+  "dead short": {
+   "low": "high",
+   "mid": "low",
+   "high": "low",
+   "name": "(ไม่มี)"
+  },
+  "dead long": {
+   "low": "falling",
+   "mid": "low",
+   "high": "low",
+   "name": "(ไม่มี)"
+  },
+  "่": {
+   "low": "falling",
+   "mid": "low",
+   "high": "low",
+   "name": "ไม้เอก"
+  },
+  "้": {
+   "low": "high",
+   "mid": "falling",
+   "high": "falling",
+   "name": "ไม้โท"
+  },
+  "๊": {
+   "low": "-",
+   "mid": "high",
+   "high": "-",
+   "name": "ไม้ตรี"
+  },
+  "๋": {
+   "low": "-",
+   "mid": "rising",
+   "high": "-",
+   "name": "ไม้จัตวา"
+  }
+ }
+}

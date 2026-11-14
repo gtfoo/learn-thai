@@ -64,8 +64,10 @@ def _vowel(token: str) -> tuple[str, str | None, bool]:
     if glide == "j":
         return v, "i", long
     if glide == "w":
-        # Paiboon+: -iu after i (หิว hǐu), -o elsewhere (เขา kǎo, ขาว kǎao, แมว mɛɛo).
-        return v, ("u" if v in ("i", "ii", "ia") else "o"), long
+        # Paiboon+: -iu after i (หิว hǐu), -o elsewhere (เขา kǎo, ขาว kǎao, แมว mɛɛo),
+        # including after ia: เขียว kǐao, เที่ยว tîao. The first version wrote
+        # "iau"; Wiktionary's Paiboon rows caught it on 2026-11-14.
+        return v, ("u" if v in ("i", "ii") else "o"), long
     return v, None, long
 
 
@@ -92,7 +94,11 @@ def _syllable(tokens: list[str]) -> Syllable:
                 raise ValueError(f"unknown coda {p!r} in {tokens}")
             # A w glide written as its own token follows the same rule as an
             # attached one: -u after i (หิว hǐu), -o elsewhere.
-            coda += "u" if p == "w" and vowel in ("i", "ii", "ia") else CODA[p]
+            if not coda and p in ("j", "w") and vowel in ("iia", "ʉʉa", "uua"):
+                # A glide written as its own token ("ia w") closes the diphthong
+                # exactly as an attached one does ("iaw"): no doubling (เขียว kǐao).
+                vowel = vowel[1:]
+            coda += "u" if p == "w" and vowel in ("i", "ii") else CODA[p]
     if not seen_vowel:
         raise ValueError(f"no vowel in {tokens}")
     mark = TONE_MARK[tone]

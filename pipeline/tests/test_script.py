@@ -52,3 +52,43 @@ def test_control_a_keyword_disagreement_is_held():
     wiki["ข"]["name"] = "ข ขวด"
     _, held = script.build(WIKT, wiki)
     assert [h["letter"] for h in held] == ["ข"] and "keyword" in held[0]["reasons"][0]
+
+
+# --------------------------------------------------------- vowels and tones
+VT = json.loads((ROOT / "content" / "wikipedia-thai-vowels-tones.json").read_text(encoding="utf-8"))
+
+
+def _syllables():
+    return script.verified_syllables(script.build(WIKT, WIKI)[0])
+
+
+def test_the_tone_chart_predicts_every_verified_syllable():
+    agree, disagree = script.check_tones(VT["tones"], _syllables())
+    assert disagree == []
+    assert len(agree) >= 150
+
+
+def test_control_a_flipped_chart_cell_is_caught():
+    """Positive control: if the chart said low-class live syllables are high,
+    the letter sounds alone (คอ, งอ, …) must contradict it."""
+    tones = copy.deepcopy(VT["tones"])
+    tones["live"]["low"] = "high"
+    _, disagree = script.check_tones(tones, _syllables())
+    assert len(disagree) >= 20
+
+
+def test_control_the_irregular_list_is_load_bearing(monkeypatch):
+    monkeypatch.setattr(script, "IRREGULAR_TONE", {})
+    _, disagree = script.check_tones(VT["tones"], _syllables())
+    assert [d["thai"] for d in disagree] == ["ก็"]
+
+
+def test_every_shipped_vowel_has_a_verified_example():
+    vowels, held = script.build_vowels(VT["vowels"], _syllables())
+    assert vowels and all(v["examples"] for v in vowels)
+    ai = next(v for v in vowels if "ไ◌" in v["forms"])
+    assert "ไก่" in [e["thai"] for e in ai["examples"]]
+
+
+def test_short_diphthongs_are_not_doubled():
+    assert script.expected_nucleus("iaʔ") == "ia" and script.expected_nucleus("ia") == "iia"

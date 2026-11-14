@@ -27,6 +27,8 @@ def test_onsets_and_clusters(ipa, expected):
     ("h i w ˩˩˦", "hǐu"), ("m ɛːw ˧", "mɛɛo"), ("r ɔj ˨˩", "rɔ̀i"),
     # notation first seen in the seed list
     ("ph ɯa̯ n ˥˩", "pʉ̂ʉan"), ("kh ia̯ n ˩˩˦", "kǐian"), ("s ua̯j ˩˩˦", "sǔai"), ("ŋ ɤ n ˧", "ngən"),
+    # ia + w is -iao, not -iau: Wiktionary has เขียว kǐao, เที่ยว tîao
+    ("kh iaw ˩˩˦", "kǐao"), ("kh ia w ˩˩˦", "kǐao"), ("th iaw ˥˩", "tîao"),
 ])
 def test_vowels_and_glides(ipa, expected):
     assert paiboon(ipa) == expected

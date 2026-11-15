@@ -6,6 +6,8 @@ import lines from "../../../content/lines.json";
 import characters from "../../../content/characters.json";
 import { ReviewCard } from "@/app/review/card";
 import { LetterCard } from "@/app/review/letter-card";
+import { SentenceCard } from "@/app/review/sentence-card";
+import { buildExercise, newWordsIn } from "@/lib/sentences";
 import { letterReviewQuestion } from "@/lib/lessons";
 import { ProgressBar } from "@/components/exercise/progress";
 import { Finish } from "@/app/review/finish";
@@ -13,7 +15,7 @@ import { db } from "@/lib/db";
 import { wordOptions } from "@/lib/exercise";
 import { dayStart, session } from "@/lib/srs";
 import { streakNow } from "@/lib/streak";
-import { words } from "@/db/schema";
+import { sentences, words } from "@/db/schema";
 
 const TONE = { mid: "mid", low: "low", falling: "falling", high: "high", rising: "rising" } as const;
 
@@ -34,7 +36,7 @@ async function Today() {
   await connection();
   const now = new Date();
   const s = session(now);
-  const total = s.doneToday + s.due + s.newLeft;
+  const total = s.doneToday + s.due + s.newLeft + s.newSentencesLeft;
 
   const header = (
     <header className="flex w-full max-w-md items-center gap-4">
@@ -69,6 +71,32 @@ async function Today() {
       <>
         {header}
         {q && <LetterCard key={card.id} cardId={card.id} q={q} />}
+      </>
+    );
+  }
+
+  if (s.next.kind === "sentence") {
+    const { card, sentence } = s.next;
+    const who = characters.characters.find((c) => c.id === sentence.speaker)!;
+    const others = db().select({ english: sentences.english }).from(sentences).all().filter((o) => o.english !== sentence.english);
+    const seedWords = db().select({ thai: words.thai }).from(words).all().map((w) => w.thai);
+    return (
+      <>
+        {header}
+        <SentenceCard
+          key={card.id}
+          s={{
+            cardId: card.id,
+            isNew: card.state === State.New,
+            thai: sentence.thai,
+            english: sentence.english,
+            paiboon: sentence.paiboon,
+            tokens: sentence.tokens,
+            speaker: { name: who.english, role: who.role },
+            newWords: card.state === State.New ? newWordsIn(sentence) : [],
+            exercise: buildExercise(sentence, card, others, seedWords),
+          }}
+        />
       </>
     );
   }

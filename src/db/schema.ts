@@ -42,7 +42,7 @@ export const cards = sqliteTable(
   "cards",
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
-    itemType: text("item_type", { enum: ["word", "letter"] }).notNull(),
+    itemType: text("item_type", { enum: ["word", "letter", "sentence"] }).notNull(),
     itemId: integer("item_id").notNull(),
     direction: text("direction", { enum: ["recognise", "produce"] }).notNull().default("recognise"),
     due: integer("due", { mode: "timestamp_ms" }).notNull(),
@@ -163,4 +163,22 @@ export const activity = sqliteTable("activity", {
   day: text("day").primaryKey(), // YYYY-MM-DD in the learner's time zone
   reviews: integer("reviews").notNull().default(0),
   lessons: integer("lessons").notNull().default(0),
+});
+
+// ---------------------------------------------------------------- sentences
+// From content/sentences.json, which pipeline/validate.py builds: every token
+// a verified seed word, particles matching the speaker. Imported like words:
+// upsert by `thai`, content fields only, never learning state, never deleted.
+export const sentences = sqliteTable("sentences", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  thai: text("thai").notNull().unique(),
+  english: text("english").notNull(),
+  speaker: text("speaker").notNull(),
+  tokens: text("tokens", { mode: "json" }).$type<string[]>().notNull(),
+  paiboon: text("paiboon").notNull(),
+  words: text("words", { mode: "json" }).$type<string[]>().notNull(), // distinct seed words it uses
+  audioFile: text("audio_file"),
+  batch: text("batch").notNull(),
+  createdAt: createdAt(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),
 });

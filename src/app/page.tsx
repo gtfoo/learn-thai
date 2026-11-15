@@ -24,7 +24,7 @@ async function Dashboard() {
   const now = new Date();
   const st = streakNow(now);
   const s = session(now);
-  const remaining = s.due + s.newLeft;
+  const remaining = s.due + s.newLeft + s.newSentencesLeft;
   const units = pathState();
 
   // The next thing on the path: the first open unit not yet done, and in it
@@ -55,7 +55,7 @@ async function Dashboard() {
       <Link href="/review" className="block rounded-3xl border-2 border-b-4 border-emerald-300 p-5 dark:border-emerald-800">
         <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Today&apos;s review</p>
         {remaining > 0 ? (
-          <p className="mt-1 text-lg font-bold">{s.due} due · {s.newLeft} new</p>
+          <p className="mt-1 text-lg font-bold">{s.due} due · {s.newLeft} new word{s.newLeft === 1 ? "" : "s"}{s.newSentencesLeft ? ` · ${s.newSentencesLeft} new sentence${s.newSentencesLeft === 1 ? "" : "s"}` : ""}</p>
         ) : (
           <p className="mt-1 text-lg font-bold">Done for today ✓</p>
         )}

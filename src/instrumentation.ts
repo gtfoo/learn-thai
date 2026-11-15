@@ -13,6 +13,9 @@ export async function register() {
   const { importWords } = await import("@/lib/content");
   const r = importWords();
   console.log(`content: ${r.words} words (${r.inserted} new), ${r.cardsCreated} card(s) created`);
+  const { importSentences } = await import("@/lib/content");
+  const si = importSentences();
+  console.log(`sentences: ${si.sentences} (${si.inserted} new), ${si.cardsCreated} card(s) created${si.skipped.length ? `, ${si.skipped.length} skipped: words missing` : ""}`);
   const { importLetters } = await import("@/lib/path");
   console.log(`script: ${importLetters()} letters and vowel forms`);
 }

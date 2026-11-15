@@ -36,6 +36,13 @@
       "when": 1794728794511,
       "tag": "0004_activity",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1794729159183,
+      "tag": "0005_sentences",
+      "breakpoints": true
     }
   ]
 }

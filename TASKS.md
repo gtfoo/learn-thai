@@ -70,7 +70,7 @@ letter or the build plan, and a bare task strands the *why*.
           week are covered automatically; weekly goal 5 of 7. No warnings.
           **The script refresher is complete.** Next: Phase 2 steps 3-5.
       `from: owner 2026-11-13: "i need refresher. also following duolingo fun format and UX"`
-- [ ] **Phase 2 — sentences and exercises** (steps 3-5 paused behind the refresher), approved plan 2026-11-12
+- [x] **Phase 2 — sentences and exercises** (done 2026-11-15), approved plan 2026-11-12
       (`docs/phase-2-plan.md`). Cast and pace decided by the owner.
     - [x] 1. **Done 2026-11-12.** `characters.json` + `pipeline/validate.py` (every token a seed
           word; particles/pronouns match the speaker; 3-8 tokens).
@@ -78,9 +78,9 @@ letter or the build plan, and a bare task strands the *why*.
           42 accepted (`content/batches/001.json` → `content/sentences.json`).
           Waiting on: the owner's skim, ideally with a Thai speaker, since
           the validator cannot judge naturalness.
-    - [ ] 3. `sentences` table + `importSentences()` (same contract as words).
-    - [ ] 4. Exercises: translate (MC), word tiles, listen (audio only).
-    - [ ] 5. Mixed session: due, 10 new words, 5 new unlocked sentences.
+    - [x] 3. `sentences` table + `importSentences()`: same contract as words; a sentence with an unknown word is skipped. **Done 2026-11-15.**
+    - [x] 4. Exercises: translate and word tiles, chosen and graded on the server. Listening waits for sentence audio (voices not chosen). **Done 2026-11-15.**
+    - [x] 5. Mixed session: due (words, letters, sentences), then 10 new words, then 5 unlocked sentences, caps per kind at SGT midnight. **Done 2026-11-15.**
       `from: build plan Phase 2; owner flagged that the plan says to use Phase 1 for a week first`
 ## Done
 

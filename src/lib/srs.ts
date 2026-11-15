@@ -1,6 +1,6 @@
 import { and, asc, eq, gte, inArray, lte, ne, sql } from "drizzle-orm";
 import { fsrs, generatorParameters, type Card, type Grade, Rating, State } from "ts-fsrs";
-import { cards, letters, reviews, words } from "@/db/schema";
+import { cards, letters, reviews, sentences, words } from "@/db/schema";
 import { db } from "@/lib/db";
 import { recordActivity } from "@/lib/streak";
 
@@ -10,6 +10,9 @@ import { recordActivity } from "@/lib/streak";
 // against that day, not the next.
 
 export const NEW_PER_DAY = Number(process.env.NEW_PER_DAY ?? 10);
+export const NEW_SENTENCES_PER_DAY = Number(process.env.NEW_SENTENCES_PER_DAY ?? 5);
+/** A new sentence unlocks once all but this many of its words have been started. */
+export const UNSEEN_WORDS_ALLOWED = 2;
 export const TIME_ZONE = process.env.LEARNER_TZ ?? "Asia/Singapore";
 
 const scheduler = fsrs(generatorParameters({ enable_fuzz: true, request_retention: 0.9 }));
@@ -40,26 +43,54 @@ export function dayStart(now: Date, timeZone: string = TIME_ZONE): Date {
 type CardRow = typeof cards.$inferSelect;
 type WordRow = typeof words.$inferSelect;
 type LetterRow = typeof letters.$inferSelect;
-export type QueueItem = { kind: "word"; card: CardRow; word: WordRow } | { kind: "letter"; card: CardRow; letter: LetterRow };
+type SentenceRow = typeof sentences.$inferSelect;
+export type QueueItem =
+  | { kind: "word"; card: CardRow; word: WordRow }
+  | { kind: "letter"; card: CardRow; letter: LetterRow }
+  | { kind: "sentence"; card: CardRow; sentence: SentenceRow };
 export type Session = {
   next: QueueItem | null;
   due: number;
-  newLeft: number;
+  newLeft: number; // words
+  newSentencesLeft: number;
   doneToday: number;
   correctToday: number;
   laterToday: number;
 };
 
 /** How many new cards the learner has started today. */
-function newStartedToday(now: Date): number {
-  // A review whose logged state is New is the first review of that card.
+/**
+ * How many cards of one kind the learner started today. A review whose logged
+ * state is New is that card's first. Per kind, deliberately: the first version
+ * counted every kind, so four letters missed in a lesson silently used up four
+ * of the day's ten new words (found 2026-11-15, while adding sentences).
+ */
+function newStartedToday(now: Date, kind: "word" | "sentence"): number {
   return (
     db()
       .select({ n: sql<number>`count(*)` })
       .from(reviews)
-      .where(and(eq(reviews.state, State.New), gte(reviews.reviewedAt, dayStart(now))))
+      .innerJoin(cards, eq(cards.id, reviews.cardId))
+      .where(and(eq(reviews.state, State.New), eq(cards.itemType, kind), gte(reviews.reviewedAt, dayStart(now))))
       .get()?.n ?? 0
   );
+}
+
+/** New sentences that unlock now: all but UNSEEN_WORDS_ALLOWED of their words started, in batch order. */
+function unlockedNewSentences(limit: number) {
+  if (limit <= 0) return [];
+  const started = new Set(
+    db().select({ thai: words.thai, status: words.status }).from(words).all().filter((w) => w.status !== "new").map((w) => w.thai),
+  );
+  return db()
+    .select()
+    .from(cards)
+    .innerJoin(sentences, and(eq(cards.itemType, "sentence"), eq(sentences.id, cards.itemId)))
+    .where(eq(cards.state, State.New))
+    .orderBy(asc(sentences.id))
+    .all()
+    .filter((r) => r.sentences.words.filter((w) => !started.has(w)).length <= UNSEEN_WORDS_ALLOWED)
+    .slice(0, limit);
 }
 
 export function session(now: Date = new Date()): Session {
@@ -71,7 +102,7 @@ export function session(now: Date = new Date()): Session {
     .where(and(ne(cards.state, State.New), lte(cards.due, now)))
     .orderBy(asc(cards.due), asc(cards.id))
     .all();
-  const newLeft = Math.max(0, NEW_PER_DAY - newStartedToday(now));
+  const newLeft = Math.max(0, NEW_PER_DAY - newStartedToday(now, "word"));
   const newRows = newLeft
     ? d
         .select()
@@ -103,15 +134,30 @@ export function session(now: Date = new Date()): Session {
     .where(sql`(${cards.state} = ${State.New} OR ${cards.due} <= ${now.getTime()})`)
     .orderBy(asc(cards.due), asc(cards.id))
     .all();
+  const sentenceDue = d
+    .select()
+    .from(cards)
+    .innerJoin(sentences, and(eq(cards.itemType, "sentence"), eq(sentences.id, cards.itemId)))
+    .where(and(ne(cards.state, State.New), lte(cards.due, now)))
+    .all();
   const due: QueueItem[] = [
     ...dueRows.map((r) => ({ kind: "word" as const, card: r.cards, word: r.words })),
     ...letterRows.map((r) => ({ kind: "letter" as const, card: r.cards, letter: r.letters })),
+    ...sentenceDue.map((r) => ({ kind: "sentence" as const, card: r.cards, sentence: r.sentences })),
   ].sort((a, b) => a.card.due.getTime() - b.card.due.getTime() || a.card.id - b.card.id);
-  const firstNew = newRows[0] ? { kind: "word" as const, card: newRows[0].cards, word: newRows[0].words } : null;
+  // Order, per the plan: due first, then new words, then new sentences, so a
+  // sentence's words are started before the sentence that uses them.
+  const newSentences = unlockedNewSentences(Math.max(0, NEW_SENTENCES_PER_DAY - newStartedToday(now, "sentence")));
+  const firstNew: QueueItem | null = newRows[0]
+    ? { kind: "word", card: newRows[0].cards, word: newRows[0].words }
+    : newSentences[0]
+      ? { kind: "sentence", card: newSentences[0].cards, sentence: newSentences[0].sentences }
+      : null;
   return {
     next: due[0] ?? firstNew,
     due: due.length,
     newLeft: newRows.length,
+    newSentencesLeft: newSentences.length,
     doneToday,
     correctToday,
     laterToday,

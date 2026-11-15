@@ -3,6 +3,7 @@
 import { requireOwner } from "@/auth";
 import { gradeWordAnswer, type AnswerResult } from "@/lib/exercise";
 import { gradeLetterAnswer } from "@/lib/path";
+import { gradeSentenceAnswer, type ExerciseType } from "@/lib/sentences";
 
 // The review screen's only write. A Server Action is a public POST endpoint,
 // so the owner check comes first (here, not only in the proxy) and every
@@ -22,4 +23,14 @@ export async function answerLetter(cardId: number, chosen: string, responseMs: n
   if (typeof chosen !== "string" || !chosen || chosen.length > 200) throw new Error("bad answer");
   const ms = Number.isFinite(responseMs) && responseMs >= 0 && responseMs < 3_600_000 ? responseMs : null;
   return gradeLetterAnswer(cardId, chosen, ms);
+}
+
+export async function answerSentence(cardId: number, type: ExerciseType, answer: string | string[], responseMs: number) {
+  await requireOwner();
+  if (!Number.isInteger(cardId) || cardId <= 0) throw new Error("bad card");
+  if (type !== "translate" && type !== "tiles") throw new Error("bad exercise");
+  const ok = typeof answer === "string" ? answer.length <= 300 : Array.isArray(answer) && answer.length <= 20 && answer.every((t) => typeof t === "string" && t.length <= 40);
+  if (!ok) throw new Error("bad answer");
+  const ms = Number.isFinite(responseMs) && responseMs >= 0 && responseMs < 3_600_000 ? responseMs : null;
+  return gradeSentenceAnswer(cardId, type, answer, ms);
 }

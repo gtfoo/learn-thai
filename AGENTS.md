@@ -177,6 +177,13 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   stale attempt or a locked lesson is refused. Never grade from what the page
   says was right. Every letter fact comes from `content/script.json`;
   nothing in `lessons.ts` is a hand-typed letter fact.
+- **Sentences in the session** (`src/lib/sentences.ts`, `srs.ts`): a new
+  sentence unlocks once all but 2 of its words are started; due cards come
+  first, then new words, then new sentences. New-card caps are **per kind**:
+  the first version counted every kind's first review, so letters missed in
+  a lesson ate the day's new words. The server picks the exercise (translate
+  for a new card, then translate and tiles alternate) and refuses an answer
+  to any other.
 - **The streak** (`src/lib/streak.ts`): a learner day (Asia/Singapore)
   counts when any review or lesson was done, recorded by `recordActivity`
   **inside the same transaction** as the write it counts. Up to 2 missed days

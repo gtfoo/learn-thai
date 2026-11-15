@@ -4,7 +4,8 @@ import path from "node:path";
 import { createEmptyCard } from "ts-fsrs";
 import audioManifest from "../../content/audio-manifest.json";
 import enriched from "../../content/words.enriched.json";
-import { cards, words, type Syllable } from "@/db/schema";
+import sentencesJson from "../../content/sentences.json";
+import { cards, sentences, words, type Syllable } from "@/db/schema";
 import { db } from "@/lib/db";
 
 // Content flows one way: the pipeline writes content/words.enriched.json on
@@ -108,5 +109,59 @@ export function importWords(
 
     const after = tx.select({ n: sql<number>`count(*)` }).from(words).get()?.n ?? 0;
     return { words: after, inserted: after - before, cardsCreated: missing.length };
+  });
+}
+
+
+export type ContentSentence = {
+  thai: string;
+  english: string;
+  speaker: string;
+  tokens: string[];
+  paiboon: string;
+  words: string[];
+  batch: string;
+};
+export const CONTENT_SENTENCES = sentencesJson as ContentSentence[];
+
+export type SentenceImport = { sentences: number; inserted: number; cardsCreated: number; skipped: string[] };
+
+/**
+ * Upsert the validated sentences, the same contract as words: content fields
+ * only, never a card's state or a review, never deleted. A sentence whose
+ * words are not all in the database is skipped, not imported half-known: it
+ * would unlock on words the learner can never be shown.
+ */
+export function importSentences(entries: ContentSentence[] = CONTENT_SENTENCES, now: Date = new Date()): SentenceImport {
+  const d = db();
+  return d.transaction((tx) => {
+    const known = new Set(tx.select({ thai: words.thai }).from(words).all().map((w) => w.thai));
+    const before = tx.select({ n: sql<number>`count(*)` }).from(sentences).get()?.n ?? 0;
+    const skipped: string[] = [];
+    for (const s of entries) {
+      if (!s.words.every((w) => known.has(w))) {
+        skipped.push(s.thai);
+        continue;
+      }
+      const content = { english: s.english, speaker: s.speaker, tokens: s.tokens, paiboon: s.paiboon, words: s.words, batch: s.batch };
+      tx.insert(sentences).values({ thai: s.thai, ...content })
+        .onConflictDoUpdate({ target: sentences.thai, set: { ...content, updatedAt: now } }).run();
+    }
+    const missing = tx
+      .select({ id: sentences.id })
+      .from(sentences)
+      .leftJoin(cards, and(eq(cards.itemType, "sentence"), eq(cards.itemId, sentences.id), eq(cards.direction, "recognise")))
+      .where(isNull(cards.id))
+      .all();
+    for (const { id } of missing) {
+      const c = createEmptyCard(now);
+      tx.insert(cards).values({
+        itemType: "sentence", itemId: id, direction: "recognise", due: c.due, stability: c.stability,
+        difficulty: c.difficulty, scheduledDays: c.scheduled_days, learningSteps: c.learning_steps,
+        reps: c.reps, lapses: c.lapses, state: c.state, lastReview: null,
+      }).onConflictDoNothing().run();
+    }
+    const after = tx.select({ n: sql<number>`count(*)` }).from(sentences).get()?.n ?? 0;
+    return { sentences: after, inserted: after - before, cardsCreated: missing.length, skipped };
   });
 }

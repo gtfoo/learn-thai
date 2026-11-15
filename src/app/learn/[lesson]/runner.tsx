@@ -17,7 +17,7 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
   const router = useRouter();
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
-  const [result, setResult] = useState<SubmitResult | null>(null);
+  const [result, setResult] = useState<(SubmitResult & { streak: number }) | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -48,6 +48,7 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
               {isCheck && !result!.passed && " The lessons in this unit will cover what's missing."}
               {!isCheck && !result!.passed && " Pass with 3 in 4 right; try it again."}
             </p>
+            {result!.streak > 0 && <p className="mt-4 text-lg font-bold text-amber-600">{result!.streak}-day streak</p>}
             {result!.missed.length > 0 && (
               <div className="mt-6 rounded-2xl border-2 border-amber-200 p-4 dark:border-amber-900">
                 <p className="text-sm text-zinc-500">Coming back in your daily review</p>
@@ -60,7 +61,8 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
           </>
         )}
         <div className="mt-8 flex justify-center gap-3">
-          <Link href="/learn" className="rounded-2xl bg-emerald-600 px-6 py-3 font-bold text-white">Back to the path</Link>
+          <Link href="/" className="rounded-2xl bg-emerald-600 px-6 py-3 font-bold text-white">Home</Link>
+          <Link href="/learn" className="rounded-2xl border-2 border-b-4 border-zinc-300 px-6 py-3 font-bold dark:border-zinc-700">Path</Link>
           {result && !result.passed && (
             <button onClick={() => router.refresh()} className="rounded-2xl border-2 border-b-4 border-zinc-300 px-6 py-3 font-bold dark:border-zinc-700">Try again</button>
           )}

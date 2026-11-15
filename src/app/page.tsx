@@ -1,93 +1,86 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { State } from "ts-fsrs";
-import lines from "../../content/lines.json";
-import characters from "../../content/characters.json";
-import { ReviewCard } from "@/app/review/card";
-import { LetterCard } from "@/app/review/letter-card";
-import { letterReviewQuestion } from "@/lib/lessons";
-import { ProgressBar } from "@/components/exercise/progress";
-import { Finish } from "@/app/review/finish";
-import { db } from "@/lib/db";
-import { wordOptions } from "@/lib/exercise";
-import { dayStart, session } from "@/lib/srs";
-import { words } from "@/db/schema";
+import { UNITS } from "@/lib/lessons";
+import { pathState } from "@/lib/path";
+import { session } from "@/lib/srs";
+import { REST_DAYS_PER_WEEK, streakNow, WEEKLY_GOAL } from "@/lib/streak";
 
-const TONE = { mid: "mid", low: "low", falling: "falling", high: "high", rising: "rising" } as const;
+const DOW = ["M", "T", "W", "T", "F", "S", "S"];
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 px-4 pb-32 pt-6">
-      <Suspense fallback={<p className="text-sm text-zinc-500">Loading today&apos;s cards…</p>}>
-        <Today />
+    <main className="mx-auto w-full max-w-md px-4 pb-16 pt-8">
+      <h1 lang="th" className="font-[family-name:var(--font-thai)] text-4xl font-semibold">สวัสดี</h1>
+      <Suspense fallback={<p className="mt-6 text-sm text-zinc-500">Loading…</p>}>
+        <Dashboard />
       </Suspense>
     </main>
   );
 }
 
-// Per request: the queue depends on the clock and the last answer.
-async function Today() {
+async function Dashboard() {
   await connection();
   const now = new Date();
+  const st = streakNow(now);
   const s = session(now);
-  const total = s.doneToday + s.due + s.newLeft;
+  const remaining = s.due + s.newLeft;
+  const units = pathState();
 
-  const header = (
-    <header className="flex w-full max-w-md items-center gap-4">
-      <Link href="/learn" aria-label="Lessons" className="text-2xl text-zinc-400">✕</Link>
-      <ProgressBar value={total ? s.doneToday / total : 1} />
-    </header>
-  );
+  // The next thing on the path: the first open unit not yet done, and in it
+  // its first open lesson not yet passed (the check first, if never tried).
+  const unit = units.find((u) => u.available && !u.known);
+  const lesson = unit?.lessons.find((l) => l.available && !l.passed);
+  const unitNo = unit ? UNITS.findIndex((u) => u.id === unit.id) + 1 : 0;
 
-  if (!s.next) {
-    // One verified line a day, rotating through the cast.
-    const day = Math.floor(dayStart(now).getTime() / 86_400_000);
-    const line = lines.finish[day % lines.finish.length];
-    const who = characters.characters.find((c) => c.id === line.speaker)!;
-    return (
-      <>
-        {header}
-        <Finish
-          line={{ ...line, name: who.english, role: who.role }}
-          done={s.doneToday}
-          correct={s.correctToday}
-          later={s.laterToday}
-        />
-      </>
-    );
-  }
-
-  if (s.next.kind === "letter") {
-    const { card, letter } = s.next;
-    const q = letterReviewQuestion(letter.key, card.id * 7919 + card.reps);
-    return (
-      <>
-        {header}
-        {q && <LetterCard key={card.id} cardId={card.id} q={q} />}
-      </>
-    );
-  }
-
-  const { card, word } = s.next;
-  const pool = db().select({ english: words.english, tags: words.tags }).from(words).all();
   return (
-    <>
-      {header}
-      <ReviewCard
-        key={card.id}
-        card={{
-          cardId: card.id,
-          isNew: card.state === State.New,
-          thai: word.thai,
-          english: word.english,
-          paiboon: word.paiboon,
-          tones: word.syllables.map((x) => TONE[x.tone]).join(", "),
-          audioFile: word.audioFile,
-          // Seeded by card and review count: a refresh shows the same options.
-          options: wordOptions(word, pool.filter((p) => p.english !== word.english), card.id * 7919 + card.reps),
-        }}
-      />
-    </>
+    <div className="mt-6 space-y-4">
+      <section className="rounded-3xl border-2 border-amber-200 p-5 dark:border-amber-900">
+        <div className="flex items-baseline justify-between">
+          <p className="text-3xl font-bold text-amber-600">{st.days}<span className="ml-2 text-base font-medium text-zinc-500">day streak</span></p>
+          <p className="text-sm text-zinc-500">{st.activeThisWeek} of {WEEKLY_GOAL} days this week</p>
+        </div>
+        <div className="mt-4 grid grid-cols-7 gap-2">
+          {st.week.map((d, i) => (
+            <div key={d.day} className="text-center">
+              <div className={`mx-auto h-8 w-8 rounded-full border-2 ${d.active ? "border-amber-500 bg-amber-400" : d.isToday ? "border-amber-400" : "border-zinc-200 dark:border-zinc-800"}`} />
+              <p className={`mt-1 text-xs ${d.isToday ? "font-bold" : "text-zinc-500"}`}>{DOW[i]}</p>
+            </div>
+          ))}
+        </div>
+        {/* What is true, never a warning: rest days are applied for you. */}
+        <p className="mt-3 text-xs text-zinc-500">Up to {REST_DAYS_PER_WEEK} rest days a week keep your streak, automatically.</p>
+      </section>
+
+      <Link href="/review" className="block rounded-3xl border-2 border-b-4 border-emerald-300 p-5 dark:border-emerald-800">
+        <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Today&apos;s review</p>
+        {remaining > 0 ? (
+          <p className="mt-1 text-lg font-bold">{s.due} due · {s.newLeft} new</p>
+        ) : (
+          <p className="mt-1 text-lg font-bold">Done for today ✓</p>
+        )}
+        <p className="text-sm text-zinc-500">{s.doneToday > 0 ? `${s.doneToday} answered today` : "A few minutes, then you're done"}</p>
+      </Link>
+
+      {unit && lesson ? (
+        <Link href={`/learn/${lesson.id}`} className="block rounded-3xl border-2 border-b-4 border-sky-300 p-5 dark:border-sky-800">
+          <p className="text-xs font-bold uppercase tracking-wide text-sky-700 dark:text-sky-400">Continue your path</p>
+          <p className="mt-1 text-lg font-bold">Unit {unitNo}: {unit.title}</p>
+          <p className="text-sm text-zinc-500">{lesson.kind === "check" ? "Test out: skip the unit with 5 of 6" : `Lesson ${lesson.index}`}</p>
+        </Link>
+      ) : (
+        <Link href="/learn" className="block rounded-3xl border-2 border-b-4 border-sky-300 p-5 dark:border-sky-800">
+          <p className="text-xs font-bold uppercase tracking-wide text-sky-700 dark:text-sky-400">Your path</p>
+          <p className="mt-1 text-lg font-bold">Every unit done ✓</p>
+          <p className="text-sm text-zinc-500">Lessons stay open for practice</p>
+        </Link>
+      )}
+
+      <nav className="flex justify-between pt-2 text-sm text-zinc-500">
+        <Link href="/learn" className="underline">All lessons</Link>
+        <Link href="/words" className="underline">Your words</Link>
+        <Link href="/passkeys" className="underline">Passkeys</Link>
+      </nav>
+    </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   ALL_ITEMS, findLesson, gradeLesson, letterReviewQuestion, unitLessons, UNITS, type Answer,
 } from "@/lib/lessons";
 import { grade } from "@/lib/srs";
+import { recordActivity } from "@/lib/streak";
 
 /** Upsert every verified letter and vowel form. Content only: never cards or progress. */
 export function importLetters(): number {
@@ -81,6 +82,7 @@ export function submitLesson(lessonId: string, attempt: number, answers: Answer[
       completedAt: g.passed ? now : (prev?.completedAt ?? null),
     };
     tx.insert(lessonProgress).values({ lessonId, ...row }).onConflictDoUpdate({ target: lessonProgress.lessonId, set: row }).run();
+    recordActivity(tx, now, "lesson");
     let newCards = 0;
     for (const key of g.missed) {
       const letter = tx.select().from(letters).where(eq(letters.key, key)).get();

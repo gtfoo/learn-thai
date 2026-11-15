@@ -1,0 +1,97 @@
+import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { State } from "ts-fsrs";
+import lines from "../../../content/lines.json";
+import characters from "../../../content/characters.json";
+import { ReviewCard } from "@/app/review/card";
+import { LetterCard } from "@/app/review/letter-card";
+import { letterReviewQuestion } from "@/lib/lessons";
+import { ProgressBar } from "@/components/exercise/progress";
+import { Finish } from "@/app/review/finish";
+import { db } from "@/lib/db";
+import { wordOptions } from "@/lib/exercise";
+import { dayStart, session } from "@/lib/srs";
+import { streakNow } from "@/lib/streak";
+import { words } from "@/db/schema";
+
+const TONE = { mid: "mid", low: "low", falling: "falling", high: "high", rising: "rising" } as const;
+
+export const metadata = { title: "Today's review · Learn Thai" };
+
+export default function ReviewPage() {
+  return (
+    <main className="flex flex-1 flex-col items-center gap-6 px-4 pb-32 pt-6">
+      <Suspense fallback={<p className="text-sm text-zinc-500">Loading today&apos;s cards…</p>}>
+        <Today />
+      </Suspense>
+    </main>
+  );
+}
+
+// Per request: the queue depends on the clock and the last answer.
+async function Today() {
+  await connection();
+  const now = new Date();
+  const s = session(now);
+  const total = s.doneToday + s.due + s.newLeft;
+
+  const header = (
+    <header className="flex w-full max-w-md items-center gap-4">
+      <Link href="/" aria-label="Home" className="text-2xl text-zinc-400">✕</Link>
+      <ProgressBar value={total ? s.doneToday / total : 1} />
+    </header>
+  );
+
+  if (!s.next) {
+    // One verified line a day, rotating through the cast.
+    const day = Math.floor(dayStart(now).getTime() / 86_400_000);
+    const line = lines.finish[day % lines.finish.length];
+    const who = characters.characters.find((c) => c.id === line.speaker)!;
+    return (
+      <>
+        {header}
+        <Finish
+          line={{ ...line, name: who.english, role: who.role }}
+          done={s.doneToday}
+          correct={s.correctToday}
+          later={s.laterToday}
+          streak={streakNow(now).days}
+        />
+      </>
+    );
+  }
+
+  if (s.next.kind === "letter") {
+    const { card, letter } = s.next;
+    const q = letterReviewQuestion(letter.key, card.id * 7919 + card.reps);
+    return (
+      <>
+        {header}
+        {q && <LetterCard key={card.id} cardId={card.id} q={q} />}
+      </>
+    );
+  }
+
+  const { card, word } = s.next;
+  const pool = db().select({ english: words.english, tags: words.tags }).from(words).all();
+  return (
+    <>
+      {header}
+      <ReviewCard
+        key={card.id}
+        card={{
+          cardId: card.id,
+          isNew: card.state === State.New,
+          thai: word.thai,
+          english: word.english,
+          paiboon: word.paiboon,
+          tones: word.syllables.map((x) => TONE[x.tone]).join(", "),
+          audioFile: word.audioFile,
+          // Seeded by card and review count: a refresh shows the same options.
+          options: wordOptions(word, pool.filter((p) => p.english !== word.english), card.id * 7919 + card.reps),
+        }}
+      />
+    </>
+  );
+}

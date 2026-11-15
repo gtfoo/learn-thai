@@ -10,7 +10,7 @@ export default function LearnPage() {
   return (
     <main className="mx-auto w-full max-w-md px-4 pb-24 pt-6">
       <nav className="mb-6 flex items-center justify-between text-sm">
-        <Link href="/" className="font-bold text-emerald-700 dark:text-emerald-400">Today&apos;s review</Link>
+        <Link href="/" className="font-bold text-emerald-700 dark:text-emerald-400">← Home</Link>
         <Link href="/words" className="text-zinc-500 underline">Your words</Link>
       </nav>
       <h1 className="mb-1 text-2xl font-bold">Script refresher</h1>

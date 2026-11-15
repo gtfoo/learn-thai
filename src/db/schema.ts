@@ -155,3 +155,12 @@ export const lessonProgress = sqliteTable("lesson_progress", {
   passed: integer("passed", { mode: "boolean" }).notNull().default(false),
   completedAt: integer("completed_at", { mode: "timestamp_ms" }),
 });
+
+// One row per learner day (Asia/Singapore) with anything done, for the
+// forgiving streak and the weekly goal. Written in the same transaction as
+// the review or lesson it counts, so a day cannot be counted without one.
+export const activity = sqliteTable("activity", {
+  day: text("day").primaryKey(), // YYYY-MM-DD in the learner's time zone
+  reviews: integer("reviews").notNull().default(0),
+  lessons: integer("lessons").notNull().default(0),
+});

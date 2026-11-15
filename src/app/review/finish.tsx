@@ -5,11 +5,12 @@ import { useEffect, useState } from "react";
 import { playDone } from "@/components/exercise/sound";
 
 /** "Done for today": a short celebration, one character line, then a clear end. No streak pressure. */
-export function Finish({ line, done, correct, later }: {
+export function Finish({ line, done, correct, later, streak }: {
   line: { thai: string; english: string; paiboon: string; name: string; role: string };
   done: number;
   correct: number;
   later: number;
+  streak: number;
 }) {
   const [roman, setRoman] = useState(false);
   useEffect(() => {
@@ -37,8 +38,12 @@ export function Finish({ line, done, correct, later }: {
           </div>
         </div>
       )}
+      {streak > 0 && <p className="mt-6 text-lg font-bold text-amber-600">{streak}-day streak</p>}
       {later > 0 && <p className="mt-4 text-sm text-zinc-500">{later} card{later === 1 ? " comes" : "s come"} back later today.</p>}
-      <Link href="/words" className="mt-8 inline-block text-sm text-zinc-500 underline">Your words</Link>
+      <div className="mt-8 flex justify-center gap-4 text-sm">
+        <Link href="/" className="rounded-2xl bg-emerald-600 px-6 py-3 font-bold text-white">Home</Link>
+        <Link href="/learn" className="rounded-2xl border-2 border-b-4 border-zinc-300 px-6 py-3 font-bold dark:border-zinc-700">Lessons</Link>
+      </div>
     </div>
   );
 }

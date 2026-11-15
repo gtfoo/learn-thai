@@ -3,10 +3,11 @@
 import { requireOwner } from "@/auth";
 import type { Answer } from "@/lib/lessons";
 import { submitLesson, type SubmitResult } from "@/lib/path";
+import { streakNow } from "@/lib/streak";
 
 // Public POST endpoint: owner first, then shape checks. Grading happens in
 // submitLesson, from questions the server regenerates itself.
-export async function submitLessonAction(lessonId: string, attempt: number, answers: Answer[]): Promise<SubmitResult> {
+export async function submitLessonAction(lessonId: string, attempt: number, answers: Answer[]): Promise<SubmitResult & { streak: number }> {
   await requireOwner();
   if (typeof lessonId !== "string" || !/^u\d{1,2}\.(check|l\d{1,2})$/.test(lessonId)) throw new Error("bad lesson");
   if (!Number.isInteger(attempt) || attempt < 0) throw new Error("bad attempt");
@@ -17,5 +18,6 @@ export async function submitLessonAction(lessonId: string, attempt: number, answ
     const wrongKeys = Array.isArray(a.wrongKeys) ? a.wrongKeys.filter((k) => typeof k === "string").slice(0, 12) : undefined;
     return { qid: a.qid, chosen, wrongKeys };
   });
-  return submitLesson(lessonId, attempt, clean);
+  const r = submitLesson(lessonId, attempt, clean);
+  return { ...r, streak: streakNow().days };
 }

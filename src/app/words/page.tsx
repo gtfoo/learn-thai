@@ -30,7 +30,7 @@ export default function WordsPage() {
       <header className="mb-8 flex items-baseline justify-between gap-4">
         <h1 className="text-2xl font-semibold">Your words</h1>
         <span className="flex gap-4 text-sm">
-          <Link href="/" className="text-zinc-600 underline dark:text-zinc-400">Today</Link>
+          <Link href="/" className="text-zinc-600 underline dark:text-zinc-400">Home</Link>
           <Link href="/learn" className="text-zinc-600 underline dark:text-zinc-400">Learn</Link>
         </span>
       </header>

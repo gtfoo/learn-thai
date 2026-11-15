@@ -35,7 +35,7 @@ letter or the build plan, and a bare task strands the *why*.
           "done for today". Owner still to do: a real morning session on the
           phone, the plan's milestone.
       `from: build plan Phase 1 + research 2026-11-11`
-- [ ] **Script refresher + Duolingo-style format** (the build plan's Phase 3,
+- [x] **Script refresher + Duolingo-style format** (done 2026-11-15) (the build plan's Phase 3,
       moved ahead of Phase 2 steps 3-5 by the owner, 2026-11-13).
       Plan: `docs/phase-3-plan.md`.
     - [x] 1. Verified script data. **Done 2026-11-14:** 44 consonants
@@ -63,7 +63,12 @@ letter or the build plan, and a bare task strands the *why*.
           the recorded words). Every answer is a Wiktionary-backed tone the
           verified chart predicts. ๊ and ๋ verified with โต๊ะ, ป๊า, เก๊, ตั๋ว,
           เดี๋ยว; the chart now holds for 174/174 syllables.
-    - [ ] 5. Home, forgiving streak, weekly goal, finish screen
+    - [x] 5. Home and streak. **Done 2026-11-15:** `/` is a home screen
+          (streak, this week's seven days, today's review, continue your
+          path); the review moved to `/review`. A day counts with any review
+          or lesson, recorded in the same transaction; two missed days a
+          week are covered automatically; weekly goal 5 of 7. No warnings.
+          **The script refresher is complete.** Next: Phase 2 steps 3-5.
       `from: owner 2026-11-13: "i need refresher. also following duolingo fun format and UX"`
 - [ ] **Phase 2 — sentences and exercises** (steps 3-5 paused behind the refresher), approved plan 2026-11-12
       (`docs/phase-2-plan.md`). Cast and pace decided by the owner.

@@ -177,6 +177,11 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   stale attempt or a locked lesson is refused. Never grade from what the page
   says was right. Every letter fact comes from `content/script.json`;
   nothing in `lessons.ts` is a hand-typed letter fact.
+- **The streak** (`src/lib/streak.ts`): a learner day (Asia/Singapore)
+  counts when any review or lesson was done, recorded by `recordActivity`
+  **inside the same transaction** as the write it counts. Up to 2 missed days
+  a week (Mon-Sun) are covered automatically and do not add to the count.
+  Never show a warning or "about to lose" message; the build plan forbids it.
 - Never test ratings on the live site: every rating is a real review in the
   owner's deck. Drive the production bundle locally against a throwaway
   `DATA_DIR` (POST `/` with `Next-Action: <id>` and a JSON argument array).

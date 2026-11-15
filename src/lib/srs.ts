@@ -2,6 +2,7 @@ import { and, asc, eq, gte, inArray, lte, ne, sql } from "drizzle-orm";
 import { fsrs, generatorParameters, type Card, type Grade, Rating, State } from "ts-fsrs";
 import { cards, letters, reviews, words } from "@/db/schema";
 import { db } from "@/lib/db";
+import { recordActivity } from "@/lib/streak";
 
 // The daily session, per the build plan: cards that are due come first
 // (oldest first), then up to NEW_PER_DAY new ones. "Day" is the learner's
@@ -202,6 +203,7 @@ export function grade(
           ? "known"
           : "learning";
     if (status !== word.status) tx.update(words).set({ status }).where(inArray(words.id, [word.id])).run();
+    recordActivity(tx, now, "review");
     return { status, due: card.due, state: card.state };
   });
 }

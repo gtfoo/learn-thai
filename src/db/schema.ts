@@ -139,7 +139,7 @@ export const authenticators = sqliteTable("authenticators", {
 export const letters = sqliteTable("letters", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   key: text("key").notNull().unique(), // "ก", or "v:◌า:long" for a vowel form
-  kind: text("kind", { enum: ["consonant", "vowel"] }).notNull(),
+  kind: text("kind", { enum: ["consonant", "vowel", "mark", "livedead", "rule", "listen"] }).notNull(),
   data: text("data", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
   createdAt: createdAt(),
 });

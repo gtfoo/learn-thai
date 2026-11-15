@@ -51,7 +51,9 @@ describe("questions", () => {
         expect(ids).toContain(q.answerId);
         expect(new Set(ids).size).toBe(ids.length);
         expect(new Set(q.options.map((o) => o.label)).size).toBe(ids.length);
-        expect(ids.length).toBeGreaterThanOrEqual(3);
+        // Only the genuinely two-way questions may have two options.
+        const binary = q.id.endsWith(".ld") || q.id.endsWith(".who");
+        expect(ids.length).toBeGreaterThanOrEqual(binary ? 2 : 3);
       }
   });
 
@@ -106,6 +108,6 @@ describe("grading", () => {
 
   test("an unknown lesson is refused", () => {
     expect(findLesson("u99.l1")).toBeNull();
-    expect(() => gradeLesson("u7.l1", 0, [])).toThrow();
+    expect(() => gradeLesson("u99.l1", 0, [])).toThrow();
   });
 });

@@ -14,7 +14,7 @@ const PATH: Record<Tone, string> = {
   rising: "M2 14 Q14 20 30 3",
 };
 
-function Contour({ tone }: { tone: Tone }) {
+export function Contour({ tone }: { tone: Tone }) {
   return (
     <svg width="32" height="22" viewBox="0 0 32 22" aria-hidden className="shrink-0">
       <path d={PATH[tone]} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />

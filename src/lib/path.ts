@@ -12,7 +12,7 @@ export function importLetters(): number {
   const d = db();
   d.transaction((tx) => {
     for (const it of ALL_ITEMS()) {
-      const data = (it.kind === "consonant" ? it.c : it.v) as unknown as Record<string, unknown>;
+      const data = (it.kind === "consonant" ? it.c : it.kind === "vowel" ? it.v : it.kind === "mark" ? { mark: it.mark } : it.e) as unknown as Record<string, unknown>;
       tx.insert(letters).values({ key: it.key, kind: it.kind, data })
         .onConflictDoUpdate({ target: letters.key, set: { kind: it.kind, data } }).run();
     }

@@ -924,6 +924,11 @@
      "thai": "เณร",
      "paiboon": "neen",
      "source": "letter keyword"
+    },
+    {
+     "thai": "เก๊",
+     "paiboon": "gée",
+     "source": "vowel example"
     }
    ]
   },
@@ -1222,6 +1227,11 @@
      "thai": "ขวด",
      "paiboon": "kùuat",
      "source": "letter keyword"
+    },
+    {
+     "thai": "ตั๋ว",
+     "paiboon": "dtǔua",
+     "source": "vowel example"
     }
    ]
   },
@@ -1386,6 +1396,11 @@
     {
      "thai": "เที่ยว",
      "paiboon": "tîao",
+     "source": "vowel example"
+    },
+    {
+     "thai": "เดี๋ยว",
+     "paiboon": "dǐao",
      "source": "vowel example"
     }
    ]
@@ -1649,9 +1664,1577 @@
   }
  },
  "tone_chart_evidence": {
-  "agree": 169,
+  "agree": 174,
   "disagree": 0
  },
+ "tone_examples": [
+  {
+   "thai": "กอ",
+   "paiboon": "gɔɔ",
+   "source": "letter sound",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ไก่",
+   "paiboon": "gài",
+   "source": "letter keyword",
+   "class": "mid",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "ขอ",
+   "paiboon": "kɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ไข่",
+   "paiboon": "kài",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "ฃอ",
+   "paiboon": "kɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ขวด",
+   "paiboon": "kùuat",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "low"
+  },
+  {
+   "thai": "คอ",
+   "paiboon": "kɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ควาย",
+   "paiboon": "kwaai",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ฅอ",
+   "paiboon": "kɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "คน",
+   "paiboon": "kon",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ฆอ",
+   "paiboon": "kɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "งอ",
+   "paiboon": "ngɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "งู",
+   "paiboon": "nguu",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "จอ",
+   "paiboon": "jɔɔ",
+   "source": "letter sound",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "จาน",
+   "paiboon": "jaan",
+   "source": "letter keyword",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ฉอ",
+   "paiboon": "chɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ฉิ่ง",
+   "paiboon": "chìng",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "ชอ",
+   "paiboon": "chɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ช้าง",
+   "paiboon": "cháang",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "ซอ",
+   "paiboon": "sɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "โซ่",
+   "paiboon": "sôo",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ฌอ",
+   "paiboon": "chɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เฌอ",
+   "paiboon": "chəə",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ญอ",
+   "paiboon": "yɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "หญิง",
+   "paiboon": "yǐng",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ฎอ",
+   "paiboon": "dɔɔ",
+   "source": "letter sound",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ฏอ",
+   "paiboon": "dtɔɔ",
+   "source": "letter sound",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ฐอ",
+   "paiboon": "tɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ฐาน",
+   "paiboon": "tǎan",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ฑอ",
+   "paiboon": "tɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ฒอ",
+   "paiboon": "tɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ณอ",
+   "paiboon": "nɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เณร",
+   "paiboon": "neen",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ดอ",
+   "paiboon": "dɔɔ",
+   "source": "letter sound",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เด็ก",
+   "paiboon": "dèk",
+   "source": "letter keyword",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "low"
+  },
+  {
+   "thai": "ตอ",
+   "paiboon": "dtɔɔ",
+   "source": "letter sound",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เต่า",
+   "paiboon": "dtào",
+   "source": "letter keyword",
+   "class": "mid",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "ถอ",
+   "paiboon": "tɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ถุง",
+   "paiboon": "tǔng",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ทอ",
+   "paiboon": "tɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ธอ",
+   "paiboon": "tɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ธง",
+   "paiboon": "tong",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "นอ",
+   "paiboon": "nɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "หนู",
+   "paiboon": "nǔu",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "บอ",
+   "paiboon": "bɔɔ",
+   "source": "letter sound",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ปอ",
+   "paiboon": "bpɔɔ",
+   "source": "letter sound",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ปลา",
+   "paiboon": "bplaa",
+   "source": "letter keyword",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ผอ",
+   "paiboon": "pɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ผึ้ง",
+   "paiboon": "pʉ̂ng",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": "้",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ฝอ",
+   "paiboon": "fɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ฝา",
+   "paiboon": "fǎa",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "พอ",
+   "paiboon": "pɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "พาน",
+   "paiboon": "paan",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ฟอ",
+   "paiboon": "fɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ฟัน",
+   "paiboon": "fan",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ภอ",
+   "paiboon": "pɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "มอ",
+   "paiboon": "mɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ม้า",
+   "paiboon": "máa",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "ยอ",
+   "paiboon": "yɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ยักษ์",
+   "paiboon": "yák",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "high"
+  },
+  {
+   "thai": "รอ",
+   "paiboon": "rɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เรือ",
+   "paiboon": "rʉʉa",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ลอ",
+   "paiboon": "lɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ลิง",
+   "paiboon": "ling",
+   "source": "letter keyword",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "วอ",
+   "paiboon": "wɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "แหวน",
+   "paiboon": "wɛ̌ɛn",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ศอ",
+   "paiboon": "sɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ษอ",
+   "paiboon": "sɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "สอ",
+   "paiboon": "sɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "เสือ",
+   "paiboon": "sʉ̌ʉa",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "หอ",
+   "paiboon": "hɔ̌ɔ",
+   "source": "letter sound",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "หีบ",
+   "paiboon": "hìip",
+   "source": "letter keyword",
+   "class": "high",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "low"
+  },
+  {
+   "thai": "ฬอ",
+   "paiboon": "lɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ออ",
+   "paiboon": "ɔɔ",
+   "source": "letter sound",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "อ่าง",
+   "paiboon": "àang",
+   "source": "letter keyword",
+   "class": "mid",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "ฮอ",
+   "paiboon": "hɔɔ",
+   "source": "letter sound",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ครับ",
+   "paiboon": "kráp",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "high"
+  },
+  {
+   "thai": "ค่ะ",
+   "paiboon": "kâ",
+   "source": "seed word",
+   "class": "low",
+   "mark": "่",
+   "kind": "dead short",
+   "actual": "falling"
+  },
+  {
+   "thai": "คะ",
+   "paiboon": "ká",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "high"
+  },
+  {
+   "thai": "ผม",
+   "paiboon": "pǒm",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "คุณ",
+   "paiboon": "kun",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เรา",
+   "paiboon": "rao",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เพื่อน",
+   "paiboon": "pʉ̂ʉan",
+   "source": "seed word",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "พ่อ",
+   "paiboon": "pɔ̂ɔ",
+   "source": "seed word",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "แม่",
+   "paiboon": "mɛ̂ɛ",
+   "source": "seed word",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "พี่",
+   "paiboon": "pîi",
+   "source": "seed word",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ใคร",
+   "paiboon": "krai",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เป็น",
+   "paiboon": "bpen",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "มี",
+   "paiboon": "mii",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "อยู่",
+   "paiboon": "yùu",
+   "source": "seed word",
+   "class": "mid",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "ไป",
+   "paiboon": "bpai",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "มา",
+   "paiboon": "maa",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ได้",
+   "paiboon": "dâai",
+   "source": "seed word",
+   "class": "mid",
+   "mark": "้",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ทำ",
+   "paiboon": "tam",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "กิน",
+   "paiboon": "gin",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ดื่ม",
+   "paiboon": "dʉ̀ʉm",
+   "source": "seed word",
+   "class": "mid",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "ชอบ",
+   "paiboon": "chɔ̂ɔp",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "falling"
+  },
+  {
+   "thai": "อยาก",
+   "paiboon": "yàak",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "low"
+  },
+  {
+   "thai": "เอา",
+   "paiboon": "ao",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "รู้",
+   "paiboon": "rúu",
+   "source": "seed word",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "พูด",
+   "paiboon": "pûut",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "falling"
+  },
+  {
+   "thai": "ฟัง",
+   "paiboon": "fang",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ดู",
+   "paiboon": "duu",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "อ่าน",
+   "paiboon": "àan",
+   "source": "seed word",
+   "class": "mid",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "เขียน",
+   "paiboon": "kǐian",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ช่วย",
+   "paiboon": "chûai",
+   "source": "seed word",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ซื้อ",
+   "paiboon": "sʉ́ʉ",
+   "source": "seed word",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "ไม่",
+   "paiboon": "mâi",
+   "source": "seed word",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ใช่",
+   "paiboon": "châi",
+   "source": "seed word",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "แล้ว",
+   "paiboon": "lɛ́ɛo",
+   "source": "seed word",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "จะ",
+   "paiboon": "jà",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "low"
+  },
+  {
+   "thai": "แต่",
+   "paiboon": "dtɛ̀ɛ",
+   "source": "seed word",
+   "class": "mid",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "กับ",
+   "paiboon": "gàp",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "low"
+  },
+  {
+   "thai": "ที่",
+   "paiboon": "tîi",
+   "source": "seed word",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ใน",
+   "paiboon": "nai",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ของ",
+   "paiboon": "kɔ̌ɔng",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "มาก",
+   "paiboon": "mâak",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "falling"
+  },
+  {
+   "thai": "นี้",
+   "paiboon": "níi",
+   "source": "seed word",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "นั้น",
+   "paiboon": "nán",
+   "source": "seed word",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "ดี",
+   "paiboon": "dii",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ใหญ่",
+   "paiboon": "yài",
+   "source": "seed word",
+   "class": "high",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "เล็ก",
+   "paiboon": "lék",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "high"
+  },
+  {
+   "thai": "ร้อน",
+   "paiboon": "rɔ́ɔn",
+   "source": "seed word",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "เย็น",
+   "paiboon": "yen",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "แพง",
+   "paiboon": "pɛɛng",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ถูก",
+   "paiboon": "tùuk",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "low"
+  },
+  {
+   "thai": "ใกล้",
+   "paiboon": "glâi",
+   "source": "seed word",
+   "class": "mid",
+   "mark": "้",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ไกล",
+   "paiboon": "glai",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "สวย",
+   "paiboon": "sǔai",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ข้าว",
+   "paiboon": "kâao",
+   "source": "seed word",
+   "class": "high",
+   "mark": "้",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "น้ำ",
+   "paiboon": "náam",
+   "source": "seed word",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "หมู",
+   "paiboon": "mǔu",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "เผ็ด",
+   "paiboon": "pèt",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "low"
+  },
+  {
+   "thai": "วัน",
+   "paiboon": "wan",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "หนึ่ง",
+   "paiboon": "nʉ̀ng",
+   "source": "seed word",
+   "class": "high",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "สอง",
+   "paiboon": "sɔ̌ɔng",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "สาม",
+   "paiboon": "sǎam",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "สี่",
+   "paiboon": "sìi",
+   "source": "seed word",
+   "class": "high",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "ห้า",
+   "paiboon": "hâa",
+   "source": "seed word",
+   "class": "high",
+   "mark": "้",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "หก",
+   "paiboon": "hòk",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "low"
+  },
+  {
+   "thai": "เจ็ด",
+   "paiboon": "jèt",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "low"
+  },
+  {
+   "thai": "แปด",
+   "paiboon": "bpɛ̀ɛt",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "low"
+  },
+  {
+   "thai": "เก้า",
+   "paiboon": "gâao",
+   "source": "seed word",
+   "class": "mid",
+   "mark": "้",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "สิบ",
+   "paiboon": "sìp",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "low"
+  },
+  {
+   "thai": "บ้าน",
+   "paiboon": "bâan",
+   "source": "seed word",
+   "class": "mid",
+   "mark": "้",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ซ้าย",
+   "paiboon": "sáai",
+   "source": "seed word",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "ขวา",
+   "paiboon": "kwǎa",
+   "source": "seed word",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "เงิน",
+   "paiboon": "ngən",
+   "source": "seed word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "บาท",
+   "paiboon": "bàat",
+   "source": "seed word",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "low"
+  },
+  {
+   "thai": "แกะ",
+   "paiboon": "gɛ̀",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "low"
+  },
+  {
+   "thai": "หิว",
+   "paiboon": "hǐu",
+   "source": "vowel example",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "เร็ว",
+   "paiboon": "reo",
+   "source": "vowel example",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เลว",
+   "paiboon": "leeo",
+   "source": "vowel example",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เขียว",
+   "paiboon": "kǐao",
+   "source": "vowel example",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "เที่ยว",
+   "paiboon": "tîao",
+   "source": "vowel example",
+   "class": "low",
+   "mark": "่",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "ร้อย",
+   "paiboon": "rɔ́ɔi",
+   "source": "vowel example",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "โดย",
+   "paiboon": "dooi",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "คุย",
+   "paiboon": "kui",
+   "source": "vowel example",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เลย",
+   "paiboon": "ləəi",
+   "source": "vowel example",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "เหนื่อย",
+   "paiboon": "nʉ̀ai",
+   "source": "vowel example",
+   "class": "high",
+   "mark": "่",
+   "kind": "live",
+   "actual": "low"
+  },
+  {
+   "thai": "เกาะ",
+   "paiboon": "gɔ̀",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "low"
+  },
+  {
+   "thai": "เปิด",
+   "paiboon": "bpə̀ət",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": null,
+   "kind": "dead long",
+   "actual": "low"
+  },
+  {
+   "thai": "เบียร์",
+   "paiboon": "biia",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "โต๊ะ",
+   "paiboon": "dtó",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": "๊",
+   "kind": "dead short",
+   "actual": "high"
+  },
+  {
+   "thai": "ตั๋ว",
+   "paiboon": "dtǔua",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": "๋",
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "เดี๋ยว",
+   "paiboon": "dǐao",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": "๋",
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "ป๊า",
+   "paiboon": "bpáa",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": "๊",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "เก๊",
+   "paiboon": "gée",
+   "source": "vowel example",
+   "class": "mid",
+   "mark": "๊",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "ไม้",
+   "paiboon": "máai",
+   "source": "fixture word",
+   "class": "low",
+   "mark": "้",
+   "kind": "live",
+   "actual": "high"
+  },
+  {
+   "thai": "ทราย",
+   "paiboon": "saai",
+   "source": "fixture word",
+   "class": "low",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "จริง",
+   "paiboon": "jing",
+   "source": "fixture word",
+   "class": "mid",
+   "mark": null,
+   "kind": "live",
+   "actual": "mid"
+  },
+  {
+   "thai": "ขาว",
+   "paiboon": "kǎao",
+   "source": "fixture word",
+   "class": "high",
+   "mark": null,
+   "kind": "live",
+   "actual": "rising"
+  },
+  {
+   "thai": "เข้า",
+   "paiboon": "kâo",
+   "source": "fixture word",
+   "class": "high",
+   "mark": "้",
+   "kind": "live",
+   "actual": "falling"
+  },
+  {
+   "thai": "เพราะ",
+   "paiboon": "prɔ́",
+   "source": "fixture word",
+   "class": "low",
+   "mark": null,
+   "kind": "dead short",
+   "actual": "high"
+  }
+ ],
  "irregular_tone": {
   "ก็": "spelled like a mid-tone syllable, always read gɔ̂ɔ (falling)"
  }

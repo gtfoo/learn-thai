@@ -57,7 +57,12 @@ letter or the build plan, and a bare task strands the *why*.
           in order. Questions are regenerated and graded on the server per
           attempt. Misses become one letter card each, reviewed daily.
           Units 7-10 (tones) are shown as coming in step 4.
-    - [ ] 4. Tone-rules drill and tone listening
+    - [x] 4. Tone drills. **Done 2026-11-15:** units 7-10 (tone marks;
+          live/dead; tone rules across all 17 chart cells with verified
+          examples, hinted in the first half, unaided after; listening on
+          the recorded words). Every answer is a Wiktionary-backed tone the
+          verified chart predicts. ๊ and ๋ verified with โต๊ะ, ป๊า, เก๊, ตั๋ว,
+          เดี๋ยว; the chart now holds for 174/174 syllables.
     - [ ] 5. Home, forgiving streak, weekly goal, finish screen
       `from: owner 2026-11-13: "i need refresher. also following duolingo fun format and UX"`
 - [ ] **Phase 2 — sentences and exercises** (steps 3-5 paused behind the refresher), approved plan 2026-11-12

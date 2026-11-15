@@ -28,7 +28,8 @@ const letterCards = () => (raw().prepare("select count(*) n from cards where ite
 describe("the path", () => {
   test("import holds every verified letter and vowel, and re-importing changes nothing", () => {
     const n = P.importLetters();
-    expect(n).toBe(44 + L.unitItems("u5").length + L.unitItems("u6").length);
+    expect(n).toBe(new Set(L.ALL_ITEMS().map((i) => i.key)).size);
+    expect(n).toBeGreaterThan(44 + L.unitItems("u5").length + L.unitItems("u6").length); // the tone items too
     expect(P.importLetters()).toBe(n);
     expect((raw().prepare("select count(*) n from letters").get() as { n: number }).n).toBe(n);
   });

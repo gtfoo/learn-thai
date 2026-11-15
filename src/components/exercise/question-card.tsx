@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { MCQ } from "@/lib/lessons";
 import { MultipleChoice } from "./multiple-choice";
+import { Contour, type Tone } from "./tone-pick";
 
 /** One multiple-choice question from the lesson engine: prompt, options, instant feedback. */
 export function QuestionCard({ q, onAnswer, onContinue }: { q: MCQ; onAnswer: (chosen: string, correct: boolean) => void; onContinue: () => void }) {
@@ -27,9 +28,10 @@ export function QuestionCard({ q, onAnswer, onContinue }: { q: MCQ; onAnswer: (c
           </>
         )}
       </div>
+      {q.prompt.hint && <p className="-mt-3 mb-5 text-center text-sm font-medium text-sky-700 dark:text-sky-300">{q.prompt.hint}</p>}
       <MultipleChoice
         key={q.id}
-        options={q.options}
+        options={q.tones ? q.options.map((o) => ({ ...o, label: <span className="flex items-center gap-3"><Contour tone={o.id as Tone} />{o.label}</span> })) : q.options}
         correctId={q.answerId}
         columns={thaiOpts ? 2 : 1}
         onAnswer={onAnswer}

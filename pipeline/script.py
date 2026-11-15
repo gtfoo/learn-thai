@@ -301,6 +301,9 @@ def main() -> int:
                   "content/wikipedia-thai-consonants.json and content/wikipedia-thai-vowels-tones.json.",
         "consonants": consonants, "vowels": vowels, "tone_chart": chart,
         "tone_chart_evidence": {"agree": len(agree), "disagree": len(disagree)},
+        # The syllables the chart was tested against, each with its Wiktionary-
+        # backed tone: the tone drills' only source of "the right answer".
+        "tone_examples": [{k: r[k] for k in ("thai", "paiboon", "source", "class", "mark", "kind", "actual")} for r in agree],
         "irregular_tone": IRREGULAR_TONE}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (CONTENT / "script-review.json").write_text(json.dumps(
         {"consonants": held_c, "vowels": held_v, "tone_disagreements": disagree}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

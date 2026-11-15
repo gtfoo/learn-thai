@@ -14,6 +14,12 @@ export type Consonant = (typeof script.consonants)[number];
 export type Vowel = (typeof script.vowels)[number];
 const CONSONANTS = script.consonants as Consonant[];
 const VOWELS = script.vowels as Vowel[];
+export type ToneExample = (typeof script.tone_examples)[number];
+const EXAMPLES = script.tone_examples as ToneExample[];
+type ChartRow = { low: string | null; mid: string | null; high: string | null; name: string };
+const CHART = script.tone_chart as unknown as Record<string, ChartRow>;
+const MARKS = ["\u0e48", "\u0e49", "\u0e4a", "\u0e4b"]; // mai ek, mai tho, mai tri, mai chattawa
+export const TONE_IDS = ["mid", "low", "falling", "high", "rising"] as const;
 const AUDIO = audioManifest as Record<string, string>;
 
 export const consonantKey = (c: Consonant) => c.letter;
@@ -25,7 +31,7 @@ export function vowelSound(v: Vowel): string {
   return [...v.paiboon].sort((a, b) => b.length - a.length)[0];
 }
 
-type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; comingIn?: string };
+type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; kind?: "mark" | "livedead" | "rule" | "listen"; comingIn?: string };
 
 /**
  * Consonant groups the way Thai is taught: by class, and the low class split
@@ -40,17 +46,48 @@ export const UNITS: UnitDef[] = [
   { id: "u4", title: "Low sonorants", letters: ["ง", "ญ", "ณ", "น", "ม", "ย", "ร", "ล", "ว", "ฬ"] },
   { id: "u5", title: "Vowels: short and long", vowelGroups: ["simple vowels"] },
   { id: "u6", title: "Vowels: glides and diphthongs", vowelGroups: ["diphthongs", "phonemic diphthongs", "extra vowels"] },
-  { id: "u7", title: "Tone marks", comingIn: "the tone drills" },
-  { id: "u8", title: "Live and dead syllables", comingIn: "the tone drills" },
-  { id: "u9", title: "Tone rules", comingIn: "the tone drills" },
-  { id: "u10", title: "Tone listening", comingIn: "the tone drills" },
+  { id: "u7", title: "Tone marks", kind: "mark" },
+  { id: "u8", title: "Live and dead syllables", kind: "livedead" },
+  { id: "u9", title: "Tone rules", kind: "rule" },
+  { id: "u10", title: "Tone listening", kind: "listen" },
 ];
 
-export type Item = { key: string; kind: "consonant"; c: Consonant } | { key: string; kind: "vowel"; v: Vowel };
+export type Item =
+  | { key: string; kind: "consonant"; c: Consonant }
+  | { key: string; kind: "vowel"; v: Vowel }
+  | { key: string; kind: "mark"; mark: string }
+  | { key: string; kind: "livedead" | "rule" | "listen"; e: ToneExample; audio?: string | null };
+
+// Meaningful words teach better than bare letter sounds; sources in that order.
+const SOURCE_RANK: Record<string, number> = { "seed word": 0, "letter keyword": 1, "vowel example": 2, "fixture word": 3, "letter sound": 4 };
+const byRank = (a: ToneExample, b: ToneExample) => (SOURCE_RANK[a.source] ?? 9) - (SOURCE_RANK[b.source] ?? 9) || a.thai.localeCompare(b.thai);
+const category = (e: ToneExample) => e.mark ?? e.kind;
+const CATEGORY_ORDER = ["live", "dead short", "dead long", ...MARKS];
+
+/** Up to `per` examples for each (category, class) cell, ordered as the rules are taught. */
+function cellSample(per: number): ToneExample[] {
+  const out: ToneExample[] = [];
+  for (const cat of CATEGORY_ORDER) for (const cls of ["mid", "high", "low"]) {
+    out.push(...EXAMPLES.filter((e) => category(e) === cat && e.class === cls).sort(byRank).slice(0, per));
+  }
+  return out;
+}
 
 export function unitItems(unitId: string): Item[] {
   const u = UNITS.find((x) => x.id === unitId);
   if (!u) return [];
+  if (u.kind === "mark") return MARKS.map((m) => ({ key: `m:${m}`, kind: "mark" as const, mark: m }));
+  if (u.kind === "livedead") {
+    const live = EXAMPLES.filter((e) => e.kind === "live").sort(byRank).slice(0, 6);
+    const dead = EXAMPLES.filter((e) => e.kind !== "live").sort(byRank).slice(0, 6);
+    return [...live, ...dead].map((e) => ({ key: `ld:${e.thai}`, kind: "livedead" as const, e }));
+  }
+  if (u.kind === "rule") return cellSample(2).map((e) => ({ key: `tr:${e.thai}`, kind: "rule" as const, e }));
+  if (u.kind === "listen") {
+    const withAudio = EXAMPLES.filter((e) => e.source === "seed word" && AUDIO[e.thai]);
+    return TONE_IDS.flatMap((t) => withAudio.filter((e) => e.actual === t).sort(byRank).slice(0, 4))
+      .map((e) => ({ key: `tl:${e.thai}`, kind: "listen" as const, e, audio: AUDIO[e.thai] }));
+  }
   if (u.letters) {
     return u.letters.map((l) => {
       const c = CONSONANTS.find((x) => x.letter === l);
@@ -62,7 +99,7 @@ export function unitItems(unitId: string): Item[] {
 }
 
 /** Items a question may be about: obsolete letters are shown but never asked. */
-const askable = (items: Item[]) => items.filter((i) => i.kind === "vowel" || !i.c.obsolete);
+const askable = (items: Item[]) => items.filter((i) => i.kind !== "consonant" || !i.c.obsolete);
 
 const LESSON_SIZE = 4;
 
@@ -97,10 +134,11 @@ export type MCQ = {
   kind: "mc";
   itemKey: string;
   ask: string;
-  prompt: { text?: string; lang?: "th"; audio?: string | null; big?: boolean };
+  prompt: { text?: string; lang?: "th"; audio?: string | null; big?: boolean; hint?: string };
   options: Opt[];
   answerId: string;
   explain?: string;
+  tones?: boolean; // options are the five tones: drawn with pitch contours
 };
 export type MatchQ = { id: string; kind: "match"; itemKeys: string[]; ask: string; pairs: { id: string; left: string; right: string }[]; order: string[] };
 export type Question = MCQ | MatchQ;
@@ -194,6 +232,68 @@ function vowelQuestion(v: Vowel, qid: string, rand: () => number): MCQ {
   };
 }
 
+const KIND_LABEL: Record<string, string> = { live: "live", "dead short": "dead (short)", "dead long": "dead (long)" };
+const markName = (m: string) => CHART[m]?.name ?? m;
+const MARK_ORDINAL: Record<string, string> = { "\u0e48": "1st", "\u0e49": "2nd", "\u0e4a": "3rd", "\u0e4b": "4th" };
+const toneOptions = (): Opt[] => TONE_IDS.map((t) => ({ id: t, label: t }));
+
+/** Why a syllable has its tone, in the chart's own terms. */
+export function ruleExplanation(e: ToneExample): string {
+  const parts = [`${e.class} class`, e.mark ? `${markName(e.mark)} (${MARK_ORDINAL[e.mark]} mark)` : `no mark, ${KIND_LABEL[e.kind]}`];
+  return `${e.thai} (${e.paiboon}): ${parts.join(" + ")} → ${e.actual}`;
+}
+
+function liveDeadWhy(e: ToneExample): string {
+  if (e.kind === "live") return `${e.thai} (${e.paiboon}) is live: a long vowel, or it ends in -n, -m, -ng, -y or -w`;
+  return `${e.thai} (${e.paiboon}) is dead: ${e.kind === "dead short" ? "a short vowel, or it ends in -k, -t or -p" : "it ends in -k, -t or -p"}`;
+}
+
+function toneQuestions(it: Item, qid: string, rand: () => number, hints: boolean): MCQ[] {
+  if (it.kind === "mark") {
+    const others = MARKS.filter((m) => m !== it.mark);
+    const midOnly = CHART[it.mark] && CHART[it.mark].low === null && CHART[it.mark].high === null;
+    return [
+      {
+        id: `${qid}.name`, kind: "mc", itemKey: it.key, ask: "Which tone mark is this?",
+        prompt: { text: `อ${it.mark}`, lang: "th", big: true },
+        options: shuffle([it.mark, ...others], rand).map((m) => ({ id: m, label: `${markName(m)} · ${MARK_ORDINAL[m]} mark`, lang: "th" as const })),
+        answerId: it.mark, explain: `${markName(it.mark)}, the ${MARK_ORDINAL[it.mark]} tone mark`,
+      },
+      {
+        id: `${qid}.who`, kind: "mc", itemKey: it.key, ask: "Which consonants can carry this mark?",
+        prompt: { text: `อ${it.mark}`, lang: "th", big: true },
+        options: [{ id: "all", label: "all three classes" }, { id: "mid", label: "mid class only" }],
+        answerId: midOnly ? "mid" : "all",
+        explain: midOnly ? `${markName(it.mark)} is used only on mid-class consonants` : `${markName(it.mark)} appears on all three classes`,
+      },
+    ];
+  }
+  if (it.kind === "livedead") {
+    return [{
+      id: `${qid}.ld`, kind: "mc", itemKey: it.key, ask: "Live or dead syllable?",
+      prompt: { text: it.e.thai, lang: "th", big: true },
+      options: [{ id: "live", label: "live" }, { id: "dead", label: "dead" }],
+      answerId: it.e.kind === "live" ? "live" : "dead", explain: liveDeadWhy(it.e),
+    }];
+  }
+  if (it.kind === "rule") {
+    const hint = hints ? `${it.e.class} class · ${it.e.mark ? markName(it.e.mark) : KIND_LABEL[it.e.kind]}` : undefined;
+    return [{
+      id: `${qid}.tone`, kind: "mc", itemKey: it.key, ask: hints ? "Use the rule: which tone?" : "Which tone does the spelling give?",
+      prompt: { text: it.e.thai, lang: "th", big: true, ...(hint ? { hint } : {}) },
+      options: toneOptions(), answerId: it.e.actual, tones: true, explain: ruleExplanation(it.e),
+    }];
+  }
+  if (it.kind === "listen") {
+    return [{
+      id: `${qid}.hear`, kind: "mc", itemKey: it.key, ask: "Which tone do you hear?",
+      prompt: { audio: it.audio ?? null, text: it.audio ? undefined : it.e.thai, lang: "th" },
+      options: toneOptions(), answerId: it.e.actual, tones: true, explain: `${it.e.thai} (${it.e.paiboon}) is ${it.e.actual}`,
+    }];
+  }
+  return [];
+}
+
 /** The questions of one lesson attempt. Pure: same (lesson, attempt) → same questions. */
 export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const lesson = findLesson(lessonId);
@@ -202,11 +302,31 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const items = unitItems(lesson.unitId).filter((i) => lesson.itemKeys.includes(i.key));
   const qs: Question[] = [];
 
+  const tonal = items.length > 0 && !["consonant", "vowel"].includes(items[0].kind);
+  if (tonal) {
+    const lessons = unitLessons(lesson.unitId).filter((l) => l.kind === "lesson");
+    // The rule drills give the class and syllable type as a hint in the first
+    // half of the lessons, and none in the second half or the check: the build
+    // plan's milestone is predicting the tone of a word unaided.
+    const hints = lesson.kind === "lesson" && lesson.index <= Math.ceil(lessons.length / 2);
+    if (lesson.kind === "check") {
+      const pool = shuffle(items, rand);
+      for (let k = 0; qs.length < 6 && k < 24; k++) {
+        const it = pool[k % pool.length];
+        const options = toneQuestions(it, `${lessonId}.${it.key}.${k}`, rand, false);
+        qs.push(options[k % options.length]);
+      }
+      return qs;
+    }
+    for (const it of items) qs.push(...toneQuestions(it, `${lessonId}.${it.key}`, rand, hints));
+    return shuffle(qs, rand);
+  }
+
   if (lesson.kind === "check") {
     // Six across the whole unit, to see whether it can be skipped.
     for (const it of shuffle(items, rand).slice(0, 6)) {
       if (it.kind === "vowel") qs.push(vowelQuestion(it.v, `${lessonId}.${it.key}`, rand));
-      else qs.push(...consonantQuestions(it.c, `${lessonId}.${it.key}`, rand, [shuffle(["name", "class", "sound"], rand)[0]]));
+      else if (it.kind === "consonant") qs.push(...consonantQuestions(it.c, `${lessonId}.${it.key}`, rand, [shuffle(["name", "class", "sound"], rand)[0]]));
     }
     return qs;
   }
@@ -214,7 +334,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   for (const it of items) {
     if (it.kind === "vowel") {
       qs.push(vowelQuestion(it.v, `${lessonId}.${it.key}`, rand));
-    } else {
+    } else if (it.kind === "consonant") {
       const extra = shuffle(["class", "sound", ...(it.c.finals.length ? ["final"] : [])], rand)[0];
       qs.push(...consonantQuestions(it.c, `${lessonId}.${it.key}`, rand, ["name", extra]));
     }
@@ -277,7 +397,11 @@ export function letterReviewQuestion(key: string, seed: number): MCQ | null {
   const c = CONSONANTS.find((x) => x.letter === key);
   if (c) return consonantQuestions(c, `card.${key}`, rand, ["name"])[0];
   const v = VOWELS.find((x) => vowelKey(x) === key);
-  return v ? vowelQuestion(v, `card.${key}`, rand) : null;
+  if (v) return vowelQuestion(v, `card.${key}`, rand);
+  const it = ALL_ITEMS().find((i) => i.key === key);
+  if (!it) return null;
+  const qs = toneQuestions(it, `card.${key}`, rand, false);
+  return qs.length ? qs[Math.floor(rand() * qs.length)] : null;
 }
 
 export const ALL_ITEMS = (): Item[] => UNITS.flatMap((u) => unitItems(u.id));

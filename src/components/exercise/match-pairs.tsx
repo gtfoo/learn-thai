@@ -10,13 +10,14 @@ export type Pair = { id: string; left: React.ReactNode; right: React.ReactNode; 
 export function MatchPairs({ pairs, order, onDone, onContinue }: {
   pairs: Pair[];
   order: string[]; // the right column's order, chosen by the server so it is stable
-  onDone: (mistakes: number) => void;
+  onDone: (mistakes: number, wrongKeys: string[]) => void; // wrongKeys: left items that were mismatched
   onContinue: () => void;
 }) {
   const [left, setLeft] = useState<string | null>(null);
   const [matched, setMatched] = useState<Set<string>>(new Set());
   const [wrong, setWrong] = useState<string | null>(null);
   const [mistakes, setMistakes] = useState(0);
+  const [wrongKeys, setWrongKeys] = useState<Set<string>>(new Set());
   const byId = useMemo(() => Object.fromEntries(pairs.map((p) => [p.id, p])), [pairs]);
   const done = matched.size === pairs.length;
 
@@ -27,10 +28,11 @@ export function MatchPairs({ pairs, order, onDone, onContinue }: {
       const next = new Set(matched).add(id);
       setMatched(next);
       setLeft(null);
-      if (next.size === pairs.length) onDone(mistakes);
+      if (next.size === pairs.length) onDone(mistakes, [...wrongKeys]);
     } else {
       playWrong();
       setMistakes((m) => m + 1);
+      setWrongKeys((w) => new Set(w).add(left));
       setWrong(id);
       setTimeout(() => setWrong(null), 400);
     }

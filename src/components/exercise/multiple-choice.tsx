@@ -17,12 +17,14 @@ export function MultipleChoice({
   onAnswer,
   onContinue,
   columns = 1,
+  explain,
 }: {
   options: Option[];
   correctId: string;
   onAnswer: (id: string, correct: boolean) => void;
   onContinue: () => void;
   columns?: 1 | 2;
+  explain?: string;
 }) {
   const [chosen, setChosen] = useState<string | null>(null);
 
@@ -70,7 +72,12 @@ export function MultipleChoice({
         ))}
       </div>
       {chosen && (
-        <FeedbackBar correct={chosen === correctId} answer={options.find((o) => o.id === correctId)?.label} onContinue={onContinue} />
+        <FeedbackBar
+          correct={chosen === correctId}
+          answer={explain ?? options.find((o) => o.id === correctId)?.label}
+          note={chosen === correctId ? explain : undefined}
+          onContinue={onContinue}
+        />
       )}
     </>
   );

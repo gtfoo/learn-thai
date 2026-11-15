@@ -5,6 +5,8 @@ import { State } from "ts-fsrs";
 import lines from "../../content/lines.json";
 import characters from "../../content/characters.json";
 import { ReviewCard } from "@/app/review/card";
+import { LetterCard } from "@/app/review/letter-card";
+import { letterReviewQuestion } from "@/lib/lessons";
 import { ProgressBar } from "@/components/exercise/progress";
 import { Finish } from "@/app/review/finish";
 import { db } from "@/lib/db";
@@ -33,7 +35,7 @@ async function Today() {
 
   const header = (
     <header className="flex w-full max-w-md items-center gap-4">
-      <Link href="/words" aria-label="Your words" className="text-2xl text-zinc-400">✕</Link>
+      <Link href="/learn" aria-label="Lessons" className="text-2xl text-zinc-400">✕</Link>
       <ProgressBar value={total ? s.doneToday / total : 1} />
     </header>
   );
@@ -52,6 +54,17 @@ async function Today() {
           correct={s.correctToday}
           later={s.laterToday}
         />
+      </>
+    );
+  }
+
+  if (s.next.kind === "letter") {
+    const { card, letter } = s.next;
+    const q = letterReviewQuestion(letter.key, card.id * 7919 + card.reps);
+    return (
+      <>
+        {header}
+        {q && <LetterCard key={card.id} cardId={card.id} q={q} />}
       </>
     );
   }

@@ -50,7 +50,13 @@ letter or the build plan, and a bare task strands the *why*.
           and a slide-up bar; progress bar; finish screen with validated
           character lines; daily review now tap-to-answer, graded on the
           server, wrong answers recorded for the mistake log.
-    - [ ] 3. Lesson path `/learn`, placement checks, misses → letter cards
+    - [x] 3. Lesson path. **Done 2026-11-15:** `/learn` with units 1-6
+          (mid, high, low-paired, low-sonorant consonants; simple vowels;
+          glides and diphthongs), each opening with a 6-question check (5/6
+          skips the unit). Lessons of ~4 items, passing at 3 in 4, unlocked
+          in order. Questions are regenerated and graded on the server per
+          attempt. Misses become one letter card each, reviewed daily.
+          Units 7-10 (tones) are shown as coming in step 4.
     - [ ] 4. Tone-rules drill and tone listening
     - [ ] 5. Home, forgiving streak, weekly goal, finish screen
       `from: owner 2026-11-13: "i need refresher. also following duolingo fun format and UX"`

@@ -29,9 +29,10 @@ export default function WordsPage() {
     <main className="mx-auto w-full max-w-2xl px-4 py-10">
       <header className="mb-8 flex items-baseline justify-between gap-4">
         <h1 className="text-2xl font-semibold">Your words</h1>
-        <Link href="/" className="text-sm text-zinc-600 underline dark:text-zinc-400">
-          Home
-        </Link>
+        <span className="flex gap-4 text-sm">
+          <Link href="/" className="text-zinc-600 underline dark:text-zinc-400">Today</Link>
+          <Link href="/learn" className="text-zinc-600 underline dark:text-zinc-400">Learn</Link>
+        </span>
       </header>
       <Suspense fallback={<p className="text-sm text-zinc-500">Loading words…</p>}>
         <WordList />

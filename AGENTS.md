@@ -171,6 +171,12 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   decides right or wrong **from the database**, never from what the page
   claims. Right is Good, wrong is Again, and a wrong choice is recorded in
   `reviews.answer`.
+- **Lessons are graded on the server** (`src/lib/path.ts` `submitLesson`):
+  questions are a pure function of (lesson id, attempt) in
+  `src/lib/lessons.ts`, so the server regenerates exactly what was shown. A
+  stale attempt or a locked lesson is refused. Never grade from what the page
+  says was right. Every letter fact comes from `content/script.json`;
+  nothing in `lessons.ts` is a hand-typed letter fact.
 - Never test ratings on the live site: every rating is a real review in the
   owner's deck. Drive the production bundle locally against a throwaway
   `DATA_DIR` (POST `/` with `Next-Action: <id>` and a JSON argument array).

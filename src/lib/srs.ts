@@ -1,6 +1,6 @@
 import { and, asc, eq, gte, inArray, lte, ne, sql } from "drizzle-orm";
 import { fsrs, generatorParameters, type Card, type Grade, Rating, State } from "ts-fsrs";
-import { cards, reviews, words } from "@/db/schema";
+import { cards, letters, reviews, words } from "@/db/schema";
 import { db } from "@/lib/db";
 
 // The daily session, per the build plan: cards that are due come first
@@ -38,7 +38,8 @@ export function dayStart(now: Date, timeZone: string = TIME_ZONE): Date {
 
 type CardRow = typeof cards.$inferSelect;
 type WordRow = typeof words.$inferSelect;
-export type QueueItem = { card: CardRow; word: WordRow };
+type LetterRow = typeof letters.$inferSelect;
+export type QueueItem = { kind: "word"; card: CardRow; word: WordRow } | { kind: "letter"; card: CardRow; letter: LetterRow };
 export type Session = {
   next: QueueItem | null;
   due: number;
@@ -92,10 +93,23 @@ export function session(now: Date = new Date()): Session {
       .from(cards)
       .where(and(ne(cards.state, State.New), sql`${cards.due} > ${now.getTime()}`, sql`${cards.due} < ${endOfDay.getTime()}`))
       .get()?.n ?? 0;
-  const first = dueRows[0] ?? newRows[0];
+  // Letter cards exist only for letters missed in a lesson, so even a new one
+  // is due at once: it comes back in the next review, oldest first with words.
+  const letterRows = d
+    .select()
+    .from(cards)
+    .innerJoin(letters, and(eq(cards.itemType, "letter"), eq(letters.id, cards.itemId)))
+    .where(sql`(${cards.state} = ${State.New} OR ${cards.due} <= ${now.getTime()})`)
+    .orderBy(asc(cards.due), asc(cards.id))
+    .all();
+  const due: QueueItem[] = [
+    ...dueRows.map((r) => ({ kind: "word" as const, card: r.cards, word: r.words })),
+    ...letterRows.map((r) => ({ kind: "letter" as const, card: r.cards, letter: r.letters })),
+  ].sort((a, b) => a.card.due.getTime() - b.card.due.getTime() || a.card.id - b.card.id);
+  const firstNew = newRows[0] ? { kind: "word" as const, card: newRows[0].cards, word: newRows[0].words } : null;
   return {
-    next: first ? { card: first.cards, word: first.words } : null,
-    due: dueRows.length,
+    next: due[0] ?? firstNew,
+    due: due.length,
     newLeft: newRows.length,
     doneToday,
     correctToday,

@@ -1,0 +1,97 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { MatchPairs } from "@/components/exercise/match-pairs";
+import { ProgressBar } from "@/components/exercise/progress";
+import { QuestionCard } from "@/components/exercise/question-card";
+import { playDone } from "@/components/exercise/sound";
+import type { Answer, Question } from "@/lib/lessons";
+import type { SubmitResult } from "@/lib/path";
+import { submitLessonAction } from "../actions";
+
+export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
+  lessonId: string; attempt: number; title: string; isCheck: boolean; questions: Question[];
+}) {
+  const router = useRouter();
+  const [i, setI] = useState(0);
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [result, setResult] = useState<SubmitResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+
+  const record = (a: Answer) => setAnswers((xs) => [...xs.filter((x) => x.qid !== a.qid), a]);
+  const next = () => {
+    if (i + 1 < questions.length) return setI(i + 1);
+    start(async () => {
+      try {
+        const r = await submitLessonAction(lessonId, attempt, answers);
+        setResult(r);
+        if (r.passed) playDone();
+      } catch {
+        setError("Your result did not save. Go back to the path and try again.");
+      }
+    });
+  };
+
+  if (result || error) {
+    return (
+      <div className="mt-10 w-full max-w-md text-center">
+        {error ? <p className="text-rose-600">{error}</p> : (
+          <>
+            <h1 className="text-2xl font-bold">
+              {result!.passed ? (isCheck ? "Tested out!" : "Lesson complete") : isCheck ? "Not this time" : "Nearly there"}
+            </h1>
+            <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+              {result!.right} of {result!.total} right.
+              {isCheck && !result!.passed && " The lessons in this unit will cover what's missing."}
+              {!isCheck && !result!.passed && " Pass with 3 in 4 right; try it again."}
+            </p>
+            {result!.missed.length > 0 && (
+              <div className="mt-6 rounded-2xl border-2 border-amber-200 p-4 dark:border-amber-900">
+                <p className="text-sm text-zinc-500">Coming back in your daily review</p>
+                <p lang="th" className="mt-2 font-[family-name:var(--font-thai)] text-3xl">{result!.missed.filter((k) => !k.startsWith("v:")).join(" ")}</p>
+                {result!.missed.some((k) => k.startsWith("v:")) && (
+                  <p lang="th" className="mt-1 font-[family-name:var(--font-thai)] text-2xl">{result!.missed.filter((k) => k.startsWith("v:")).map((k) => k.split(":")[1]).join("  ")}</p>
+                )}
+              </div>
+            )}
+          </>
+        )}
+        <div className="mt-8 flex justify-center gap-3">
+          <Link href="/learn" className="rounded-2xl bg-emerald-600 px-6 py-3 font-bold text-white">Back to the path</Link>
+          {result && !result.passed && (
+            <button onClick={() => router.refresh()} className="rounded-2xl border-2 border-b-4 border-zinc-300 px-6 py-3 font-bold dark:border-zinc-700">Try again</button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const q = questions[i];
+  return (
+    <>
+      <header className="mb-6 flex w-full max-w-md items-center gap-4">
+        <Link href="/learn" aria-label="Leave lesson" className="text-2xl text-zinc-400">✕</Link>
+        <ProgressBar value={i / questions.length} />
+      </header>
+      <p className="mb-4 w-full max-w-md text-xs text-zinc-500">{title}</p>
+      {q.kind === "mc" ? (
+        <QuestionCard key={q.id} q={q} onAnswer={(chosen) => record({ qid: q.id, chosen })} onContinue={next} />
+      ) : (
+        <div className="w-full max-w-md">
+          <p className="mb-6 text-sm font-bold uppercase tracking-wide text-zinc-500">{q.ask}</p>
+          <MatchPairs
+            key={q.id}
+            pairs={q.pairs.map((p) => ({ ...p, leftLang: "th" as const }))}
+            order={q.order}
+            onDone={(_, wrongKeys) => record({ qid: q.id, wrongKeys })}
+            onContinue={next}
+          />
+        </div>
+      )}
+      {pending && <p className="mt-4 text-sm text-zinc-500">Saving…</p>}
+    </>
+  );
+}

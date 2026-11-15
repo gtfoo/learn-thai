@@ -1,0 +1,283 @@
+import script from "../../content/script.json";
+import audioManifest from "../../content/audio-manifest.json";
+import { seeded, shuffle } from "@/lib/exercise";
+
+// The script refresher's lesson path (owner's plan, 2026-11-13). Every fact
+// comes from content/script.json, which pipeline/script.py verified against
+// Wiktionary and Wikipedia; nothing here is a hand-typed letter fact.
+//
+// Questions are pure functions of (lesson id, attempt), so the server can
+// regenerate exactly the questions a learner saw and grade the answers
+// itself, never trusting the page's claim of what was right.
+
+export type Consonant = (typeof script.consonants)[number];
+export type Vowel = (typeof script.vowels)[number];
+const CONSONANTS = script.consonants as Consonant[];
+const VOWELS = script.vowels as Vowel[];
+const AUDIO = audioManifest as Record<string, string>;
+
+export const consonantKey = (c: Consonant) => c.letter;
+export const vowelKey = (v: Vowel) => `v:${v.forms[0]}:${v.length}`;
+
+/** How a vowel's sound is written for a learner: ◌ำ is "am", เ◌อ is its long "əə". */
+export function vowelSound(v: Vowel): string {
+  if (v.ipa.includes("am")) return "am";
+  return [...v.paiboon].sort((a, b) => b.length - a.length)[0];
+}
+
+type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; comingIn?: string };
+
+/**
+ * Consonant groups the way Thai is taught: by class, and the low class split
+ * into the ones paired with a high-class letter (same sound, different tone
+ * behaviour) and the sonorants that have no high partner. Obsolete ฃ and ฅ
+ * are shown in the unit but never asked about.
+ */
+export const UNITS: UnitDef[] = [
+  { id: "u1", title: "Mid consonants", letters: ["ก", "จ", "ฎ", "ฏ", "ด", "ต", "บ", "ป", "อ"] },
+  { id: "u2", title: "High consonants", letters: ["ข", "ฃ", "ฉ", "ฐ", "ถ", "ผ", "ฝ", "ศ", "ษ", "ส", "ห"] },
+  { id: "u3", title: "Low consonants with a high partner", letters: ["ค", "ฅ", "ฆ", "ช", "ซ", "ฌ", "ฑ", "ฒ", "ท", "ธ", "พ", "ฟ", "ภ", "ฮ"] },
+  { id: "u4", title: "Low sonorants", letters: ["ง", "ญ", "ณ", "น", "ม", "ย", "ร", "ล", "ว", "ฬ"] },
+  { id: "u5", title: "Vowels: short and long", vowelGroups: ["simple vowels"] },
+  { id: "u6", title: "Vowels: glides and diphthongs", vowelGroups: ["diphthongs", "phonemic diphthongs", "extra vowels"] },
+  { id: "u7", title: "Tone marks", comingIn: "the tone drills" },
+  { id: "u8", title: "Live and dead syllables", comingIn: "the tone drills" },
+  { id: "u9", title: "Tone rules", comingIn: "the tone drills" },
+  { id: "u10", title: "Tone listening", comingIn: "the tone drills" },
+];
+
+export type Item = { key: string; kind: "consonant"; c: Consonant } | { key: string; kind: "vowel"; v: Vowel };
+
+export function unitItems(unitId: string): Item[] {
+  const u = UNITS.find((x) => x.id === unitId);
+  if (!u) return [];
+  if (u.letters) {
+    return u.letters.map((l) => {
+      const c = CONSONANTS.find((x) => x.letter === l);
+      if (!c) throw new Error(`unit ${unitId}: ${l} is not in the verified script data`);
+      return { key: l, kind: "consonant" as const, c };
+    });
+  }
+  return VOWELS.filter((v) => u.vowelGroups?.includes(v.group)).map((v) => ({ key: vowelKey(v), kind: "vowel" as const, v }));
+}
+
+/** Items a question may be about: obsolete letters are shown but never asked. */
+const askable = (items: Item[]) => items.filter((i) => i.kind === "vowel" || !i.c.obsolete);
+
+const LESSON_SIZE = 4;
+
+export type LessonDef = { id: string; unitId: string; kind: "check" | "lesson"; index: number; itemKeys: string[] };
+
+export function unitLessons(unitId: string): LessonDef[] {
+  const items = askable(unitItems(unitId));
+  if (!items.length) return [];
+  const lessons: LessonDef[] = [{ id: `${unitId}.check`, unitId, kind: "check", index: 0, itemKeys: items.map((i) => i.key) }];
+  for (let i = 0; i < items.length; i += LESSON_SIZE) {
+    let chunk = items.slice(i, i + LESSON_SIZE);
+    // A last lesson of one or two would be thin: fold it into the previous one.
+    if (chunk.length < 3 && lessons.length > 1) {
+      lessons[lessons.length - 1].itemKeys.push(...chunk.map((c) => c.key));
+      continue;
+    }
+    lessons.push({ id: `${unitId}.l${lessons.length}`, unitId, kind: "lesson", index: lessons.length, itemKeys: chunk.map((c) => c.key) });
+    chunk = [];
+  }
+  return lessons;
+}
+
+export function findLesson(id: string): LessonDef | null {
+  const unitId = id.split(".")[0];
+  return unitLessons(unitId).find((l) => l.id === id) ?? null;
+}
+
+// ------------------------------------------------------------------ questions
+export type Opt = { id: string; label: string; lang?: "th" };
+export type MCQ = {
+  id: string;
+  kind: "mc";
+  itemKey: string;
+  ask: string;
+  prompt: { text?: string; lang?: "th"; audio?: string | null; big?: boolean };
+  options: Opt[];
+  answerId: string;
+  explain?: string;
+};
+export type MatchQ = { id: string; kind: "match"; itemKeys: string[]; ask: string; pairs: { id: string; left: string; right: string }[]; order: string[] };
+export type Question = MCQ | MatchQ;
+
+const CLASS_OPTS: Opt[] = [{ id: "mid", label: "mid" }, { id: "high", label: "high" }, { id: "low", label: "low" }];
+const soundLabel = (s: string) => (s === "" ? "silent (vowel carrier)" : `${s}-`);
+const finalLabel = (f: string) => `-${f}`;
+
+function pickOthers<T>(pool: T[], answer: T, key: (t: T) => string, n: number, rand: () => number): T[] {
+  const seen = new Set([key(answer)]);
+  const out: T[] = [];
+  for (const p of shuffle(pool, rand)) {
+    if (out.length >= n) break;
+    if (seen.has(key(p))) continue;
+    seen.add(key(p));
+    out.push(p);
+  }
+  return out;
+}
+
+function consonantQuestions(c: Consonant, qid: string, rand: () => number, types: string[]): MCQ[] {
+  const pool = CONSONANTS.filter((x) => !x.obsolete);
+  const qs: MCQ[] = [];
+  for (const t of types) {
+    const id = `${qid}.${t}`;
+    if (t === "name") {
+      const others = pickOthers(pool, c, (x) => x.name_paiboon, 3, rand);
+      qs.push({
+        id, kind: "mc", itemKey: c.letter, ask: "Which name is this letter?",
+        prompt: { text: c.letter, lang: "th", big: true },
+        options: shuffle([c, ...others], rand).map((x) => ({ id: x.letter, label: `${x.name_paiboon} · ${x.meaning}` })),
+        answerId: c.letter, explain: `${c.name} (${c.name_paiboon}), "${c.meaning}"`,
+      });
+    } else if (t === "hear") {
+      const others = pickOthers(pool, c, (x) => x.letter, 3, rand);
+      const audio = AUDIO[c.name] ?? null;
+      qs.push({
+        id, kind: "mc", itemKey: c.letter, ask: audio ? "Which letter do you hear?" : "Which letter is this name?",
+        prompt: { text: audio ? undefined : c.name_paiboon, audio },
+        options: shuffle([c, ...others], rand).map((x) => ({ id: x.letter, label: x.letter, lang: "th" as const })),
+        answerId: c.letter, explain: `${c.name} (${c.name_paiboon})`,
+      });
+    } else if (t === "class") {
+      qs.push({
+        id, kind: "mc", itemKey: c.letter, ask: "Which class is this letter?",
+        prompt: { text: c.letter, lang: "th", big: true }, options: CLASS_OPTS, answerId: c.class,
+        explain: `${c.letter} is a ${c.class}-class consonant`,
+      });
+    } else if (t === "sound") {
+      const sounds = [...new Set(pool.map((x) => x.initial))];
+      const others = pickOthers(sounds, c.initial, (s) => s, 3, rand);
+      qs.push({
+        id, kind: "mc", itemKey: c.letter, ask: "Which sound does it start a syllable with?",
+        prompt: { text: c.letter, lang: "th", big: true },
+        options: shuffle([c.initial, ...others], rand).map((s) => ({ id: `s:${s}`, label: soundLabel(s) })),
+        answerId: `s:${c.initial}`, explain: `${c.letter} starts a syllable with ${soundLabel(c.initial)}`,
+      });
+    } else if (t === "final" && c.finals.length) {
+      const finals = ["k", "t", "p", "n", "m", "ng", "y", "w"];
+      const others = pickOthers(finals, c.finals[0], (s) => s, 3, rand).filter((f) => !c.finals.includes(f));
+      qs.push({
+        id, kind: "mc", itemKey: c.letter, ask: "How does it sound at the END of a syllable?",
+        prompt: { text: c.letter, lang: "th", big: true },
+        options: shuffle([c.finals[0], ...others.slice(0, 3)], rand).map((f) => ({ id: `f:${f}`, label: finalLabel(f) })),
+        answerId: `f:${c.finals[0]}`, explain: `at the end, ${c.letter} sounds ${finalLabel(c.finals[0])}`,
+      });
+    }
+  }
+  return qs;
+}
+
+/** The same vowel with the other length (u ↔ uu, ai ↔ aai): what learners actually confuse. */
+export function lengthPartner(v: Vowel): Vowel | undefined {
+  const s = vowelSound(v);
+  const doubled = s.length > 1 && s[0] === s[1];
+  const want = doubled ? s.slice(1) : s[0] + s;
+  return VOWELS.find((x) => x !== v && vowelSound(x) === want);
+}
+
+function vowelQuestion(v: Vowel, qid: string, rand: () => number): MCQ {
+  const partner = lengthPartner(v);
+  const rest = pickOthers(VOWELS.filter((x) => x !== partner), v, (x) => vowelSound(x), partner ? 2 : 3, rand);
+  const others = partner ? [partner, ...rest] : rest;
+  const ex = v.examples[0];
+  return {
+    id: `${qid}.sound`, kind: "mc", itemKey: vowelKey(v), ask: "Which vowel sound is this?",
+    prompt: { text: v.forms[0], lang: "th", big: true },
+    options: shuffle([v, ...others], rand).map((x) => ({ id: vowelKey(x), label: vowelSound(x) })),
+    answerId: vowelKey(v),
+    explain: `${v.forms[0]} is ${v.length} "${vowelSound(v)}"${ex ? `, as in ${ex.thai} (${ex.paiboon})` : ""}`,
+  };
+}
+
+/** The questions of one lesson attempt. Pure: same (lesson, attempt) → same questions. */
+export function lessonQuestions(lessonId: string, attempt: number): Question[] {
+  const lesson = findLesson(lessonId);
+  if (!lesson) return [];
+  const rand = seeded(hash(`${lessonId}#${attempt}`));
+  const items = unitItems(lesson.unitId).filter((i) => lesson.itemKeys.includes(i.key));
+  const qs: Question[] = [];
+
+  if (lesson.kind === "check") {
+    // Six across the whole unit, to see whether it can be skipped.
+    for (const it of shuffle(items, rand).slice(0, 6)) {
+      if (it.kind === "vowel") qs.push(vowelQuestion(it.v, `${lessonId}.${it.key}`, rand));
+      else qs.push(...consonantQuestions(it.c, `${lessonId}.${it.key}`, rand, [shuffle(["name", "class", "sound"], rand)[0]]));
+    }
+    return qs;
+  }
+
+  for (const it of items) {
+    if (it.kind === "vowel") {
+      qs.push(vowelQuestion(it.v, `${lessonId}.${it.key}`, rand));
+    } else {
+      const extra = shuffle(["class", "sound", ...(it.c.finals.length ? ["final"] : [])], rand)[0];
+      qs.push(...consonantQuestions(it.c, `${lessonId}.${it.key}`, rand, ["name", extra]));
+    }
+  }
+  if (items.every((i) => i.kind === "consonant")) {
+    const cs = items.map((i) => (i as { c: Consonant }).c);
+    qs.push({
+      id: `${lessonId}.match`, kind: "match", itemKeys: cs.map((c) => c.letter), ask: "Match each letter to its keyword's meaning",
+      pairs: cs.map((c) => ({ id: c.letter, left: c.letter, right: c.meaning })),
+      order: shuffle(cs.map((c) => c.letter), rand),
+    });
+  }
+  // Interleave so the same letter does not come twice in a row, then a "hear it" round to finish.
+  const mcs = shuffle(qs.filter((q) => q.kind === "mc"), rand);
+  const match = qs.filter((q) => q.kind === "match");
+  const hear = items.filter((i) => i.kind === "consonant").slice(0, 2)
+    .flatMap((i) => consonantQuestions((i as { c: Consonant }).c, `${lessonId}.${i.key}`, rand, ["hear"]));
+  return [...mcs, ...match, ...hear];
+}
+
+export type Answer = { qid: string; chosen?: string; wrongKeys?: string[] };
+
+export const PASS = 0.75;
+
+/** Grade on the server from regenerated questions. Returns the score and the items missed. */
+export function gradeLesson(lessonId: string, attempt: number, answers: Answer[]) {
+  const qs = lessonQuestions(lessonId, attempt);
+  if (!qs.length) throw new Error(`no lesson ${lessonId}`);
+  const byId = new Map(answers.map((a) => [a.qid, a]));
+  let right = 0;
+  const missed = new Set<string>();
+  for (const q of qs) {
+    const a = byId.get(q.id);
+    if (q.kind === "mc") {
+      if (a?.chosen === q.answerId) right++;
+      else missed.add(q.itemKey);
+    } else {
+      // Only keys that belong to this question count; anything else is ignored.
+      const wrong = (a?.wrongKeys ?? []).filter((k) => q.itemKeys.includes(k));
+      if (a && wrong.length === 0) right++;
+      wrong.forEach((k) => missed.add(k));
+      if (!a) q.itemKeys.forEach((k) => missed.add(k));
+    }
+  }
+  const lesson = findLesson(lessonId)!;
+  const threshold = lesson.kind === "check" ? 5 / 6 : PASS;
+  return { total: qs.length, right, passed: right / qs.length >= threshold - 1e-9, missed: [...missed] };
+}
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0)!, 16777619);
+  return h >>> 0;
+}
+
+
+/** The question a letter card asks in the daily review, seeded so a refresh asks the same. */
+export function letterReviewQuestion(key: string, seed: number): MCQ | null {
+  const rand = seeded(seed);
+  const c = CONSONANTS.find((x) => x.letter === key);
+  if (c) return consonantQuestions(c, `card.${key}`, rand, ["name"])[0];
+  const v = VOWELS.find((x) => vowelKey(x) === key);
+  return v ? vowelQuestion(v, `card.${key}`, rand) : null;
+}
+
+export const ALL_ITEMS = (): Item[] => UNITS.flatMap((u) => unitItems(u.id));

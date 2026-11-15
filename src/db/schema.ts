@@ -42,7 +42,7 @@ export const cards = sqliteTable(
   "cards",
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
-    itemType: text("item_type", { enum: ["word"] }).notNull(),
+    itemType: text("item_type", { enum: ["word", "letter"] }).notNull(),
     itemId: integer("item_id").notNull(),
     direction: text("direction", { enum: ["recognise", "produce"] }).notNull().default("recognise"),
     due: integer("due", { mode: "timestamp_ms" }).notNull(),
@@ -131,4 +131,27 @@ export const authenticators = sqliteTable("authenticators", {
   credentialBackedUp: integer("credential_backed_up").notNull(),
   transports: text("transports"),
   createdAt: text("created_at").notNull(),
+});
+
+// ---------------------------------------------------------------- script refresher
+// Letters and vowel forms from content/script.json (verified by
+// pipeline/script.py). Imported like words: upsert by key, never learning state.
+export const letters = sqliteTable("letters", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  key: text("key").notNull().unique(), // "ก", or "v:◌า:long" for a vowel form
+  kind: text("kind", { enum: ["consonant", "vowel"] }).notNull(),
+  data: text("data", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+  createdAt: createdAt(),
+});
+
+// One row per lesson the learner has tried. `attempts` seeds the questions,
+// so the server regenerates exactly what was shown and grades it itself.
+export const lessonProgress = sqliteTable("lesson_progress", {
+  lessonId: text("lesson_id").primaryKey(),
+  attempts: integer("attempts").notNull().default(0),
+  best: integer("best").notNull().default(0),
+  last: integer("last").notNull().default(0),
+  total: integer("total").notNull().default(0),
+  passed: integer("passed", { mode: "boolean" }).notNull().default(false),
+  completedAt: integer("completed_at", { mode: "timestamp_ms" }),
 });

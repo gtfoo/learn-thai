@@ -1,0 +1,111 @@
+import script from "../content/script.json";
+import { describe, expect, test } from "vitest";
+import { findLesson, gradeLesson, lengthPartner, lessonQuestions, unitItems, unitLessons, UNITS, vowelKey, vowelSound } from "@/lib/lessons";
+
+describe("units", () => {
+  test("the four consonant units cover all 44 letters exactly once, each in its verified class", () => {
+    const keys = ["u1", "u2", "u3", "u4"].flatMap((u) => unitItems(u).map((i) => i.key));
+    expect(keys).toHaveLength(44);
+    expect(new Set(keys).size).toBe(44);
+    const cls = (u: string) => new Set(unitItems(u).map((i) => (i.kind === "consonant" ? i.c.class : "?")));
+    expect([...cls("u1")]).toEqual(["mid"]);
+    expect([...cls("u2")]).toEqual(["high"]);
+    expect([...cls("u3")]).toEqual(["low"]);
+    expect([...cls("u4")]).toEqual(["low"]);
+  });
+
+  test("the vowel units hold every verified vowel form", () => {
+    const keys = ["u5", "u6"].flatMap((u) => unitItems(u).map((i) => i.key));
+    expect(keys.sort()).toEqual(script.vowels.map((v) => vowelKey(v as never)).sort());
+  });
+
+  test("obsolete letters are never asked about", () => {
+    for (const u of UNITS) for (const l of unitLessons(u.id)) {
+      expect(l.itemKeys).not.toContain("ฃ");
+      expect(l.itemKeys).not.toContain("ฅ");
+    }
+  });
+
+  test("every unit with content starts with a check, then lessons of 3-6 items", () => {
+    for (const u of UNITS.filter((x) => !x.comingIn)) {
+      const ls = unitLessons(u.id);
+      expect(ls[0].kind).toBe("check");
+      for (const l of ls.slice(1)) {
+        expect(l.itemKeys.length).toBeGreaterThanOrEqual(3);
+        expect(l.itemKeys.length).toBeLessThanOrEqual(6);
+      }
+    }
+  });
+});
+
+describe("questions", () => {
+  test("are deterministic per attempt and change between attempts", () => {
+    expect(lessonQuestions("u1.l1", 0)).toEqual(lessonQuestions("u1.l1", 0));
+    expect(JSON.stringify(lessonQuestions("u1.l1", 0))).not.toEqual(JSON.stringify(lessonQuestions("u1.l1", 1)));
+  });
+
+  test("every multiple-choice question has its answer among distinct options", () => {
+    for (const u of UNITS) for (const l of unitLessons(u.id)) for (let a = 0; a < 5; a++)
+      for (const q of lessonQuestions(l.id, a)) if (q.kind === "mc") {
+        const ids = q.options.map((o) => o.id);
+        expect(ids).toContain(q.answerId);
+        expect(new Set(ids).size).toBe(ids.length);
+        expect(new Set(q.options.map((o) => o.label)).size).toBe(ids.length);
+        expect(ids.length).toBeGreaterThanOrEqual(3);
+      }
+  });
+
+  test("a vowel question always offers its length partner (u vs uu)", () => {
+    for (const l of unitLessons("u5")) for (const q of lessonQuestions(l.id, 0)) if (q.kind === "mc") {
+      const v = unitItems("u5").find((i) => i.key === q.itemKey);
+      const p = v && v.kind === "vowel" ? lengthPartner(v.v) : undefined;
+      if (p) expect(q.options.map((o) => o.label)).toContain(vowelSound(p));
+    }
+  });
+
+  test("a check is six questions", () => {
+    expect(lessonQuestions("u1.check", 0)).toHaveLength(6);
+    expect(lessonQuestions("u5.check", 3)).toHaveLength(6);
+  });
+});
+
+describe("grading", () => {
+  const perfect = (id: string, attempt: number) =>
+    lessonQuestions(id, attempt).map((q) => (q.kind === "mc" ? { qid: q.id, chosen: q.answerId } : { qid: q.id, wrongKeys: [] }));
+
+  test("all right passes with nothing missed", () => {
+    expect(gradeLesson("u1.l1", 2, perfect("u1.l1", 2))).toMatchObject({ passed: true, missed: [] });
+  });
+
+  test("answers graded against a different attempt's questions do not pass", () => {
+    // The server regenerates from the attempt it holds; stale answers cannot score.
+    const r = gradeLesson("u1.l1", 3, perfect("u1.l1", 2));
+    expect(r.right).toBeLessThan(r.total);
+  });
+
+  test("a wrong answer marks its letter as missed", () => {
+    const qs = lessonQuestions("u2.l1", 0);
+    const first = qs.find((q) => q.kind === "mc")!;
+    const ans = perfect("u2.l1", 0).map((a) => (a.qid === first.id ? { qid: a.qid, chosen: "nope" } : a));
+    expect(gradeLesson("u2.l1", 0, ans).missed).toEqual([(first as { itemKey: string }).itemKey]);
+  });
+
+  test("a check passes at 5 of 6 and fails at 4 of 6", () => {
+    const qs = lessonQuestions("u1.check", 0);
+    const with_ = (wrong: number) => qs.map((q, i) => ({ qid: q.id, chosen: i < wrong ? "x" : (q as { answerId: string }).answerId }));
+    expect(gradeLesson("u1.check", 0, with_(1)).passed).toBe(true);
+    expect(gradeLesson("u1.check", 0, with_(2)).passed).toBe(false);
+  });
+
+  test("match answers naming letters outside the question are ignored", () => {
+    const qs = lessonQuestions("u1.l1", 0);
+    const ans = perfect("u1.l1", 0).map((a) => (a.wrongKeys ? { qid: a.qid, wrongKeys: ["ฮ"] } : a));
+    expect(gradeLesson("u1.l1", 0, ans)).toMatchObject({ passed: true, missed: [] });
+    expect(qs.some((q) => q.kind === "match")).toBe(true);
+  });
+
+  test("an unknown lesson is refused", () => {
+    expect(findLesson("u99.l1")).toBeNull();
+    expect(() => gradeLesson("u7.l1", 0, [])).toThrow();
+  });
+});

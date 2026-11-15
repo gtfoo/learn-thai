@@ -34,7 +34,7 @@ describe("dayStart, Asia/Singapore", () => {
 describe("the daily session", () => {
   test("a fresh deck offers the first word as a new card, ten new for the day", () => {
     const s = srs.session(sgt("2026-11-12T08:00:00"));
-    expect(s.next?.word.thai).toBe("สวัสดี");
+    expect(s.next?.kind === "word" && s.next.word.thai).toBe("สวัสดี");
     expect([s.due, s.newLeft]).toEqual([0, srs.NEW_PER_DAY]);
   });
 

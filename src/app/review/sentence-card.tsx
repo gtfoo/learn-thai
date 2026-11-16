@@ -16,13 +16,16 @@ export type SentenceView = {
   tokens: string[];
   speaker: { name: string; role: string };
   newWords: { thai: string; english: string; paiboon: string }[];
+  audioFile: string | null;
   exercise: SentenceExercise;
 };
 
 /**
  * A sentence from the cast. Translate: the Thai, pick its meaning. Tiles: the
- * meaning, build the Thai. Feedback is instant and local; the server works
- * out which exercise this card was given and grades it itself.
+ * meaning, build the Thai. Listen: hear the speaker, pick the meaning, with
+ * the Thai hidden until answered. Each plays the speaker's recording once
+ * answered. Feedback is instant and local; the server works out which
+ * exercise this card was given and grades it itself.
  */
 export function SentenceCard({ s }: { s: SentenceView }) {
   const router = useRouter();
@@ -30,11 +33,18 @@ export function SentenceCard({ s }: { s: SentenceView }) {
   const [roman, setRoman] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const shownAt = useRef(0);
+  const voice = useRef<HTMLAudioElement>(null);
+  const [answered, setAnswered] = useState(false);
+  const listen = s.exercise.type === "listen";
   useEffect(() => {
     shownAt.current = performance.now();
-  }, [s.cardId]);
+    if (listen) voice.current?.play().catch(() => {});
+  }, [s.cardId, listen]);
+  const playVoice = () => voice.current?.play().catch(() => {});
 
   const save = (answer: string | string[]) => {
+    setAnswered(true);
+    playVoice(); // the speaker says it once answered, in every exercise
     const ms = performance.now() - shownAt.current;
     start(async () => {
       try {
@@ -63,10 +73,31 @@ export function SentenceCard({ s }: { s: SentenceView }) {
     <div className="w-full max-w-md">
       <p className="text-sm font-bold uppercase tracking-wide text-zinc-500">
         {s.isNew ? <span className="text-sky-600">New sentence · </span> : null}
-        {s.exercise.type === "translate" ? "What does this mean?" : "Say it in Thai"}
+        {listen ? "What did they say?" : s.exercise.type === "translate" ? "What does this mean?" : "Say it in Thai"}
       </p>
       <div className="my-5">{speaker}</div>
-      {s.exercise.type === "translate" ? (
+      {s.audioFile && <audio ref={voice} preload="auto" src={`/audio/${s.audioFile}`} />}
+      {listen ? (
+        <>
+          <div className="mb-5 flex justify-center">
+            <button onClick={playVoice} aria-label="Play the sentence"
+              className="rounded-3xl border-2 border-b-4 border-sky-300 px-10 py-6 text-4xl text-sky-600 active:translate-y-0.5">▶</button>
+          </div>
+          {answered && (
+            <p className="mb-4 text-center">
+              <span lang="th" className="font-[family-name:var(--font-thai)] text-2xl">{s.thai}</span>
+              <span className="block text-sm text-zinc-500">{s.paiboon}</span>
+            </p>
+          )}
+          {glosses}
+          <MultipleChoice
+            options={("options" in s.exercise ? s.exercise.options : []).map((o) => ({ id: o, label: o }))}
+            correctId={s.english}
+            onAnswer={(id) => save(id)}
+            onContinue={() => router.refresh()}
+          />
+        </>
+      ) : s.exercise.type === "translate" ? (
         <>
           <p lang="th" className="font-[family-name:var(--font-thai)] text-4xl leading-snug">{s.thai}</p>
           <p className="mb-5 mt-2 text-sm text-zinc-500">
@@ -85,7 +116,7 @@ export function SentenceCard({ s }: { s: SentenceView }) {
           <p className="mb-5 text-2xl font-medium">{s.english}</p>
           {glosses}
           <Tiles
-            tiles={s.exercise.tiles}
+            tiles={(s.exercise as Extract<SentenceExercise, { type: "tiles" }>).tiles}
             answer={s.tokens}
             lang="th"
             onAnswer={(built) => save(built)}

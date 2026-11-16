@@ -8,6 +8,7 @@ import { ReviewCard } from "@/app/review/card";
 import { LetterCard } from "@/app/review/letter-card";
 import { SentenceCard } from "@/app/review/sentence-card";
 import { buildExercise, newWordsIn } from "@/lib/sentences";
+import { SPOKEN_MANIFEST } from "@/lib/content";
 import { letterReviewQuestion } from "@/lib/lessons";
 import { ProgressBar } from "@/components/exercise/progress";
 import { Finish } from "@/app/review/finish";
@@ -54,7 +55,7 @@ async function Today() {
       <>
         {header}
         <Finish
-          line={{ ...line, name: who.english, role: who.role }}
+          line={{ ...line, name: who.english, role: who.role, audio: SPOKEN_MANIFEST[`${line.speaker}:${line.thai}`] ?? null }}
           done={s.doneToday}
           correct={s.correctToday}
           later={s.laterToday}
@@ -94,6 +95,7 @@ async function Today() {
             tokens: sentence.tokens,
             speaker: { name: who.english, role: who.role },
             newWords: card.state === State.New ? newWordsIn(sentence) : [],
+            audioFile: sentence.audioFile,
             exercise: buildExercise(sentence, card, others, seedWords),
           }}
         />

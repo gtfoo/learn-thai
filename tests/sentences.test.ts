@@ -118,12 +118,17 @@ describe("the mixed session", () => {
 });
 
 describe("exercises", () => {
-  const S = { thai: "ขอโทษค่ะ ฉันไม่เข้าใจ", english: "Sorry, I don't understand.", tokens: ["ขอโทษ", "ค่ะ", "ฉัน", "ไม่", "เข้าใจ"], words: ["ขอโทษ", "ค่ะ", "ฉัน", "ไม่", "เข้าใจ"] };
+  const S = { thai: "ขอโทษค่ะ ฉันไม่เข้าใจ", english: "Sorry, I don't understand.", tokens: ["ขอโทษ", "ค่ะ", "ฉัน", "ไม่", "เข้าใจ"], words: ["ขอโทษ", "ค่ะ", "ฉัน", "ไม่", "เข้าใจ"], audioFile: null };
 
-  test("a new card gets translate; after that translate and tiles alternate", () => {
-    expect(X.exerciseFor({ state: State.New, reps: 0 })).toBe("translate");
-    expect(X.exerciseFor({ state: State.Review, reps: 1 })).toBe("tiles");
-    expect(X.exerciseFor({ state: State.Review, reps: 2 })).toBe("translate");
+  test("a new card gets translate; then tiles, listening and translate take turns", () => {
+    expect(X.exerciseFor({ state: State.New, reps: 0 }, true)).toBe("translate");
+    expect(X.exerciseFor({ state: State.Review, reps: 1 }, true)).toBe("tiles");
+    expect(X.exerciseFor({ state: State.Review, reps: 2 }, true)).toBe("listen");
+    expect(X.exerciseFor({ state: State.Review, reps: 3 }, true)).toBe("translate");
+  });
+
+  test("without a recording, the listening turn is translate", () => {
+    expect(X.exerciseFor({ state: State.Review, reps: 2 }, false)).toBe("translate");
   });
 
   test("translate: the answer once among four distinct meanings, duplicates collapsed", () => {
@@ -160,5 +165,27 @@ describe("exercises", () => {
     const wrong = X.gradeSentenceAnswer(row.id, "tiles", ["ครับ"], 800);
     expect(wrong.correct).toBe(false);
     expect(raw().prepare("select rating, answer from reviews order by id desc limit 1").get()).toEqual({ rating: Rating.Again, answer: "ครับ" });
+  });
+});
+
+
+describe("sentence audio", () => {
+  test("every imported sentence has its speaker's recording, on disk", () => {
+    const rows = raw().prepare("select speaker, thai, audio_file from sentences").all() as { speaker: string; thai: string; audio_file: string | null }[];
+    expect(rows.length).toBe(42);
+    for (const r of rows) {
+      expect(r.audio_file).toBe(C.SPOKEN_MANIFEST[`${r.speaker}:${r.thai}`]);
+      expect(fs.existsSync(path.join(process.cwd(), "public", "audio", r.audio_file!))).toBe(true);
+    }
+  });
+
+  test("a listening answer is graded like translate, and only on the listening turn", () => {
+    const row = raw().prepare("select c.id, s.english from cards c join sentences s on s.id = c.item_id where c.item_type = 'sentence' and s.audio_file is not null limit 1").get() as { id: number; english: string };
+    raw().prepare("update cards set state = 2, reps = 2 where id = ?").run(row.id);
+    // After every simulated date the earlier tests used: FSRS refuses a review
+    // dated before the card's last one.
+    const later = new Date("2026-12-31T02:00:00Z");
+    expect(() => X.gradeSentenceAnswer(row.id, "translate", row.english, 100, later)).toThrow(/wrong exercise/);
+    expect(X.gradeSentenceAnswer(row.id, "listen", row.english, 1800, later).correct).toBe(true);
   });
 });

@@ -5,6 +5,7 @@ import { createEmptyCard } from "ts-fsrs";
 import audioManifest from "../../content/audio-manifest.json";
 import enriched from "../../content/words.enriched.json";
 import sentencesJson from "../../content/sentences.json";
+import spokenManifest from "../../content/audio-spoken.json";
 import { cards, sentences, words, type Syllable } from "@/db/schema";
 import { db } from "@/lib/db";
 
@@ -123,6 +124,8 @@ export type ContentSentence = {
   batch: string;
 };
 export const CONTENT_SENTENCES = sentencesJson as ContentSentence[];
+/** "speaker:thai" -> file, from pipeline/audio.py spoken. */
+export const SPOKEN_MANIFEST = spokenManifest as Record<string, string>;
 
 export type SentenceImport = { sentences: number; inserted: number; cardsCreated: number; skipped: string[] };
 
@@ -132,7 +135,13 @@ export type SentenceImport = { sentences: number; inserted: number; cardsCreated
  * words are not all in the database is skipped, not imported half-known: it
  * would unlock on words the learner can never be shown.
  */
-export function importSentences(entries: ContentSentence[] = CONTENT_SENTENCES, now: Date = new Date()): SentenceImport {
+export function importSentences(
+  entries: ContentSentence[] = CONTENT_SENTENCES,
+  now: Date = new Date(),
+  spoken: Record<string, string> = SPOKEN_MANIFEST,
+  audioDir: string | undefined = path.join(process.cwd(), "public", "audio"),
+): SentenceImport {
+  const audio = presentAudio(spoken, audioDir);
   const d = db();
   return d.transaction((tx) => {
     const known = new Set(tx.select({ thai: words.thai }).from(words).all().map((w) => w.thai));
@@ -143,7 +152,10 @@ export function importSentences(entries: ContentSentence[] = CONTENT_SENTENCES, 
         skipped.push(s.thai);
         continue;
       }
-      const content = { english: s.english, speaker: s.speaker, tokens: s.tokens, paiboon: s.paiboon, words: s.words, batch: s.batch };
+      const content = {
+        english: s.english, speaker: s.speaker, tokens: s.tokens, paiboon: s.paiboon, words: s.words, batch: s.batch,
+        audioFile: audio[`${s.speaker}:${s.thai}`] ?? null,
+      };
       tx.insert(sentences).values({ thai: s.thai, ...content })
         .onConflictDoUpdate({ target: sentences.thai, set: { ...content, updatedAt: now } }).run();
     }

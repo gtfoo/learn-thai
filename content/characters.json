@@ -1,9 +1,51 @@
 {
- "_about": "The cast, chosen by the owner on 2026-11-12. Every sentence has a speaker, and the speaker's gender fixes its particles and pronouns (pipeline/validate.py enforces them). Names are display labels only and never appear inside a sentence, so no unverified romanisation enters the content. voice stays null until word audio is unblocked. Simplification, deliberate: men may use ฉัน informally in real speech, but this cast keeps ผม for men and ฉัน for women, as beginner material does.",
+ "_about": "The cast, chosen by the owner on 2026-11-12. Every sentence has a speaker, and the speaker's gender fixes its particles and pronouns (pipeline/validate.py enforces them). Names are display labels only and never appear inside a sentence, so no unverified romanisation enters the content. Voices chosen by the owner on 2026-11-16 (ElevenLabs IDs); matched to speakers by the voices' labelled gender and age, since the owner's order put a male voice on Malee. Simplification, deliberate: men may use ฉัน informally in real speech, but this cast keeps ผม for men and ฉัน for women, as beginner material does.",
  "characters": [
-  {"id": "somchai", "thai": "สมชาย", "english": "Somchai", "gender": "male", "role": "a friend", "pronoun": "ผม", "particle": "ครับ", "voice": null},
-  {"id": "malee", "thai": "มาลี", "english": "Malee", "gender": "female", "role": "a coworker", "pronoun": "ฉัน", "particle": "ค่ะ", "question_particle": "คะ", "voice": null},
-  {"id": "pa-noi", "thai": "ป้าน้อย", "english": "Pa Noi", "gender": "female", "role": "an older market vendor", "pronoun": "ฉัน", "particle": "ค่ะ", "question_particle": "คะ", "voice": null},
-  {"id": "khun-wit", "thai": "คุณวิทย์", "english": "Khun Wit", "gender": "male", "role": "a taxi driver", "pronoun": "ผม", "particle": "ครับ", "voice": null}
+  {
+   "id": "somchai",
+   "thai": "สมชาย",
+   "english": "Somchai",
+   "gender": "male",
+   "role": "a friend",
+   "pronoun": "ผม",
+   "particle": "ครับ",
+   "voice": "uI1epevl1X6hqrxEciKt",
+   "voice_name": "Kirin - Natural Thai Male"
+  },
+  {
+   "id": "malee",
+   "thai": "มาลี",
+   "english": "Malee",
+   "gender": "female",
+   "role": "a coworker",
+   "pronoun": "ฉัน",
+   "particle": "ค่ะ",
+   "question_particle": "คะ",
+   "voice": "u14IW5Q2cGXcEj6L2joU",
+   "voice_name": "Emily - Podcast"
+  },
+  {
+   "id": "pa-noi",
+   "thai": "ป้าน้อย",
+   "english": "Pa Noi",
+   "gender": "female",
+   "role": "an older market vendor",
+   "pronoun": "ฉัน",
+   "particle": "ค่ะ",
+   "question_particle": "คะ",
+   "voice": "tBiVUbaPjPf0J5lIPaQq",
+   "voice_name": "Tatar - Sweet, Cheerful & Engaging Thai"
+  },
+  {
+   "id": "khun-wit",
+   "thai": "คุณวิทย์",
+   "english": "Khun Wit",
+   "gender": "male",
+   "role": "a taxi driver",
+   "pronoun": "ผม",
+   "particle": "ครับ",
+   "voice": "2rg92Q2u0RWu8LiUcLQA",
+   "voice_name": "Mart - Podcast"
+  }
  ]
 }

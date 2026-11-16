@@ -3,6 +3,7 @@
     pipeline/.venv/bin/python pipeline/audio.py           # dry run: plan and cost, spends nothing
     pipeline/.venv/bin/python pipeline/audio.py --go      # generate what is missing
     pipeline/.venv/bin/python pipeline/audio.py models    # which models list Thai
+    pipeline/.venv/bin/python pipeline/audio.py spoken --go   # sentences and lines, each in its speaker's voice
 
 Reads pipeline/.env (gitignored): ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID,
 ELEVENLABS_MODEL_ID, and optionally AUDIO_MONTHLY_CAP (default 18000).
@@ -44,6 +45,9 @@ CONTENT = ROOT / "content"
 OUT = ROOT / "public" / "audio"
 USAGE = CONTENT / "audio-usage.jsonl"
 MANIFEST = CONTENT / "audio-manifest.json"
+# Sentences and character lines, keyed "speaker:thai": the same words from two
+# speakers are two recordings, and must never share an entry.
+SPOKEN = CONTENT / "audio-spoken.json"
 API = "https://api.elevenlabs.io/v1"
 DEFAULT_CAP = 18000
 
@@ -142,9 +146,53 @@ def thai_models(key: str) -> list[str]:
     ]
 
 
+def spoken_items() -> list[tuple[str, str]]:
+    """(speaker, thai) for every validated sentence and character line."""
+    sentences = json.loads((CONTENT / "sentences.json").read_text(encoding="utf-8"))
+    lines = json.loads((CONTENT / "lines.json").read_text(encoding="utf-8"))["finish"]
+    return list(dict.fromkeys((x["speaker"], x["thai"]) for x in [*sentences, *lines]))
+
+
+def generate_spoken(model: str, synth, cap: int = DEFAULT_CAP, go: bool = False, out: Path = OUT, usage: Path = USAGE, spoken: Path = SPOKEN) -> dict:
+    cast = {c["id"]: c for c in json.loads((CONTENT / "characters.json").read_text(encoding="utf-8"))["characters"]}
+    items = spoken_items()
+    missing_voice = sorted({sp for sp, _ in items if not cast.get(sp, {}).get("voice")})
+    if missing_voice:
+        raise ValueError(f"no voice for: {', '.join(missing_voice)}")
+    by_voice: dict[str, list[str]] = {}
+    for sp, thai in items:
+        by_voice.setdefault(cast[sp]["voice"], []).append(thai)
+    todo = [(t, v) for v, ts in by_voice.items() for t, _ in plan(ts, v, model, out)]
+    cost = sum(len(t) for t, _ in todo)
+    if not go:
+        return {"items": len(items), "to_generate": len(todo), "chars": cost}
+    for v, ts in by_voice.items():
+        # The guard counts each voice's batch against the month as it goes.
+        generate(ts, v, model, synth, cap=cap, out=out, usage=usage, manifest=out / f".manifest-{v}.json")
+    mf = {f"{sp}:{thai}": file_name(thai, cast[sp]["voice"], model) for sp, thai in items}
+    missing = [k for k, f in mf.items() if not (out / f).exists()]
+    if missing:
+        raise RuntimeError(f"generated, but files missing for {missing[:3]}")
+    spoken.write_text(json.dumps(mf, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return {"items": len(items), "generated": len(todo), "chars": cost}
+
+
 def main(argv: list[str]) -> int:
     env = {**load_env(), **{k: v for k, v in os.environ.items() if k.startswith(("ELEVENLABS_", "AUDIO_"))}}
     key = env.get("ELEVENLABS_API_KEY")
+    if argv[:1] == ["spoken"]:
+        model = env.get("ELEVENLABS_MODEL_ID")
+        if not key or not model:
+            print("ELEVENLABS_API_KEY and ELEVENLABS_MODEL_ID are needed in pipeline/.env")
+            return 2
+        try:
+            r = generate_spoken(model, lambda t, v, m: synthesize_elevenlabs(t, v, m, key),
+                                cap=int(env.get("AUDIO_MONTHLY_CAP", DEFAULT_CAP)), go="--go" in argv)
+        except BudgetExceeded as e:
+            print(f"refused: {e}")
+            return 1
+        print(r if "--go" in argv else f"dry run: {r}; re-run with --go to generate")
+        return 0
     if argv[:1] == ["models"]:
         if not key:
             print("ELEVENLABS_API_KEY missing from pipeline/.env")

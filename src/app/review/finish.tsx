@@ -1,20 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { playDone } from "@/components/exercise/sound";
 
 /** "Done for today": a short celebration, one character line, then a clear end. No streak pressure. */
 export function Finish({ line, done, correct, later, streak }: {
-  line: { thai: string; english: string; paiboon: string; name: string; role: string };
+  line: { thai: string; english: string; paiboon: string; name: string; role: string; audio: string | null };
   done: number;
   correct: number;
   later: number;
   streak: number;
 }) {
   const [roman, setRoman] = useState(false);
+  const voice = useRef<HTMLAudioElement>(null);
   useEffect(() => {
     if (done > 0) playDone();
+    // The character speaks once the celebration chime has finished.
+    const t = setTimeout(() => voice.current?.play().catch(() => {}), done > 0 ? 700 : 0);
+    return () => clearTimeout(t);
   }, [done]);
   const accuracy = done ? Math.round((correct / done) * 100) : null;
   return (
@@ -22,7 +26,16 @@ export function Finish({ line, done, correct, later, streak }: {
       <h1 className="text-2xl font-bold">{done > 0 ? "Done for today" : "Nothing due right now"}</h1>
       <div className="mt-8 rounded-2xl border-2 border-zinc-200 p-5 dark:border-zinc-800">
         <p className="text-sm text-zinc-500">{line.name}, {line.role}</p>
-        <p lang="th" className="mt-2 font-[family-name:var(--font-thai)] text-3xl">{line.thai}</p>
+        <div className="mt-2 flex items-center justify-center gap-3">
+          <p lang="th" className="font-[family-name:var(--font-thai)] text-3xl">{line.thai}</p>
+          {line.audio && (
+            <>
+              <audio ref={voice} preload="auto" src={`/audio/${line.audio}`} />
+              <button onClick={() => voice.current?.play()} aria-label={`Hear ${line.name}`}
+                className="rounded-xl border-2 border-b-4 border-sky-300 px-3 py-1 text-sky-600">▶</button>
+            </>
+          )}
+        </div>
         <p className="mt-1 text-sm text-zinc-500">
           {roman ? line.paiboon : <button onClick={() => setRoman(true)} className="underline">show romanisation</button>}
         </p>

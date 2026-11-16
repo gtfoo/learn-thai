@@ -12,9 +12,11 @@ const notoThai = Noto_Sans_Thai_Looped({ variable: "--font-thai", subsets: ["tha
 export const metadata: Metadata = {
   title: "Learn Thai",
   description: "A personal Thai learning app",
+  // iOS: open from the home screen without the browser bar.
+  appleWebApp: { capable: true, title: "Learn Thai", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#059669" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

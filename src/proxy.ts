@@ -9,8 +9,9 @@ import { authConfigured, currentOwner } from "@/auth";
  * silently drop proxy coverage, so every write also calls requireOwner()
  * itself (src/app/review/actions.ts).
  *
- * Open: the sign-in pages, Auth.js's own endpoints, Next's static assets, and
- * /api/health. The on-box deploy check calls that from localhost; it reveals
+ * Open: the sign-in pages, Auth.js's own endpoints, Next's static assets,
+ * the web manifest and app icons (fetched without the session cookie, so a
+ * redirect would silently break home-screen install), and /api/health. The on-box deploy check calls that from localhost; it reveals
  * only ok, the migration count and the Node version.
  */
 export async function proxy(request: NextRequest) {
@@ -21,5 +22,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!signin|api/auth|api/health|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!signin|api/auth|api/health|_next/static|_next/image|favicon.ico|manifest.webmanifest|icon|apple-icon).*)"],
 };

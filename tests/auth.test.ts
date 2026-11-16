@@ -67,7 +67,7 @@ describe("the proxy", () => {
   test.each(["/", "/words", "/passkeys", "/audio/" + "a".repeat(64) + ".mp3"])("%s is gated", (p) => {
     expect(gated(p)).toBe(true);
   });
-  test.each(["/signin", "/signin/check-email", "/api/auth/callback/resend", "/api/health", "/_next/static/chunks/x.js"])(
+  test.each(["/signin", "/signin/check-email", "/api/auth/callback/resend", "/api/health", "/_next/static/chunks/x.js", "/manifest.webmanifest", "/icon/192", "/icon/512", "/apple-icon"])(
     "%s stays open",
     (p) => {
       expect(gated(p)).toBe(false);

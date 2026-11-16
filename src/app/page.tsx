@@ -87,6 +87,12 @@ async function Dashboard() {
         </Link>
       )}
 
+      <Link href="/speak" className="block rounded-3xl border-2 border-b-4 border-violet-300 p-5 dark:border-violet-800">
+        <p className="text-xs font-bold uppercase tracking-wide text-violet-700 dark:text-violet-400">Speak</p>
+        <p className="mt-1 text-lg font-bold">Say it out loud</p>
+        <p className="text-sm text-zinc-500">Repeat words and sentences, and see your tones</p>
+      </Link>
+
       <nav className="flex justify-between pt-2 text-sm text-zinc-500">
         <Link href="/learn" className="underline">All lessons</Link>
         <Link href="/words" className="underline">Your words</Link>

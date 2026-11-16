@@ -115,6 +115,9 @@ cd pipeline && .venv/bin/python -m pytest -q          # 78 tests, ~20 s
 cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no model
 ```
 
+- `pitch.py` tracks every one-syllable recording with Praat (Parselmouth)
+  into `content/pitch.json`, plus the cross-check fixture. Parselmouth has
+  no aarch64 wheel: `pip install` builds Praat from source (~15 min).
 - `g2p.py` calls `pythainlp/thaig2p-v2.0` **directly, pinned by commit**.
   PyThaiNLP's own `thaig2p_v2` engine is dead on transformers 5, which removed
   the `text2text-generation` pipeline it uses. Unpinned, transformers 5 also
@@ -197,6 +200,17 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   `src/lib/random.ts` has no imports on purpose: an import cycle through
   `lessons.ts` once left `UNITS` uninitialised and three test files silently
   did not run (92 tests reported instead of 119). Watch the count.
+- **Speaking** (`src/lib/speaking.ts`, `/speak`): practice only. It
+  counts the day, never moves FSRS, and never enters the mistake log
+  (whose items are drilled by meaning, the wrong drill for a spoken miss).
+  The page sends the recogniser's alternatives or your raw pitch frames;
+  **every score is computed on the server**. Pitch has one normaliser,
+  `contourFrom` in `src/lib/pitch.ts`, used for Praat's reference frames
+  and your YIN frames alike. The YIN tracker is checked against Praat on
+  real recordings (`tests/fixtures/pitch-crosscheck.json`); after
+  regenerating any word audio, re-run `pipeline/pitch.py`, or that word
+  drops out of the tone drill (a reference is used only while its MP3 is
+  the word's current one).
 - Never test ratings on the live site: every rating is a real review in the
   owner's deck. Drive the production bundle locally against a throwaway
   `DATA_DIR` (POST `/` with `Next-Action: <id>` and a JSON argument array).

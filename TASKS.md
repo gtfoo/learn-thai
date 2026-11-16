@@ -99,6 +99,22 @@ letter or the build plan, and a bare task strands the *why*.
           table), accuracy, mistakes by kind, tone confusions, missed most.
       `from: build plan Phase 4`
 
+- [x] **Phase 5 — speaking** (2026-11-16; owner: "continue next entire phase").
+    - [x] Say it: browser speech recognition (th-TH), best of 5
+          alternatives, a lenient match (spaces, punctuation, the polite
+          particle and digits are not mistakes), scored on the server.
+    - [x] Tones: one-syllable words; Praat references (`pipeline/pitch.py`),
+          YIN on your voice in the browser, one shared normaliser; your curve
+          over the voice's, the closest tone named. YIN agrees with Praat
+          within 3% on real recordings; the recordings' tones separate 51 of
+          79 by shape (chance 16), mid/low/falling overlapping, so the right
+          tone is scored against the word's own recording.
+    - [x] Strictness relaxed / normal / strict, stored; 17 of the last 20
+          passed suggests the next level.
+    - [ ] Owner: try both on the phone. Say it needs Chrome or Safari;
+          the browser vendor's speech service does the listening.
+      `from: build plan Phase 5`
+
 ## Done
 
 - [x] **Phase 0 — repo, Next, Tailwind, SQLite, live hello-world behind a

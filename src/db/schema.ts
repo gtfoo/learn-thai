@@ -204,3 +204,30 @@ export const mistakes = sqliteTable(
   },
   (t) => [index("mistakes_item").on(t.itemType, t.itemKey), index("mistakes_at").on(t.at)],
 );
+
+// Phase 5, speaking. A practice log, not a schedule: speaking never moves a
+// card's FSRS state, and it never enters the mistake log, whose items are
+// practised by meaning and would be the wrong drill for a spoken miss.
+export const speakingAttempts = sqliteTable(
+  "speaking_attempts",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    at: integer("at", { mode: "timestamp_ms" }).notNull(),
+    mode: text("mode", { enum: ["say", "tone"] }).notNull(),
+    itemType: text("item_type", { enum: ["word", "sentence"] }).notNull(),
+    itemKey: text("item_key").notNull(),
+    strictness: text("strictness", { enum: ["relaxed", "normal", "strict"] }).notNull(),
+    target: text("target").notNull(), // the Thai for say; the tone for tone
+    heard: text("heard"), // the best transcript, or the closest tone
+    score: real("score").notNull(), // 0..1
+    distance: real("distance"), // tone only: semitones from the voice's curve
+    passed: integer("passed", { mode: "boolean" }).notNull(),
+  },
+  (t) => [index("speaking_at").on(t.at)],
+);
+
+/** Small owner settings, one row per key (strictness so far). */
+export const settings = sqliteTable("settings", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+});

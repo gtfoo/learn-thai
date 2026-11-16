@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /** The bar that slides up after an answer: right or wrong, the answer, Continue. */
-export function FeedbackBar({ correct, answer, note, onContinue }: { correct: boolean; answer?: React.ReactNode; note?: React.ReactNode; onContinue: () => void }) {
+export function FeedbackBar({ correct, answer, note, extra, onContinue }: { correct: boolean; answer?: React.ReactNode; note?: React.ReactNode; extra?: React.ReactNode; onContinue: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -28,6 +28,7 @@ export function FeedbackBar({ correct, answer, note, onContinue }: { correct: bo
           {!correct && answer && <p className="text-sm text-zinc-700 dark:text-zinc-300">Answer: {answer}</p>}
           {correct && note && <p className="text-sm text-zinc-700 dark:text-zinc-300">{note}</p>}
         </div>
+        {extra}
         <button
           autoFocus
           onClick={onContinue}

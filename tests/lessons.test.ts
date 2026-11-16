@@ -1,6 +1,8 @@
+import fs from "node:fs";
+import path from "node:path";
 import script from "../content/script.json";
 import { describe, expect, test } from "vitest";
-import { findLesson, gradeLesson, lengthPartner, lessonQuestions, unitItems, unitLessons, UNITS, vowelKey, vowelSound } from "@/lib/lessons";
+import { type Answer, findLesson, gradeLesson, lengthPartner, lessonQuestions, unitItems, unitLessons, UNITS, vowelKey, vowelSound } from "@/lib/lessons";
 
 describe("units", () => {
   test("the four consonant units cover all 44 letters exactly once, each in its verified class", () => {
@@ -109,5 +111,42 @@ describe("grading", () => {
   test("an unknown lesson is refused", () => {
     expect(findLesson("u99.l1")).toBeNull();
     expect(() => gradeLesson("u99.l1", 0, [])).toThrow();
+  });
+});
+
+describe("new-letter introductions", () => {
+  test("a lesson opens with one intro per letter, in its order; a check has none", () => {
+    const l = unitLessons("u1")[1];
+    const qs = lessonQuestions(l.id, 0);
+    const intros = qs.filter((q) => q.kind === "intro");
+    expect(intros.map((q) => q.itemKey)).toEqual(l.itemKeys);
+    expect(qs.slice(0, intros.length).every((q) => q.kind === "intro")).toBe(true);
+    expect(lessonQuestions("u1.check", 0).some((q) => q.kind === "intro")).toBe(false);
+  });
+
+  test("intros are never graded: perfect answers to the questions alone pass, and the total excludes them", () => {
+    const qs = lessonQuestions("u1.l1", 0);
+    const answers: Answer[] = qs.flatMap((q): Answer[] =>
+      q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : [],
+    );
+    const r = gradeLesson("u1.l1", 0, answers);
+    expect(r).toMatchObject({ passed: true, missed: [] });
+    expect(r.total).toBe(qs.filter((q) => q.kind !== "intro").length);
+  });
+
+  test("every consonant intro carries the recording of its name, and the file exists", () => {
+    for (const u of ["u1", "u2", "u3", "u4"]) for (const l of unitLessons(u).filter((x) => x.kind === "lesson"))
+      for (const q of lessonQuestions(l.id, 0)) if (q.kind === "intro") {
+        expect(q.audio).toBeTruthy();
+        expect(fs.existsSync(path.join(process.cwd(), "public", "audio", q.audio!))).toBe(true);
+        expect(q.paiboon).toMatch(/\S+ \S+/); // gɔɔ gài: the sound and the keyword
+      }
+  });
+
+  test("the name plays after answering, never as a hint before: not on the 'which letter do you hear' questions", () => {
+    for (const q of lessonQuestions("u1.l1", 0)) if (q.kind === "mc") {
+      if (q.id.endsWith(".hear")) expect(q.afterAudio).toBeUndefined();
+      else expect(q.afterAudio).toBeTruthy();
+    }
   });
 });

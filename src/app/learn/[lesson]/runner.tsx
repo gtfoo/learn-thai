@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { MatchPairs } from "@/components/exercise/match-pairs";
 import { ProgressBar } from "@/components/exercise/progress";
 import { QuestionCard } from "@/components/exercise/question-card";
+import { IntroCard } from "@/components/exercise/intro-card";
 import { playDone } from "@/components/exercise/sound";
 import type { Answer, Question } from "@/lib/lessons";
 import type { SubmitResult } from "@/lib/path";
@@ -79,7 +80,9 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
         <ProgressBar value={i / questions.length} />
       </header>
       <p className="mb-4 w-full max-w-md text-xs text-zinc-500">{title}</p>
-      {q.kind === "mc" ? (
+      {q.kind === "intro" ? (
+        <IntroCard key={q.id} q={q} onContinue={next} />
+      ) : q.kind === "mc" ? (
         <QuestionCard key={q.id} q={q} onAnswer={(chosen) => record({ qid: q.id, chosen })} onContinue={next} />
       ) : (
         <div className="w-full max-w-md">

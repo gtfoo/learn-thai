@@ -18,6 +18,7 @@ export function MultipleChoice({
   onContinue,
   columns = 1,
   explain,
+  extra,
 }: {
   options: Option[];
   correctId: string;
@@ -25,6 +26,7 @@ export function MultipleChoice({
   onContinue: () => void;
   columns?: 1 | 2;
   explain?: string;
+  extra?: React.ReactNode; // shown in the feedback bar, e.g. a replay button
 }) {
   const [chosen, setChosen] = useState<string | null>(null);
 
@@ -76,6 +78,7 @@ export function MultipleChoice({
           correct={chosen === correctId}
           answer={explain ?? options.find((o) => o.id === correctId)?.label}
           note={chosen === correctId ? explain : undefined}
+          extra={extra}
           onContinue={onContinue}
         />
       )}

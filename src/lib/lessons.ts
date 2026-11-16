@@ -139,9 +139,22 @@ export type MCQ = {
   answerId: string;
   explain?: string;
   tones?: boolean; // options are the five tones: drawn with pitch contours
+  afterAudio?: string | null; // played once answered, never before: it could give the answer away
 };
 export type MatchQ = { id: string; kind: "match"; itemKeys: string[]; ask: string; pairs: { id: string; left: string; right: string }[]; order: string[] };
-export type Question = MCQ | MatchQ;
+/** Not a question: a new letter or vowel shown before it is asked about. Never graded. */
+export type IntroQ = {
+  id: string;
+  kind: "intro";
+  itemKey: string;
+  big: string; // the letter, or the vowel form
+  name?: string; // ก ไก่
+  paiboon: string; // gɔɔ gài, or the vowel's sound
+  meaning?: string;
+  facts: string[]; // class, initial and final sound, or vowel length and an example
+  audio: string | null;
+};
+export type Question = MCQ | MatchQ | IntroQ;
 
 const CLASS_OPTS: Opt[] = [{ id: "mid", label: "mid" }, { id: "high", label: "high" }, { id: "low", label: "low" }];
 const soundLabel = (s: string) => (s === "" ? "silent (vowel carrier)" : `${s}-`);
@@ -164,13 +177,14 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
   const qs: MCQ[] = [];
   for (const t of types) {
     const id = `${qid}.${t}`;
+    const afterAudio = AUDIO[c.name] ?? null;
     if (t === "name") {
       const others = pickOthers(pool, c, (x) => x.name_paiboon, 3, rand);
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: "Which name is this letter?",
         prompt: { text: c.letter, lang: "th", big: true },
         options: shuffle([c, ...others], rand).map((x) => ({ id: x.letter, label: `${x.name_paiboon} · ${x.meaning}` })),
-        answerId: c.letter, explain: `${c.name} (${c.name_paiboon}), "${c.meaning}"`,
+        answerId: c.letter, explain: `${c.name} (${c.name_paiboon}), "${c.meaning}"`, afterAudio,
       });
     } else if (t === "hear") {
       const others = pickOthers(pool, c, (x) => x.letter, 3, rand);
@@ -185,7 +199,7 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: "Which class is this letter?",
         prompt: { text: c.letter, lang: "th", big: true }, options: CLASS_OPTS, answerId: c.class,
-        explain: `${c.letter} is a ${c.class}-class consonant`,
+        explain: `${c.letter} (${c.name_paiboon}) is a ${c.class}-class consonant`, afterAudio,
       });
     } else if (t === "sound") {
       const sounds = [...new Set(pool.map((x) => x.initial))];
@@ -194,7 +208,7 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
         id, kind: "mc", itemKey: c.letter, ask: "Which sound does it start a syllable with?",
         prompt: { text: c.letter, lang: "th", big: true },
         options: shuffle([c.initial, ...others], rand).map((s) => ({ id: `s:${s}`, label: soundLabel(s) })),
-        answerId: `s:${c.initial}`, explain: `${c.letter} starts a syllable with ${soundLabel(c.initial)}`,
+        answerId: `s:${c.initial}`, explain: `${c.letter} (${c.name_paiboon}) starts a syllable with ${soundLabel(c.initial)}`, afterAudio,
       });
     } else if (t === "final" && c.finals.length) {
       const finals = ["k", "t", "p", "n", "m", "ng", "y", "w"];
@@ -203,7 +217,7 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
         id, kind: "mc", itemKey: c.letter, ask: "How does it sound at the END of a syllable?",
         prompt: { text: c.letter, lang: "th", big: true },
         options: shuffle([c.finals[0], ...others.slice(0, 3)], rand).map((f) => ({ id: `f:${f}`, label: finalLabel(f) })),
-        answerId: `f:${c.finals[0]}`, explain: `at the end, ${c.letter} sounds ${finalLabel(c.finals[0])}`,
+        answerId: `f:${c.finals[0]}`, explain: `at the end, ${c.letter} (${c.name_paiboon}) sounds ${finalLabel(c.finals[0])}`, afterAudio,
       });
     }
   }
@@ -294,6 +308,29 @@ function toneQuestions(it: Item, qid: string, rand: () => number, hints: boolean
   return [];
 }
 
+function introFor(it: Item, lessonId: string): IntroQ | null {
+  if (it.kind === "consonant") {
+    const c = it.c;
+    const finals = c.finals.length ? `ends a syllable as -${c.finals[0]}` : "never ends a syllable";
+    return {
+      id: `${lessonId}.${it.key}.intro`, kind: "intro", itemKey: it.key, big: c.letter, name: c.name,
+      paiboon: c.name_paiboon, meaning: c.meaning,
+      facts: [`${c.class} class`, c.initial ? `starts a syllable as ${c.initial}-` : "a silent vowel carrier at the start", finals],
+      audio: AUDIO[c.name] ?? null,
+    };
+  }
+  if (it.kind === "vowel") {
+    const v = it.v;
+    const ex = v.examples[0];
+    return {
+      id: `${lessonId}.${it.key}.intro`, kind: "intro", itemKey: it.key, big: v.forms[0], paiboon: vowelSound(v),
+      facts: [`${v.length} vowel`, ...(v.forms.length > 1 ? [`also written ${v.forms.slice(1).join(", ")}`] : []), ...(ex ? [`as in ${ex.thai} (${ex.paiboon})`] : [])],
+      audio: ex ? (AUDIO[ex.thai] ?? null) : null,
+    };
+  }
+  return null;
+}
+
 /** The questions of one lesson attempt. Pure: same (lesson, attempt) → same questions. */
 export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const lesson = findLesson(lessonId);
@@ -347,12 +384,14 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
       order: shuffle(cs.map((c) => c.letter), rand),
     });
   }
+  // New letters are introduced first, with their recording, then asked about.
+  const intros = items.map((i) => introFor(i, lessonId)).filter((x): x is IntroQ => x !== null);
   // Interleave so the same letter does not come twice in a row, then a "hear it" round to finish.
   const mcs = shuffle(qs.filter((q) => q.kind === "mc"), rand);
   const match = qs.filter((q) => q.kind === "match");
   const hear = items.filter((i) => i.kind === "consonant").slice(0, 2)
     .flatMap((i) => consonantQuestions((i as { c: Consonant }).c, `${lessonId}.${i.key}`, rand, ["hear"]));
-  return [...mcs, ...match, ...hear];
+  return [...intros, ...mcs, ...match, ...hear];
 }
 
 export type Answer = { qid: string; chosen?: string; wrongKeys?: string[] };
@@ -366,12 +405,13 @@ export function gradeLesson(lessonId: string, attempt: number, answers: Answer[]
   const byId = new Map(answers.map((a) => [a.qid, a]));
   let right = 0;
   const missed = new Set<string>();
-  for (const q of qs) {
+  const graded = qs.filter((q) => q.kind !== "intro");
+  for (const q of graded) {
     const a = byId.get(q.id);
     if (q.kind === "mc") {
       if (a?.chosen === q.answerId) right++;
       else missed.add(q.itemKey);
-    } else {
+    } else if (q.kind === "match") {
       // Only keys that belong to this question count; anything else is ignored.
       const wrong = (a?.wrongKeys ?? []).filter((k) => q.itemKeys.includes(k));
       if (a && wrong.length === 0) right++;
@@ -381,7 +421,7 @@ export function gradeLesson(lessonId: string, attempt: number, answers: Answer[]
   }
   const lesson = findLesson(lessonId)!;
   const threshold = lesson.kind === "check" ? 5 / 6 : PASS;
-  return { total: qs.length, right, passed: right / qs.length >= threshold - 1e-9, missed: [...missed] };
+  return { total: graded.length, right, passed: right / graded.length >= threshold - 1e-9, missed: [...missed] };
 }
 
 function hash(s: string): number {

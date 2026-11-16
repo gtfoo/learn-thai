@@ -79,9 +79,26 @@ letter or the build plan, and a bare task strands the *why*.
           Waiting on: the owner's skim, ideally with a Thai speaker, since
           the validator cannot judge naturalness.
     - [x] 3. `sentences` table + `importSentences()`: same contract as words; a sentence with an unknown word is skipped. **Done 2026-11-15.**
-    - [x] 4. Exercises: translate and word tiles, chosen and graded on the server. Listening waits for sentence audio (voices not chosen). **Done 2026-11-15.**
+    - [x] 4. Exercises: translate, word tiles and (since 2026-11-16) listening, chosen and graded on the server. **Done 2026-11-15.**
     - [x] 5. Mixed session: due (words, letters, sentences), then 10 new words, then 5 unlocked sentences, caps per kind at SGT midnight. **Done 2026-11-15.**
       `from: build plan Phase 2; owner flagged that the plan says to use Phase 1 for a week first`
+- [x] **Phase 4 — personalisation** (done 2026-11-16; owner: "the next
+      entire phase, dont do steps").
+    - [x] PWA install: manifest, 192/512 and Apple icons (looped ก), theme
+          colour; all open in the proxy. Live 2026-11-16.
+    - [x] Voices: one per speaker (owner's four IDs, matched to each
+          character by gender and age); 48 sentence and line recordings;
+          listening exercise turns on.
+    - [x] Mistake log (`mistakes` table): every wrong answer in review,
+          lesson and practice, classified from the question (tones, vowels
+          incl. vowel length, consonants, words, sentences incl. word order).
+    - [x] Weighting: due cards with open mistakes come first; `/practice`
+          draws 8 items in proportion to their open mistakes, never moves
+          FSRS, and clears an item when answered right.
+    - [x] `/stats`: words known/learning, 14-day reviews per day (chart +
+          table), accuracy, mistakes by kind, tone confusions, missed most.
+      `from: build plan Phase 4`
+
 ## Done
 
 - [x] **Phase 0 — repo, Next, Tailwind, SQLite, live hello-world behind a

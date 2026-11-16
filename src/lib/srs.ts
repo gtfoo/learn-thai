@@ -1,8 +1,9 @@
 import { and, asc, eq, gte, inArray, lte, ne, sql } from "drizzle-orm";
 import { fsrs, generatorParameters, type Card, type Grade, Rating, State } from "ts-fsrs";
-import { cards, letters, reviews, sentences, words } from "@/db/schema";
+import { cards, letters, mistakes, reviews, sentences, words } from "@/db/schema";
 import { db } from "@/lib/db";
 import { recordActivity } from "@/lib/streak";
+import { recordMistake, type Classified } from "@/lib/mistakes";
 
 // The daily session, per the build plan: cards that are due come first
 // (oldest first), then up to NEW_PER_DAY new ones. "Day" is the learner's
@@ -144,7 +145,14 @@ export function session(now: Date = new Date()): Session {
     ...dueRows.map((r) => ({ kind: "word" as const, card: r.cards, word: r.words })),
     ...letterRows.map((r) => ({ kind: "letter" as const, card: r.cards, letter: r.letters })),
     ...sentenceDue.map((r) => ({ kind: "sentence" as const, card: r.cards, sentence: r.sentences })),
-  ].sort((a, b) => a.card.due.getTime() - b.card.due.getTime() || a.card.id - b.card.id);
+  ];
+  // Weak spots first (build plan, Phase 4): among cards that are due anyway,
+  // the ones with an open mistake come before the rest; then oldest due.
+  const open = new Set(
+    d.select({ t: mistakes.itemType, k: mistakes.itemKey }).from(mistakes).where(eq(mistakes.cleared, false)).all().map((m) => `${m.t}\u0000${m.k}`),
+  );
+  const keyOf = (q: QueueItem) => `${q.kind}\u0000${q.kind === "word" ? q.word.thai : q.kind === "letter" ? q.letter.key : q.sentence.thai}`;
+  due.sort((a, b) => Number(open.has(keyOf(b))) - Number(open.has(keyOf(a))) || a.card.due.getTime() - b.card.due.getTime() || a.card.id - b.card.id);
   // Order, per the plan: due first, then new words, then new sentences, so a
   // sentence's words are started before the sentence that uses them.
   const newSentences = unlockedNewSentences(Math.max(0, NEW_SENTENCES_PER_DAY - newStartedToday(now, "sentence")));
@@ -194,6 +202,7 @@ export function grade(
   responseMs: number | null,
   now: Date = new Date(),
   answer: string | null = null,
+  mistake?: Classified & { itemKey: string; expected: string },
 ): GradeResult {
   if (![Rating.Again, Rating.Hard, Rating.Good, Rating.Easy].includes(rating)) throw new Error(`bad rating ${rating}`);
   return db().transaction((tx) => {
@@ -250,6 +259,10 @@ export function grade(
           : "learning";
     if (status !== word.status) tx.update(words).set({ status }).where(inArray(words.id, [word.id])).run();
     recordActivity(tx, now, "review");
+    // The mistake log, in the same transaction as the review it explains.
+    if (mistake && rating === Rating.Again) {
+      recordMistake(tx, { at: now, source: "review", itemType: row.itemType, given: answer, ...mistake });
+    }
     return { status, due: card.due, state: card.state };
   });
 }

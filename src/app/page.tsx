@@ -5,6 +5,7 @@ import { UNITS } from "@/lib/lessons";
 import { pathState } from "@/lib/path";
 import { session } from "@/lib/srs";
 import { REST_DAYS_PER_WEEK, streakNow, WEEKLY_GOAL } from "@/lib/streak";
+import { weakSpots } from "@/lib/practice";
 
 const DOW = ["M", "T", "W", "T", "F", "S", "S"];
 
@@ -26,6 +27,8 @@ async function Dashboard() {
   const s = session(now);
   const remaining = s.due + s.newLeft + s.newSentencesLeft;
   const units = pathState();
+  const weak = weakSpots(now);
+  const topCategory = Object.entries(weak.byCategory).sort((a, b) => b[1] - a[1])[0];
 
   // The next thing on the path: the first open unit not yet done, and in it
   // its first open lesson not yet passed (the check first, if never tried).
@@ -76,9 +79,18 @@ async function Dashboard() {
         </Link>
       )}
 
+      {weak.items.length > 0 && (
+        <Link href="/practice" className="block rounded-3xl border-2 border-b-4 border-amber-300 p-5 dark:border-amber-800">
+          <p className="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">Weak-spot practice</p>
+          <p className="mt-1 text-lg font-bold">Most mistakes: {topCategory[0]}</p>
+          <p className="text-sm text-zinc-500">{weak.items.length} item{weak.items.length === 1 ? "" : "s"} to practise · doesn&apos;t change your review schedule</p>
+        </Link>
+      )}
+
       <nav className="flex justify-between pt-2 text-sm text-zinc-500">
         <Link href="/learn" className="underline">All lessons</Link>
         <Link href="/words" className="underline">Your words</Link>
+        <Link href="/stats" className="underline">Stats</Link>
         <Link href="/passkeys" className="underline">Passkeys</Link>
       </nav>
     </div>

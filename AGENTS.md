@@ -182,13 +182,21 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   first, then new words, then new sentences. New-card caps are **per kind**:
   the first version counted every kind's first review, so letters missed in
   a lesson ate the day's new words. The server picks the exercise (translate
-  for a new card, then translate and tiles alternate) and refuses an answer
-  to any other.
+  for a new card, then tiles, listening and translate take turns; listening
+  needs the sentence's recording) and refuses an answer to any other.
 - **The streak** (`src/lib/streak.ts`): a learner day (Asia/Singapore)
   counts when any review or lesson was done, recorded by `recordActivity`
   **inside the same transaction** as the write it counts. Up to 2 missed days
   a week (Mon-Sun) are covered automatically and do not add to the count.
   Never show a warning or "about to lose" message; the build plan forbids it.
+- **The mistake log** (`src/lib/mistakes.ts`): a wrong answer is
+  classified from the *question* asked, never from the answer text, and
+  written in the same transaction as the review or lesson it belongs to.
+  Practice (`src/lib/practice.ts`) reads open mistakes of the last 30 days,
+  never touches FSRS, and clears an item's mistakes when answered right.
+  `src/lib/random.ts` has no imports on purpose: an import cycle through
+  `lessons.ts` once left `UNITS` uninitialised and three test files silently
+  did not run (92 tests reported instead of 119). Watch the count.
 - Never test ratings on the live site: every rating is a real review in the
   owner's deck. Drive the production bundle locally against a throwaway
   `DATA_DIR` (POST `/` with `Next-Action: <id>` and a JSON argument array).
@@ -238,9 +246,9 @@ restarts. A failed health check rolls back to the previous release.
 
 ## Known traps ahead
 
-- **PWA install (Phase 4):** the proxy gates everything signed out, so the
-  web manifest and icons must be added to `src/proxy.ts`'s open list, or
-  install fails for a signed-out fetch.
+- **PWA install:** the proxy gates everything signed out, so the web
+  manifest and icons are on `src/proxy.ts`'s open list. A new icon route
+  must be added there, or install fails for a signed-out fetch.
 - **ElevenLabs credits are the only real spend.** Count characters before a
   batch and refuse past the monthly cap (plan: start at 18,000). Cache audio
   by hash of text + voice + model, so nothing is generated twice.

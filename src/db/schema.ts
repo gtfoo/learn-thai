@@ -182,3 +182,25 @@ export const sentences = sqliteTable("sentences", {
   createdAt: createdAt(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),
 });
+
+// ---------------------------------------------------------------- mistakes
+// The build plan's mistake log (Phase 4): one row per wrong answer, in a
+// review or a lesson, classified by what kind of mistake it was. Written in
+// the same transaction as the answer. `cleared` is set when the item is
+// later answered right in weak-spot practice, so practice moves on.
+export const mistakes = sqliteTable(
+  "mistakes",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    at: integer("at", { mode: "timestamp_ms" }).notNull(),
+    source: text("source", { enum: ["review", "lesson", "practice"] }).notNull(),
+    itemType: text("item_type", { enum: ["word", "letter", "sentence"] }).notNull(),
+    itemKey: text("item_key").notNull(), // word or sentence thai, or a letter key
+    category: text("category").notNull(), // tones | vowels | consonants | words | sentences
+    kind: text("kind").notNull(), // e.g. "vowel length", "tone rule", "word order"
+    expected: text("expected"),
+    given: text("given"),
+    cleared: integer("cleared", { mode: "boolean" }).notNull().default(false),
+  },
+  (t) => [index("mistakes_item").on(t.itemType, t.itemKey), index("mistakes_at").on(t.at)],
+);

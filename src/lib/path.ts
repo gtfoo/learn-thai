@@ -7,6 +7,7 @@ import {
 } from "@/lib/lessons";
 import { grade } from "@/lib/srs";
 import { recordActivity } from "@/lib/streak";
+import { classifyQuestion, recordMistake } from "@/lib/mistakes";
 
 /** Upsert every verified letter and vowel form. Content only: never cards or progress. */
 export function importLetters(): number {
@@ -83,6 +84,10 @@ export function submitLesson(lessonId: string, attempt: number, answers: Answer[
     };
     tx.insert(lessonProgress).values({ lessonId, ...row }).onConflictDoUpdate({ target: lessonProgress.lessonId, set: row }).run();
     recordActivity(tx, now, "lesson");
+    for (const w of g.wrong) {
+      const c = w.q.kind === "mc" ? classifyQuestion(w.q, w.chosen) : { category: "consonants" as const, kind: "letter meaning" };
+      recordMistake(tx, { at: now, source: "lesson", itemType: "letter", itemKey: w.itemKey, expected: w.q.kind === "mc" ? w.q.answerId : null, given: w.chosen ?? null, ...c });
+    }
     let newCards = 0;
     for (const key of g.missed) {
       const letter = tx.select().from(letters).where(eq(letters.key, key)).get();
@@ -107,6 +112,7 @@ export function gradeLetterAnswer(cardId: number, chosen: string, responseMs: nu
   const q = letterReviewQuestion(row.letters.key, cardId * 7919 + row.cards.reps);
   if (!q) throw new Error(`letter ${row.letters.key} has no question`);
   const correct = chosen === q.answerId;
-  const r = grade(cardId, correct ? Rating.Good : Rating.Again, responseMs, now, correct ? null : chosen.slice(0, 200));
+  const r = grade(cardId, correct ? Rating.Good : Rating.Again, responseMs, now, correct ? null : chosen.slice(0, 200),
+    { ...classifyQuestion(q, chosen), itemKey: row.letters.key, expected: q.answerId });
   return { ...r, correct, expected: q.answerId };
 }

@@ -4,6 +4,7 @@ import { cards, sentences, words } from "@/db/schema";
 import { db } from "@/lib/db";
 import { seeded, shuffle } from "@/lib/exercise";
 import { grade, type GradeResult } from "@/lib/srs";
+import { classifySentence } from "@/lib/mistakes";
 
 // Phase 2's exercises (build plan, step 4; approved plan 2026-11-12).
 // Computed at review time from the sentence and the deck, never stored, so
@@ -82,7 +83,10 @@ export function gradeSentenceAnswer(cardId: number, type: ExerciseType, answer: 
   if (exerciseFor(row.cards, Boolean(row.sentences.audioFile)) !== type) throw new Error("wrong exercise for this card");
   const correct = isRight(row.sentences, type, answer);
   const given = Array.isArray(answer) ? answer.join(" ") : answer;
-  const r = grade(cardId, correct ? Rating.Good : Rating.Again, responseMs, now, correct ? null : given.slice(0, 200));
+  const r = grade(cardId, correct ? Rating.Good : Rating.Again, responseMs, now, correct ? null : given.slice(0, 200), {
+    ...classifySentence(type, row.sentences.tokens, answer), itemKey: row.sentences.thai,
+    expected: type === "tiles" ? row.sentences.thai : row.sentences.english,
+  });
   return { ...r, correct, expected: type === "tiles" ? row.sentences.thai : row.sentences.english };
 }
 

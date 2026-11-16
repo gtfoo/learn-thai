@@ -1,6 +1,6 @@
 import script from "../../content/script.json";
 import audioManifest from "../../content/audio-manifest.json";
-import { seeded, shuffle } from "@/lib/exercise";
+import { seeded, shuffle } from "@/lib/random";
 
 // The script refresher's lesson path (owner's plan, 2026-11-13). Every fact
 // comes from content/script.json, which pipeline/script.py verified against
@@ -408,23 +408,29 @@ export function gradeLesson(lessonId: string, attempt: number, answers: Answer[]
   const byId = new Map(answers.map((a) => [a.qid, a]));
   let right = 0;
   const missed = new Set<string>();
+  // Each wrong answer, with the question it answered: the mistake log reads its kind from the question.
+  const wrong_: { q: MCQ | MatchQ; itemKey: string; chosen?: string }[] = [];
   const graded = qs.filter((q) => q.kind !== "intro");
   for (const q of graded) {
     const a = byId.get(q.id);
     if (q.kind === "mc") {
       if (a?.chosen === q.answerId) right++;
-      else missed.add(q.itemKey);
+      else {
+        missed.add(q.itemKey);
+        wrong_.push({ q, itemKey: q.itemKey, chosen: a?.chosen });
+      }
     } else if (q.kind === "match") {
       // Only keys that belong to this question count; anything else is ignored.
-      const wrong = (a?.wrongKeys ?? []).filter((k) => q.itemKeys.includes(k));
-      if (a && wrong.length === 0) right++;
-      wrong.forEach((k) => missed.add(k));
+      const wrongKeys = (a?.wrongKeys ?? []).filter((k) => q.itemKeys.includes(k));
+      if (a && wrongKeys.length === 0) right++;
+      wrongKeys.forEach((k) => missed.add(k));
       if (!a) q.itemKeys.forEach((k) => missed.add(k));
+      for (const k of a ? wrongKeys : q.itemKeys) wrong_.push({ q, itemKey: k });
     }
   }
   const lesson = findLesson(lessonId)!;
   const threshold = lesson.kind === "check" ? 5 / 6 : PASS;
-  return { total: graded.length, right, passed: right / graded.length >= threshold - 1e-9, missed: [...missed] };
+  return { total: graded.length, right, passed: right / graded.length >= threshold - 1e-9, missed: [...missed], wrong: wrong_ };
 }
 
 function hash(s: string): number {

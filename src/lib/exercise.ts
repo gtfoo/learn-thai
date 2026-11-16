@@ -4,26 +4,8 @@ import { cards, words } from "@/db/schema";
 import { db } from "@/lib/db";
 import { grade, type GradeResult } from "@/lib/srs";
 
-/** A small seeded PRNG, so the same card shows the same options across a refresh. */
-export function seeded(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-export function shuffle<T>(xs: T[], rand: () => number): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+export { seeded, shuffle } from "@/lib/random";
+import { shuffle, seeded } from "@/lib/random";
 
 const norm = (s: string) => s.trim().toLowerCase();
 
@@ -65,6 +47,7 @@ export function gradeWordAnswer(cardId: number, chosen: string, responseMs: numb
   const row = db().select().from(cards).innerJoin(words, eq(words.id, cards.itemId)).where(eq(cards.id, cardId)).get();
   if (!row || row.cards.itemType !== "word") throw new Error(`no word card ${cardId}`);
   const correct = norm(chosen) === norm(row.words.english);
-  const result = grade(cardId, correct ? Rating.Good : Rating.Again, responseMs, now, correct ? null : chosen.slice(0, 200));
+  const result = grade(cardId, correct ? Rating.Good : Rating.Again, responseMs, now, correct ? null : chosen.slice(0, 200),
+    { category: "words", kind: "word meaning", itemKey: row.words.thai, expected: row.words.english });
   return { ...result, correct, expected: row.words.english };
 }

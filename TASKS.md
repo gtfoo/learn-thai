@@ -87,7 +87,7 @@ letter or the build plan, and a bare task strands the *why*.
     - [x] PWA install: manifest, 192/512 and Apple icons (looped ก), theme
           colour; all open in the proxy. Live 2026-11-16.
     - [x] Voices: one per speaker (owner's four IDs, matched to each
-          character by gender and age); 48 sentence and line recordings;
+          character by gender and age; owner kept that mapping 2026-11-16); 48 sentence and line recordings;
           listening exercise turns on.
     - [x] Mistake log (`mistakes` table): every wrong answer in review,
           lesson and practice, classified from the question (tones, vowels

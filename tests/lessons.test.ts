@@ -143,10 +143,25 @@ describe("new-letter introductions", () => {
       }
   });
 
-  test("the name plays after answering, never as a hint before: not on the 'which letter do you hear' questions", () => {
-    for (const q of lessonQuestions("u1.l1", 0)) if (q.kind === "mc") {
-      if (q.id.endsWith(".hear")) expect(q.afterAudio).toBeUndefined();
-      else expect(q.afterAudio).toBeTruthy();
+  test("beginner audio: listen before answering, but never hear the answer itself", () => {
+    // Owner, 2026-11-16: "treat me like a beginner, so i want to listen before i answer".
+    const exists = (f: string) => fs.existsSync(path.join(process.cwd(), "public", "audio", f));
+    let name = 0, hear = 0, other = 0;
+    for (const u of ["u1", "u2", "u3", "u4"]) for (const l of unitLessons(u)) for (const q of lessonQuestions(l.id, 0)) {
+      if (q.kind !== "mc") continue;
+      if (q.id.endsWith(".name")) {
+        name++;
+        expect(q.prompt.audio).toBeFalsy(); // the letter's own name would be the answer
+        for (const o of q.options) expect(o.audio && exists(o.audio)).toBeTruthy();
+      } else if (q.id.endsWith(".hear")) {
+        hear++;
+        expect(q.prompt.audio).toBeTruthy();
+        for (const o of q.options) expect(o.audio).toBeFalsy(); // or it is sound-matching, not reading
+      } else {
+        other++;
+        expect(q.prompt.audio && exists(q.prompt.audio)).toBeTruthy();
+      }
     }
+    expect(name > 0 && hear > 0 && other > 0).toBe(true); // all three kinds were actually seen
   });
 });

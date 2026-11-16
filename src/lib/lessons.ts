@@ -128,7 +128,7 @@ export function findLesson(id: string): LessonDef | null {
 }
 
 // ------------------------------------------------------------------ questions
-export type Opt = { id: string; label: string; lang?: "th" };
+export type Opt = { id: string; label: string; lang?: "th"; audio?: string | null };
 export type MCQ = {
   id: string;
   kind: "mc";
@@ -183,7 +183,10 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: "Which name is this letter?",
         prompt: { text: c.letter, lang: "th", big: true },
-        options: shuffle([c, ...others], rand).map((x) => ({ id: x.letter, label: `${x.name_paiboon} · ${x.meaning}` })),
+        // Each option can be heard before answering (owner, 2026-11-16: "treat me like a
+        // beginner"). Hearing all four names does not give the answer: the learner still
+        // has to match one of them to the shape of the letter.
+        options: shuffle([c, ...others], rand).map((x) => ({ id: x.letter, label: `${x.name_paiboon} · ${x.meaning}`, audio: AUDIO[x.name] ?? null })),
         answerId: c.letter, explain: `${c.name} (${c.name_paiboon}), "${c.meaning}"`, afterAudio,
       });
     } else if (t === "hear") {
@@ -198,7 +201,7 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
     } else if (t === "class") {
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: "Which class is this letter?",
-        prompt: { text: c.letter, lang: "th", big: true }, options: CLASS_OPTS, answerId: c.class,
+        prompt: { text: c.letter, lang: "th", big: true, audio: afterAudio }, options: CLASS_OPTS, answerId: c.class,
         explain: `${c.letter} (${c.name_paiboon}) is a ${c.class}-class consonant`, afterAudio,
       });
     } else if (t === "sound") {
@@ -206,7 +209,7 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
       const others = pickOthers(sounds, c.initial, (s) => s, 3, rand);
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: "Which sound does it start a syllable with?",
-        prompt: { text: c.letter, lang: "th", big: true },
+        prompt: { text: c.letter, lang: "th", big: true, audio: afterAudio },
         options: shuffle([c.initial, ...others], rand).map((s) => ({ id: `s:${s}`, label: soundLabel(s) })),
         answerId: `s:${c.initial}`, explain: `${c.letter} (${c.name_paiboon}) starts a syllable with ${soundLabel(c.initial)}`, afterAudio,
       });
@@ -215,7 +218,7 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
       const others = pickOthers(finals, c.finals[0], (s) => s, 3, rand).filter((f) => !c.finals.includes(f));
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: "How does it sound at the END of a syllable?",
-        prompt: { text: c.letter, lang: "th", big: true },
+        prompt: { text: c.letter, lang: "th", big: true, audio: afterAudio },
         options: shuffle([c.finals[0], ...others.slice(0, 3)], rand).map((f) => ({ id: `f:${f}`, label: finalLabel(f) })),
         answerId: `f:${c.finals[0]}`, explain: `at the end, ${c.letter} (${c.name_paiboon}) sounds ${finalLabel(c.finals[0])}`, afterAudio,
       });

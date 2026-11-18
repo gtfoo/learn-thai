@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Noto_Sans_Thai_Looped } from "next/font/google";
+import { Geist, Sarabun } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -7,7 +7,12 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 // LOOPED, deliberately: loopless faces (Noto Sans Thai, most UI fonts) drop the
 // head loops that tell ถ from ภ and ข from ช, which is what a learner most
 // needs to see. Owner's call, 2026-11-11. Do not swap in a loopless face.
-const notoThai = Noto_Sans_Thai_Looped({ variable: "--font-thai", subsets: ["thai"] });
+// Sarabun since 2026-11-18 (owner): looped with thin, even strokes you can
+// follow, and the standard face of Thai school and government documents.
+// Shipped by next/font, never a local-font stack: a phone has no Leelawadee,
+// and falls through to a loopless face. Learning text is regular weight
+// (globals.css); 600 is loaded only so Thai inside bold UI text is not faked.
+const thai = Sarabun({ variable: "--font-thai", subsets: ["thai", "latin"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {
   title: "Learn Thai",
@@ -20,7 +25,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${notoThai.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${thai.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

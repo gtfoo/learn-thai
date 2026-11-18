@@ -28,3 +28,9 @@ body {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
+
+/* Thai being learned is always regular weight: bold fills in the head loops a
+   learner follows when writing (owner, 2026-11-18). */
+[lang="th"] {
+  font-weight: 400;
+}

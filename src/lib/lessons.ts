@@ -1,5 +1,6 @@
 import script from "../../content/script.json";
 import audioManifest from "../../content/audio-manifest.json";
+import mnemonics from "../../content/mnemonics.json";
 import { seeded, shuffle } from "@/lib/random";
 
 // The script refresher's lesson path (owner's plan, 2026-11-13). Every fact
@@ -154,7 +155,21 @@ export type IntroQ = {
   facts: string[]; // class, initial and final sound, or vowel length and an example
   audio: string | null;
 };
-export type Question = MCQ | MatchQ | IntroQ;
+/**
+ * Not a question: an idea explained before it is drilled (consonant class so
+ * far). Never graded. Every Thai example in it comes from content/script.json
+ * (the verified tone chart) or content/mnemonics.json (pipeline/mnemonics.py).
+ */
+export type ConceptCell = { tone: string; thai: string; paiboon: string; audio: string | null };
+export type ConceptQ = {
+  id: string;
+  kind: "concept";
+  itemKey: string;
+  rows: { label: string; cells: Record<"mid" | "high" | "low", ConceptCell> }[];
+  letters: { mid: string[]; high: string[]; low: number };
+  rhymes: { cls: "mid" | "high"; words: { thai: string; paiboon: string }[]; english: string; rest: { letter: string; sound: string; obsolete: boolean }[] }[];
+};
+export type Question = MCQ | MatchQ | IntroQ | ConceptQ;
 
 const CLASS_OPTS: Opt[] = [{ id: "mid", label: "mid" }, { id: "high", label: "high" }, { id: "low", label: "low" }];
 const soundLabel = (s: string) => (s === "" ? "silent (vowel carrier)" : `${s}-`);
@@ -202,7 +217,7 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: "Which class is this letter?",
         prompt: { text: c.letter, lang: "th", big: true, audio: afterAudio }, options: CLASS_OPTS, answerId: c.class,
-        explain: `${c.letter} (${c.name_paiboon}) is a ${c.class}-class consonant`, afterAudio,
+        explain: classReason(c), afterAudio,
       });
     } else if (t === "sound") {
       const sounds = [...new Set(pool.map((x) => x.initial))];
@@ -334,6 +349,62 @@ function introFor(it: Item, lessonId: string): IntroQ | null {
   return null;
 }
 
+// ------------------------------------------------------------- consonant class
+const CLASSES = ["mid", "high", "low"] as const;
+
+/** A letter's name syllable (กอ, ขอ…) from the verified tone chart. */
+const nameSyllable = (c: Consonant) => EXAMPLES.find((e) => e.source === "letter sound" && e.thai === `${c.letter}\u0e2d`);
+
+/**
+ * Why the class matters, for this letter: its own name syllable, with no
+ * mark, takes the class's tone; and where a letter of another class makes the
+ * same sound, the same syllable on it takes a different tone.
+ */
+export function classReason(c: Consonant): string {
+  const own = nameSyllable(c);
+  const base = `${c.letter} is ${c.class} class`;
+  if (!own) return base;
+  const line = `${base}, so ${own.thai} is ${own.paiboon}, ${own.actual} tone.`;
+  const twin = CONSONANTS.find((x) => !x.obsolete && x.class !== c.class && x.initial === c.initial && c.initial !== "" && nameSyllable(x)?.actual !== own.actual);
+  const t = twin && nameSyllable(twin);
+  return t ? `${line} Same sound, ${twin.class} class: ${t.thai} ${t.paiboon}, ${t.actual}.` : line;
+}
+
+const RHYMES = mnemonics as unknown as Record<"mid" | "high", { words: { thai: string; paiboon: string }[]; english: string; rest: string[] }>;
+
+/** The consonant-class card: the same tone mark, a different tone on each class. */
+export function classConcept(lessonId: string): ConceptQ {
+  const pick = (mark: string | null, cls: string): ConceptCell => {
+    // The letters' own name syllables and keywords first (กอ ขอ คอ, ไก่ ไข่):
+    // the class shows in the letter you see. A seed word like ใหญ่ is high
+    // class only through a silent leading ห, which would mislead on this card.
+    const rank = (src: string) => ["letter sound", "letter keyword"].indexOf(src) + 1 || 9;
+    const pool = EXAMPLES.filter((e) => e.mark === mark && e.kind === "live" && e.class === cls)
+      .filter((e) => !/^[เแโใไ]?ห[งญนมยรลว]|^อย/.test(e.thai))
+      .sort((a, b) => rank(a.source) - rank(b.source) || Number(Boolean(AUDIO[b.thai])) - Number(Boolean(AUDIO[a.thai])));
+    const e = pool[0];
+    if (!e) throw new Error(`no verified example for ${cls} ${mark ?? "no mark"}`);
+    return { tone: e.actual, thai: e.thai, paiboon: e.paiboon, audio: AUDIO[e.thai] ?? null };
+  };
+  const cells = (mark: string | null) => Object.fromEntries(CLASSES.map((k) => [k, pick(mark, k)])) as Record<"mid" | "high" | "low", ConceptCell>;
+  return {
+    id: `${lessonId}.concept.class`, kind: "concept", itemKey: "concept:class",
+    rows: [{ label: "no mark", cells: cells(null) }, { label: `with \u0e48 (${markName("\u0e48")})`, cells: cells("\u0e48") }],
+    letters: {
+      mid: CONSONANTS.filter((x) => x.class === "mid").map((x) => x.letter),
+      high: CONSONANTS.filter((x) => x.class === "high").map((x) => x.letter),
+      low: CONSONANTS.filter((x) => x.class === "low").length,
+    },
+    rhymes: (["mid", "high"] as const).map((cls) => ({
+      cls, words: RHYMES[cls].words, english: RHYMES[cls].english,
+      rest: RHYMES[cls].rest.map((l) => {
+        const c = CONSONANTS.find((x) => x.letter === l)!;
+        return { letter: l, sound: c.initial, obsolete: Boolean(c.obsolete) };
+      }),
+    })),
+  };
+}
+
 /** The questions of one lesson attempt. Pure: same (lesson, attempt) → same questions. */
 export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const lesson = findLesson(lessonId);
@@ -362,7 +433,12 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
     return shuffle(qs, rand);
   }
 
+  // Consonant units open with the class card, in the test-out and in lesson
+  // 1: a learner may start at either, and both ask which class a letter is.
+  const concept: ConceptQ[] = items.every((i) => i.kind === "consonant") && (lesson.kind === "check" || lesson.index === 1) ? [classConcept(lessonId)] : [];
+
   if (lesson.kind === "check") {
+    qs.push(...concept);
     // Six across the whole unit, to see whether it can be skipped.
     for (const it of shuffle(items, rand).slice(0, 6)) {
       if (it.kind === "vowel") qs.push(vowelQuestion(it.v, `${lessonId}.${it.key}`, rand));
@@ -394,7 +470,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const match = qs.filter((q) => q.kind === "match");
   const hear = items.filter((i) => i.kind === "consonant").slice(0, 2)
     .flatMap((i) => consonantQuestions((i as { c: Consonant }).c, `${lessonId}.${i.key}`, rand, ["hear"]));
-  return [...intros, ...mcs, ...match, ...hear];
+  return [...concept, ...intros, ...mcs, ...match, ...hear];
 }
 
 export type Answer = { qid: string; chosen?: string; wrongKeys?: string[] };
@@ -410,7 +486,7 @@ export function gradeLesson(lessonId: string, attempt: number, answers: Answer[]
   const missed = new Set<string>();
   // Each wrong answer, with the question it answered: the mistake log reads its kind from the question.
   const wrong_: { q: MCQ | MatchQ; itemKey: string; chosen?: string }[] = [];
-  const graded = qs.filter((q) => q.kind !== "intro");
+  const graded = qs.filter((q): q is MCQ | MatchQ => q.kind === "mc" || q.kind === "match");
   for (const q of graded) {
     const a = byId.get(q.id);
     if (q.kind === "mc") {

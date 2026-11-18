@@ -1,0 +1,97 @@
+{
+ "_about": "Class rhymes, checked by pipeline/mnemonics.py: real words (Wiktionary Paiboon, CC BY-SA 4.0) whose first consonants are letters of the class (content/script.json).",
+ "mid": {
+  "words": [
+   {
+    "thai": "ไก่",
+    "paiboon": "gài"
+   },
+   {
+    "thai": "จิก",
+    "paiboon": "jìk"
+   },
+   {
+    "thai": "เด็ก",
+    "paiboon": "dèk"
+   },
+   {
+    "thai": "ตาย",
+    "paiboon": "dtaai"
+   },
+   {
+    "thai": "บน",
+    "paiboon": "bon"
+   },
+   {
+    "thai": "ปาก",
+    "paiboon": "bpàak"
+   },
+   {
+    "thai": "โอ่ง",
+    "paiboon": "òong"
+   }
+  ],
+  "covers": [
+   "ก",
+   "จ",
+   "ด",
+   "ต",
+   "บ",
+   "ป",
+   "อ"
+  ],
+  "rest": [
+   "ฎ",
+   "ฏ"
+  ],
+  "english": "The chicken pecked the child dead on the rim of the jar."
+ },
+ "high": {
+  "words": [
+   {
+    "thai": "ผี",
+    "paiboon": "pǐi"
+   },
+   {
+    "thai": "ฝาก",
+    "paiboon": "fàak"
+   },
+   {
+    "thai": "ถุง",
+    "paiboon": "tǔng"
+   },
+   {
+    "thai": "ข้าว",
+    "paiboon": "kâao"
+   },
+   {
+    "thai": "สาร",
+    "paiboon": "sǎan"
+   },
+   {
+    "thai": "ให้",
+    "paiboon": "hâi"
+   },
+   {
+    "thai": "ฉัน",
+    "paiboon": "chán"
+   }
+  ],
+  "covers": [
+   "ผ",
+   "ฝ",
+   "ถ",
+   "ข",
+   "ส",
+   "ห",
+   "ฉ"
+  ],
+  "rest": [
+   "ฃ",
+   "ฐ",
+   "ศ",
+   "ษ"
+  ],
+  "english": "The ghost left a bag of rice with me."
+ }
+}

@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { MatchPairs } from "@/components/exercise/match-pairs";
 import { ProgressBar } from "@/components/exercise/progress";
 import { QuestionCard } from "@/components/exercise/question-card";
+import { ConceptCard } from "@/components/exercise/concept-card";
 import { IntroCard } from "@/components/exercise/intro-card";
 import { playDone } from "@/components/exercise/sound";
 import type { Answer, Question } from "@/lib/lessons";
@@ -82,6 +83,8 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
       <p className="mb-4 w-full max-w-md text-xs text-zinc-500">{title}</p>
       {q.kind === "intro" ? (
         <IntroCard key={q.id} q={q} onContinue={next} />
+      ) : q.kind === "concept" ? (
+        <ConceptCard key={q.id} q={q} onContinue={next} />
       ) : q.kind === "mc" ? (
         <QuestionCard key={q.id} q={q} onAnswer={(chosen) => record({ qid: q.id, chosen })} onContinue={next} />
       ) : (

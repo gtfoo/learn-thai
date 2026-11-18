@@ -65,6 +65,13 @@ app session quietly fixing its own unit is exactly how those rows go stale.
   (`content/lines.json`) pass `validate.py` like lesson sentences, and
   `pipeline/tests/test_lines.py` re-checks them. The first done screen showed
   เก่งมาก, written by the agent; the validator rejected เก่ง when asked.
+- **The class rhymes** (`content/mnemonics.json`) are not sentences, so
+  `validate.py` cannot pass them; `pipeline/mnemonics.py` checks them
+  instead: every word on Wiktionary (its Paiboon shown), seed words agreeing
+  with ours, and every first consonant of the rhyme's class, with the letters
+  it leaves out written beside it. The class card's examples come from the
+  tone chart, the letters' own name syllables and keywords first: a word
+  whose class comes from a silent leading ห or อ (ใหญ่) is never shown there.
 - **Every token of a sentence must be a word in `words.enriched.json`**
   (`pipeline/validate.py`). A sentence's romanisation is then assembled from
   Wiktionary-verified words and never generated. A sentence that needs a new

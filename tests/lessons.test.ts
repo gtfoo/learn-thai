@@ -67,15 +67,16 @@ describe("questions", () => {
     }
   });
 
-  test("a check is six questions", () => {
-    expect(lessonQuestions("u1.check", 0)).toHaveLength(6);
-    expect(lessonQuestions("u5.check", 3)).toHaveLength(6);
+  test("a check is six graded questions (a consonant check also opens with the class card)", () => {
+    const graded = (id: string, a: number) => lessonQuestions(id, a).filter((q) => q.kind === "mc" || q.kind === "match");
+    expect(graded("u1.check", 0)).toHaveLength(6);
+    expect(graded("u5.check", 3)).toHaveLength(6);
   });
 });
 
 describe("grading", () => {
   const perfect = (id: string, attempt: number) =>
-    lessonQuestions(id, attempt).map((q) => (q.kind === "mc" ? { qid: q.id, chosen: q.answerId } : { qid: q.id, wrongKeys: [] }));
+    lessonQuestions(id, attempt).flatMap((q): Answer[] => (q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : []));
 
   test("all right passes with nothing missed", () => {
     expect(gradeLesson("u1.l1", 2, perfect("u1.l1", 2))).toMatchObject({ passed: true, missed: [] });
@@ -95,15 +96,16 @@ describe("grading", () => {
   });
 
   test("a check passes at 5 of 6 and fails at 4 of 6", () => {
-    const qs = lessonQuestions("u1.check", 0);
-    const with_ = (wrong: number) => qs.map((q, i) => ({ qid: q.id, chosen: i < wrong ? "x" : (q as { answerId: string }).answerId }));
+    const qs = lessonQuestions("u1.check", 0).filter((q) => q.kind === "mc");
+    expect(qs).toHaveLength(6);
+    const with_ = (wrong: number) => qs.map((q, i) => ({ qid: q.id, chosen: i < wrong ? "x" : q.answerId }));
     expect(gradeLesson("u1.check", 0, with_(1)).passed).toBe(true);
     expect(gradeLesson("u1.check", 0, with_(2)).passed).toBe(false);
   });
 
   test("match answers naming letters outside the question are ignored", () => {
     const qs = lessonQuestions("u1.l1", 0);
-    const ans = perfect("u1.l1", 0).map((a) => (a.wrongKeys ? { qid: a.qid, wrongKeys: ["ฮ"] } : a));
+    const ans = perfect("u1.l1", 0).map((a): Answer => (a.wrongKeys ? { qid: a.qid, wrongKeys: ["ฮ"] } : a));
     expect(gradeLesson("u1.l1", 0, ans)).toMatchObject({ passed: true, missed: [] });
     expect(qs.some((q) => q.kind === "match")).toBe(true);
   });
@@ -115,9 +117,9 @@ describe("grading", () => {
 });
 
 describe("new-letter introductions", () => {
-  test("a lesson opens with one intro per letter, in its order; a check has none", () => {
+  test("a lesson opens with one intro per letter, in its order (after the class card in lesson 1); a check has none", () => {
     const l = unitLessons("u1")[1];
-    const qs = lessonQuestions(l.id, 0);
+    const qs = lessonQuestions(l.id, 0).filter((q) => q.kind !== "concept");
     const intros = qs.filter((q) => q.kind === "intro");
     expect(intros.map((q) => q.itemKey)).toEqual(l.itemKeys);
     expect(qs.slice(0, intros.length).every((q) => q.kind === "intro")).toBe(true);
@@ -131,7 +133,7 @@ describe("new-letter introductions", () => {
     );
     const r = gradeLesson("u1.l1", 0, answers);
     expect(r).toMatchObject({ passed: true, missed: [] });
-    expect(r.total).toBe(qs.filter((q) => q.kind !== "intro").length);
+    expect(r.total).toBe(qs.filter((q) => q.kind === "mc" || q.kind === "match").length);
   });
 
   test("every consonant intro carries the recording of its name, and the file exists", () => {

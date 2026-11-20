@@ -82,13 +82,19 @@ export function ConceptCard({ q, onContinue }: { q: ConceptQ; onContinue: () => 
         <summary className="cursor-pointer font-bold">Rhymes Thai children learn them by</summary>
         {q.rhymes.map((r) => (
           <div key={r.cls} className="mt-3">
-            <p className="text-xs font-bold uppercase text-zinc-500">{r.cls} class</p>
+            <p className="flex items-center gap-3 text-xs font-bold uppercase text-zinc-500">
+              {r.cls} class
+              {r.line && (
+                <button type="button" onClick={() => play(r.line!)} className="rounded-lg border-2 border-sky-300 px-2 py-0.5 normal-case text-sky-600 dark:border-sky-800">▶ whole rhyme</button>
+              )}
+            </p>
             <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
               {r.words.map((w) => (
-                <span key={w.thai} className="flex flex-col items-center">
+                <button key={w.thai} type="button" disabled={!w.audio} onClick={() => w.audio && play(w.audio)}
+                  aria-label={w.audio ? `Hear ${w.paiboon}` : undefined} className="flex flex-col items-center">
                   <span lang="th" className="font-[family-name:var(--font-thai)] text-xl">{w.thai}</span>
-                  <span className="text-xs text-zinc-500">{w.paiboon}</span>
-                </span>
+                  <span className="text-xs text-zinc-500">{w.paiboon}{w.audio ? " ▶" : ""}</span>
+                </button>
               ))}
             </p>
             <p className="mt-1 text-zinc-600 dark:text-zinc-400">&ldquo;{r.english}&rdquo; Each word starts with a {r.cls}-class letter.</p>

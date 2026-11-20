@@ -84,3 +84,23 @@ describe("where the card appears, and that it is never graded", () => {
     }
   });
 });
+
+describe("recordings on the card", () => {
+  const q = classConcept("u1.check");
+  test("every table example and every rhyme word that is not held has a recording; held ones never do", async () => {
+    const held = (await import("../content/audio-held.json")).default as Record<string, string>;
+    for (const r of q.rows) for (const c of Object.values(r.cells)) expect(Boolean(c.audio)).toBe(!held[c.thai]);
+    for (const r of q.rhymes) for (const w of r.words) expect(Boolean(w.audio)).toBe(!held[w.thai]);
+    // Control: something was held, so the second half of the rule is exercised.
+    expect(q.rhymes.flatMap((r) => r.words).some((w) => held[w.thai])).toBe(true);
+  });
+
+  test("the mid rhyme plays whole; the high one is held (it opens with ผี)", () => {
+    expect(q.rhymes.find((r) => r.cls === "mid")!.line).toBeTruthy();
+    expect(q.rhymes.find((r) => r.cls === "high")!.line).toBeNull();
+  });
+
+  test("the tone mark is shown on a dotted circle, not floating", () => {
+    expect(q.rows[1].label.startsWith("with ◌่")).toBe(true);
+  });
+});

@@ -1,0 +1,14 @@
+{
+ "_about": "Recordings measured with the wrong tone and kept out of the app (2026-11-20). Praat, end-minus-start pitch: rising words should rise; known-good rising words measure +1.0 to +5.2 semitones. pipeline/audio.py never regenerates a held item; delete its entry to try again.",
+ "ฉอ": "rising tone, measured -5.6 semitones (falls)",
+ "ฐอ": "rising tone, measured -4.1 semitones (falls)",
+ "ถอ": "rising tone, measured -4.3 semitones (falls)",
+ "ผอ": "rising tone, measured -9.6 semitones (falls)",
+ "ฝอ": "rising tone, measured -1.3 semitones (falls)",
+ "ศอ": "rising tone, measured -2.6 semitones (falls)",
+ "ษอ": "rising tone, measured -1.8 semitones (falls)",
+ "สอ": "rising tone, measured -3.6 semitones (falls)",
+ "เสือ": "rising tone, measured -1.4 semitones (falls)",
+ "ผี": "rising tone, measured -3.0 semitones (falls)",
+ "ผี ฝาก ถุง ข้าว สาร ให้ ฉัน": "opens with ผี, which this voice says without its rising tone; cannot be measured inside connected speech"
+}

@@ -4,6 +4,7 @@
     pipeline/.venv/bin/python pipeline/audio.py --go      # generate what is missing
     pipeline/.venv/bin/python pipeline/audio.py models    # which models list Thai
     pipeline/.venv/bin/python pipeline/audio.py spoken --go   # sentences and lines, each in its speaker's voice
+    pipeline/.venv/bin/python pipeline/audio.py letters --go  # letter name syllables, keywords, class rhymes
 
 Reads pipeline/.env (gitignored): ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID,
 ELEVENLABS_MODEL_ID, and optionally AUDIO_MONTHLY_CAP (default 18000).
@@ -177,6 +178,24 @@ def generate_spoken(model: str, synth, cap: int = DEFAULT_CAP, go: bool = False,
     return {"items": len(items), "generated": len(todo), "chars": cost}
 
 
+def letter_items() -> list[str]:
+    """What the script lessons show besides seed words, in the word voice: every
+    letter's name syllable (กอ, ขอ) and keyword (ไข่, โซ่) from the verified
+    tone chart, obsolete letters excepted, and the class rhymes
+    (content/mnemonics.json), each word alone and each whole line, read with a
+    space between words so the voice pauses."""
+    script = json.loads((CONTENT / "script.json").read_text(encoding="utf-8"))
+    rhymes = json.loads((CONTENT / "mnemonics.json").read_text(encoding="utf-8"))
+    obsolete = {c["letter"] for c in script["consonants"] if c.get("obsolete")}
+    out = [e["thai"] for e in script["tone_examples"]
+           if e["source"] in ("letter sound", "letter keyword") and not any(ch in obsolete for ch in e["thai"])]
+    for cls in ("mid", "high"):
+        words = [w["thai"] for w in rhymes[cls]["words"]]
+        out += [*words, " ".join(words)]
+    held = json.loads((CONTENT / "audio-held.json").read_text(encoding="utf-8")) if (CONTENT / "audio-held.json").exists() else {}
+    return [t for t in dict.fromkeys(out) if t not in held]
+
+
 def main(argv: list[str]) -> int:
     env = {**load_env(), **{k: v for k, v in os.environ.items() if k.startswith(("ELEVENLABS_", "AUDIO_"))}}
     key = env.get("ELEVENLABS_API_KEY")
@@ -192,6 +211,27 @@ def main(argv: list[str]) -> int:
             print(f"refused: {e}")
             return 1
         print(r if "--go" in argv else f"dry run: {r}; re-run with --go to generate")
+        return 0
+    if argv[:1] == ["letters"]:
+        voice, model = env.get("ELEVENLABS_VOICE_ID"), env.get("ELEVENLABS_MODEL_ID")
+        if not key or not voice or not model:
+            print("ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID and ELEVENLABS_MODEL_ID are needed in pipeline/.env")
+            return 2
+        items = letter_items()
+        cap = int(env.get("AUDIO_MONTHLY_CAP", DEFAULT_CAP))
+        month = datetime.now(timezone.utc).strftime("%Y-%m")
+        todo = plan(items, voice, model)
+        print(f"{len(items)} letter items, {len(todo)} to generate: {sum(len(t) for t, _ in todo)} characters. "
+              f"{month}: {month_spent(month)} of {cap} spent.")
+        if "--go" not in argv:
+            print("dry run; nothing spent. Re-run with --go to generate.")
+            return 0
+        try:
+            r = generate(items, voice, model, lambda t, v, m: synthesize_elevenlabs(t, v, m, key), cap=cap)
+        except BudgetExceeded as e:
+            print(f"refused: {e}")
+            return 1
+        print(f"generated {r['generated']} ({r['chars']} characters), {r['cached']} cached; {month} total {r['month_total']} of {cap}")
         return 0
     if argv[:1] == ["models"]:
         if not key:

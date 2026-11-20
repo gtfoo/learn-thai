@@ -168,7 +168,7 @@ export type ConceptQ = {
   itemKey: string;
   rows: { label: string; cells: Record<"mid" | "high" | "low", ConceptCell> }[];
   letters: { mid: string[]; high: string[]; low: number };
-  rhymes: { cls: "mid" | "high"; words: { thai: string; paiboon: string }[]; english: string; rest: { letter: string; sound: string; obsolete: boolean }[] }[];
+  rhymes: { cls: "mid" | "high"; words: { thai: string; paiboon: string; audio: string | null }[]; line: string | null; english: string; rest: { letter: string; sound: string; obsolete: boolean }[] }[];
 };
 export type Question = MCQ | MatchQ | IntroQ | ConceptQ;
 
@@ -429,14 +429,17 @@ export function classConcept(lessonId: string): ConceptQ {
   const cells = (mark: string | null) => Object.fromEntries(CLASSES.map((k) => [k, pick(mark, k)])) as Record<"mid" | "high" | "low", ConceptCell>;
   return {
     id: `${lessonId}.concept.class`, kind: "concept", itemKey: "concept:class",
-    rows: [{ label: "no mark", cells: cells(null) }, { label: `with \u0e48 (${markName("\u0e48")})`, cells: cells("\u0e48") }],
+    rows: [{ label: "no mark", cells: cells(null) }, { label: `with \u25cc\u0e48 (${markName("\u0e48")})`, cells: cells("\u0e48") }],
     letters: {
       mid: CONSONANTS.filter((x) => x.class === "mid").map((x) => x.letter),
       high: CONSONANTS.filter((x) => x.class === "high").map((x) => x.letter),
       low: CONSONANTS.filter((x) => x.class === "low").length,
     },
     rhymes: (["mid", "high"] as const).map((cls) => ({
-      cls, words: RHYMES[cls].words, english: RHYMES[cls].english,
+      cls, english: RHYMES[cls].english,
+      words: RHYMES[cls].words.map((w) => ({ ...w, audio: AUDIO[w.thai] ?? null })),
+      // The whole rhyme, read with a pause between words (pipeline/audio.py letters).
+      line: AUDIO[RHYMES[cls].words.map((w) => w.thai).join(" ")] ?? null,
       rest: RHYMES[cls].rest.map((l) => {
         const c = CONSONANTS.find((x) => x.letter === l)!;
         return { letter: l, sound: c.initial, obsolete: Boolean(c.obsolete) };

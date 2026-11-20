@@ -25,9 +25,17 @@ def rising_items() -> dict[str, str]:
     for w in json.loads((C / "words.enriched.json").read_text(encoding="utf-8")):
         if len(w["syllables"]) == 1 and w["syllables"][0]["tone"] == "rising":
             out[w["thai"]] = "seed word"
-    for e in json.loads((C / "script.json").read_text(encoding="utf-8"))["tone_examples"]:
+    script = json.loads((C / "script.json").read_text(encoding="utf-8"))
+    for e in script["tone_examples"]:
         if e["actual"] == "rising" and e["source"] in ("letter sound", "letter keyword"):
             out[e["thai"]] = e["source"]
+    # Vowel examples carry their tone in the romanisation: a caron is rising (หิว hǐu).
+    import unicodedata
+    for v in script["vowels"]:
+        for e in v["examples"][:1]:
+            p = unicodedata.normalize("NFD", e["paiboon"])
+            if "-" not in p and "\u030c" in p:
+                out[e["thai"]] = "vowel example"
     return out
 
 
@@ -44,3 +52,12 @@ def test_rising_recording_rises_or_is_held(thai):
     assert thai not in HELD, f"{thai} is held but still in the manifest"
     r = R.rise(ROOT / "public" / "audio" / MANIFEST[thai])
     assert r is not None and r >= R.PASS, f"{thai}: dip-rise {r} < {R.PASS}"
+
+
+def test_letters_batch_never_replaces_an_accepted_recording():
+    import audio as A
+    pending = A.pending_letter_items(MANIFEST)
+    assert not set(pending) & set(MANIFEST)
+    # Control: these were accepted from a non-default voice or text, and are not re-planned.
+    for t in ["ผี", "ฝอ", "เสือ", "ษอ"]:
+        assert t in MANIFEST and t not in pending

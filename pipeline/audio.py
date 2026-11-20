@@ -181,7 +181,8 @@ def generate_spoken(model: str, synth, cap: int = DEFAULT_CAP, go: bool = False,
 def letter_items() -> list[str]:
     """What the script lessons show besides seed words, in the word voice: every
     letter's name syllable (กอ, ขอ) and keyword (ไข่, โซ่) from the verified
-    tone chart, obsolete letters excepted, and the class rhymes
+    tone chart, obsolete letters excepted, each vowel's first example word,
+    and the class rhymes
     (content/mnemonics.json), each word alone and each whole line, read with a
     space between words so the voice pauses."""
     script = json.loads((CONTENT / "script.json").read_text(encoding="utf-8"))
@@ -189,11 +190,22 @@ def letter_items() -> list[str]:
     obsolete = {c["letter"] for c in script["consonants"] if c.get("obsolete")}
     out = [e["thai"] for e in script["tone_examples"]
            if e["source"] in ("letter sound", "letter keyword") and not any(ch in obsolete for ch in e["thai"])]
+    # Each vowel's first example word: the vowel questions and intros play it.
+    out += [v["examples"][0]["thai"] for v in script["vowels"] if v["examples"]]
     for cls in ("mid", "high"):
         words = [w["thai"] for w in rhymes[cls]["words"]]
         out += [*words, " ".join(words)]
     held = json.loads((CONTENT / "audio-held.json").read_text(encoding="utf-8")) if (CONTENT / "audio-held.json").exists() else {}
     return [t for t in dict.fromkeys(out) if t not in held]
+
+
+def pending_letter_items(manifest: dict[str, str]) -> list[str]:
+    """Letter items with no accepted recording yet. An accepted one may come
+    from another voice or text than the default (ฝอ in Pa Noi's voice, ผี cut
+    from the rhyme, chosen by audio_retry.py because the default failed the
+    tone check); planning by default file name would re-record it in the
+    failing voice and point the manifest back at that."""
+    return [t for t in letter_items() if t not in manifest]
 
 
 def main(argv: list[str]) -> int:
@@ -217,7 +229,7 @@ def main(argv: list[str]) -> int:
         if not key or not voice or not model:
             print("ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID and ELEVENLABS_MODEL_ID are needed in pipeline/.env")
             return 2
-        items = letter_items()
+        items = pending_letter_items(json.loads(MANIFEST.read_text(encoding="utf-8")))
         cap = int(env.get("AUDIO_MONTHLY_CAP", DEFAULT_CAP))
         month = datetime.now(timezone.utc).strftime("%Y-%m")
         todo = plan(items, voice, model)

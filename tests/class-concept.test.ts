@@ -68,9 +68,9 @@ describe("where the card appears, and that it is never graded", () => {
         expect(first.kind === "concept").toBe(l.kind === "check" || l.index === 1);
       }
     }
-    // Control: a vowel unit never shows it.
+    // Control: a vowel unit never shows the class card (it has its own).
     const vowelUnit = UNITS.find((u) => unitItems(u.id).some((i) => i.kind === "vowel"))!;
-    for (const l of unitLessons(vowelUnit.id)) expect(lessonQuestions(l.id, 0).some((x) => x.kind === "concept")).toBe(false);
+    for (const l of unitLessons(vowelUnit.id)) expect(lessonQuestions(l.id, 0).some((x) => x.kind === "concept" && x.topic === "class")).toBe(false);
   });
 
   test("answering every real question right passes; the card is not counted", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { ConceptQ } from "@/lib/lessons";
+import type { ClassConceptQ, ConceptQ, Heard, VowelConceptQ } from "@/lib/lessons";
 import { Contour, type Tone } from "./tone-pick";
 
 /**
@@ -11,17 +11,92 @@ import { Contour, type Tone } from "./tone-pick";
  * verified content; nothing here is typed by hand.
  */
 export function ConceptCard({ q, onContinue }: { q: ConceptQ; onContinue: () => void }) {
-  const player = useRef<HTMLAudioElement | null>(null);
-  const play = (f: string) => {
-    player.current?.pause();
-    player.current = new Audio(`/audio/${f}`);
-    player.current.play().catch(() => {});
-  };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Enter") onContinue(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onContinue]);
+  return q.topic === "vowels" ? <VowelCard q={q} onContinue={onContinue} /> : <ClassCard q={q} onContinue={onContinue} />;
+}
+
+function usePlay() {
+  const player = useRef<HTMLAudioElement | null>(null);
+  return (f: string) => {
+    player.current?.pause();
+    player.current = new Audio(`/audio/${f}`);
+    player.current.play().catch(() => {});
+  };
+}
+
+/** A Thai word you can tap to hear, with its romanisation under it. */
+function Word({ w, play }: { w: Heard; play: (f: string) => void }) {
+  return (
+    <button type="button" disabled={!w.audio} onClick={() => w.audio && play(w.audio)} aria-label={w.audio ? `Hear ${w.paiboon}` : undefined}
+      className="inline-flex flex-col items-center">
+      <span lang="th" className="font-[family-name:var(--font-thai)] text-xl">{w.thai}</span>
+      <span className="text-xs text-zinc-500">{w.paiboon}{w.audio ? " ▶" : ""}</span>
+    </button>
+  );
+}
+
+/**
+ * Vowels, explained before they are asked (owner, 2026-11-20: "no
+ * instructions, no sound, it's simply a guessing game"): where a vowel sits
+ * round its consonant, short against long, and how to say the romanisation's
+ * special letters. Every Thai word comes from the verified vowel table.
+ */
+function VowelCard({ q, onContinue }: { q: VowelConceptQ; onContinue: () => void }) {
+  const play = usePlay();
+  return (
+    <div className="w-full max-w-md space-y-5 text-left">
+      <div>
+        <p className="text-sm font-bold uppercase tracking-wide text-sky-600">New idea</p>
+        <h2 className="mt-1 text-2xl font-bold">Thai vowels</h2>
+      </div>
+      <p>
+        A vowel is written <b>around</b> its consonant. The dotted circle <span lang="th" className="font-[family-name:var(--font-thai)] text-xl">◌</span> shows
+        where the consonant goes. Tap a word to hear it.
+      </p>
+      <ul className="space-y-2">
+        {q.places.map((p) => (
+          <li key={p.where} className="grid grid-cols-[3.5rem_1fr_auto] items-center gap-3">
+            <span lang="th" className="font-[family-name:var(--font-thai)] text-3xl">{p.form}</span>
+            <span className="text-sm">{p.where} · <b>{p.sound}</b></span>
+            <Word w={p.example} play={play} />
+          </li>
+        ))}
+      </ul>
+      <div className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p><b>Short or long:</b> every vowel is one or the other, and the difference can change the word. In the romanisation a long vowel is written double.</p>
+        <div className="mt-2 flex items-center justify-around">
+          {[q.length.short, q.length.long].map((x) => (
+            <div key={x.form} className="flex flex-col items-center">
+              <span lang="th" className="font-[family-name:var(--font-thai)] text-3xl">{x.form}</span>
+              <span className="text-xs font-bold">{x.sound} · {x === q.length.short ? "short" : "long"}</span>
+              <Word w={x.example} play={play} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p className="mb-2 text-sm"><b>Letters English doesn&apos;t use</b> (roughly; listen to the word):</p>
+        <ul className="space-y-2 text-sm">
+          {q.letters.map((l) => (
+            <li key={l.letter} className="grid grid-cols-[2rem_1fr_auto] items-center gap-3">
+              <span className="text-2xl font-bold">{l.letter}</span>
+              <span>{l.like}</span>
+              <Word w={l.example} play={play} />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <button autoFocus onClick={onContinue} className="w-full rounded-2xl bg-emerald-600 py-3 font-bold text-white">Got it</button>
+    </div>
+  );
+}
+
+function ClassCard({ q, onContinue }: { q: ClassConceptQ; onContinue: () => void }) {
+  const play = usePlay();
 
   const cls = ["mid", "high", "low"] as const;
   return (

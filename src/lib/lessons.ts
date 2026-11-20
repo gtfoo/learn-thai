@@ -162,9 +162,22 @@ export type IntroQ = {
  * (the verified tone chart) or content/mnemonics.json (pipeline/mnemonics.py).
  */
 export type ConceptCell = { tone: string; thai: string; paiboon: string; audio: string | null };
-export type ConceptQ = {
+export type ConceptQ = ClassConceptQ | VowelConceptQ;
+export type Heard = { thai: string; paiboon: string; audio: string | null };
+/** The vowel card: where vowels sit, short and long, and the romanisation's special letters. */
+export type VowelConceptQ = {
   id: string;
   kind: "concept";
+  topic: "vowels";
+  itemKey: string;
+  places: { where: string; form: string; sound: string; example: Heard }[];
+  length: { short: { form: string; sound: string; example: Heard }; long: { form: string; sound: string; example: Heard } };
+  letters: { letter: string; like: string; sound: string; form: string; example: Heard }[];
+};
+export type ClassConceptQ = {
+  id: string;
+  kind: "concept";
+  topic: "class";
   itemKey: string;
   rows: { label: string; cells: Record<"mid" | "high" | "low", ConceptCell> }[];
   letters: { mid: string[]; high: string[]; low: number };
@@ -254,13 +267,15 @@ function vowelQuestion(v: Vowel, qid: string, rand: () => number): MCQ {
   const partner = lengthPartner(v);
   const rest = pickOthers(VOWELS.filter((x) => x !== partner), v, (x) => vowelSound(x), partner ? 2 : 3, rand);
   const others = partner ? [partner, ...rest] : rest;
-  const ex = v.examples[0];
+  const ex = heardIn(v);
   return {
     id: `${qid}.sound`, kind: "mc", itemKey: vowelKey(v), ask: "Which vowel sound is this?",
-    prompt: { text: v.forms[0], lang: "th", big: true },
-    options: shuffle([v, ...others], rand).map((x) => ({ id: vowelKey(x), label: vowelSound(x) })),
+    // Hear it first (owner, 2026-11-15: "listen before i answer"), in a word
+    // that has it; every option can be heard too, in a word of its own.
+    prompt: { text: v.forms[0], lang: "th", big: true, audio: ex?.audio ?? null, ...(ex ? { hint: `Hear it in ${ex.thai}` } : {}) },
+    options: shuffle([v, ...others], rand).map((x) => ({ id: vowelKey(x), label: vowelSound(x), audio: heardIn(x)?.audio ?? null })),
     answerId: vowelKey(v),
-    explain: `${v.forms[0]} is ${v.length} "${vowelSound(v)}"${ex ? `, as in ${ex.thai} (${ex.paiboon})` : ""}`,
+    explain: `${v.forms[0]} is ${v.length} "${vowelSound(v)}"${ex ? `, as in ${ex.thai} (${ex.paiboon})` : ""}.${v.length === "long" ? " Long vowels are written double." : ""}`,
   };
 }
 
@@ -340,11 +355,11 @@ function introFor(it: Item, lessonId: string): IntroQ | null {
   }
   if (it.kind === "vowel") {
     const v = it.v;
-    const ex = v.examples[0];
+    const ex = heardIn(v); // the word named is the word played
     return {
       id: `${lessonId}.${it.key}.intro`, kind: "intro", itemKey: it.key, big: v.forms[0], paiboon: vowelSound(v),
       facts: [`${v.length} vowel`, ...(v.forms.length > 1 ? [`also written ${v.forms.slice(1).join(", ")}`] : []), ...(ex ? [`as in ${ex.thai} (${ex.paiboon})`] : [])],
-      audio: ex ? (AUDIO[ex.thai] ?? null) : null,
+      audio: heardIn(v)?.audio ?? null,
     };
   }
   return null;
@@ -361,6 +376,7 @@ const SOUND_POOL: { thai: string; paiboon: string }[] = [
   ...EXAMPLES.filter((e) => e.source !== "letter sound"),
   ...EXAMPLES.filter((e) => e.source === "letter sound"),
 ];
+const SEED = new Set((seedWords as { thai: string }[]).map((w) => w.thai));
 const bare = (p: string) => p.normalize("NFD").replace(/\p{M}/gu, "");
 const LETTERS = new Set(CONSONANTS.map((c) => c.letter));
 const firstConsonant = (t: string) => [...t].find((ch) => LETTERS.has(ch));
@@ -389,6 +405,57 @@ export function finalReason(c: Consonant): string {
   return `${c.letter} ${start} ${end}. Thai syllables end in only ${FINAL_SOUNDS.length} sounds.`;
 }
 
+// ------------------------------------------------------------------ vowel card
+/**
+ * The word a vowel is heard in: an everyday seed word with a recording first
+ * (กิน, ดี, ขอ rather than เณร or เฌอ), then any recorded example, then the first.
+ */
+export function heardIn(v: Vowel): Heard | undefined {
+  const e = v.examples.find((x) => SEED.has(x.thai) && AUDIO[x.thai]) ?? v.examples.find((x) => AUDIO[x.thai]) ?? v.examples[0];
+  return e ? { thai: e.thai, paiboon: e.paiboon, audio: AUDIO[e.thai] ?? null } : undefined;
+}
+
+// Rough English guides for the romanisation's special letters. They describe
+// how to say a letter, not a Thai fact; the example word beside each is the
+// verified part, and it is what to listen to.
+const LETTER_LIKE: Record<string, string> = {
+  "ʉ": "\"oo\" as in food, with your lips spread, not rounded",
+  "ɔ": "\"aw\" as in saw",
+  "ɛ": "\"a\" as in bat",
+  "ə": "\"er\" as in her, without the r",
+};
+
+const PLACES: [string, RegExp][] = [
+  ["after the consonant", /^◌[า]$/],
+  ["before it", /^[เแโ]◌$/],
+  ["above it", /^◌[\u0e34-\u0e37]$/],
+  ["below it", /^◌[\u0e38\u0e39]$/],
+  ["around it", /^เ◌[\u0e35\u0e37]ย$/],
+];
+
+export function vowelConcept(lessonId: string): VowelConceptQ {
+  const withEx = (v: Vowel) => {
+    const e = heardIn(v);
+    if (!e) throw new Error(`no example for ${v.forms[0]}`);
+    return { form: v.forms[0], sound: vowelSound(v), example: e };
+  };
+  const places = PLACES.map(([where, re]) => {
+    const v = VOWELS.find((x) => re.test(x.forms[0]) && heardIn(x)?.audio);
+    if (!v) throw new Error(`no vowel ${where}`);
+    return { where, ...withEx(v) };
+  });
+  const short = VOWELS.find((v) => v.length === "short" && v.forms[0] === "◌ิ")!;
+  const letters = Object.entries(LETTER_LIKE).map(([letter, like]) => {
+    const v = VOWELS.find((x) => x.length === "long" && vowelSound(x) === letter + letter && heardIn(x)?.audio);
+    if (!v) throw new Error(`no long vowel for ${letter}`);
+    return { letter, like, ...withEx(v) };
+  });
+  return {
+    id: `${lessonId}.concept.vowels`, kind: "concept", topic: "vowels", itemKey: "concept:vowels",
+    places, length: { short: withEx(short), long: withEx(lengthPartner(short)!) }, letters,
+  };
+}
+
 // ------------------------------------------------------------- consonant class
 const CLASSES = ["mid", "high", "low"] as const;
 
@@ -413,7 +480,7 @@ export function classReason(c: Consonant): string {
 const RHYMES = mnemonics as unknown as Record<"mid" | "high", { words: { thai: string; paiboon: string }[]; english: string; rest: string[] }>;
 
 /** The consonant-class card: the same tone mark, a different tone on each class. */
-export function classConcept(lessonId: string): ConceptQ {
+export function classConcept(lessonId: string): ClassConceptQ {
   const pick = (mark: string | null, cls: string): ConceptCell => {
     // The letters' own name syllables and keywords first (กอ ขอ คอ, ไก่ ไข่):
     // the class shows in the letter you see. A seed word like ใหญ่ is high
@@ -428,7 +495,7 @@ export function classConcept(lessonId: string): ConceptQ {
   };
   const cells = (mark: string | null) => Object.fromEntries(CLASSES.map((k) => [k, pick(mark, k)])) as Record<"mid" | "high" | "low", ConceptCell>;
   return {
-    id: `${lessonId}.concept.class`, kind: "concept", itemKey: "concept:class",
+    id: `${lessonId}.concept.class`, kind: "concept", topic: "class", itemKey: "concept:class",
     rows: [{ label: "no mark", cells: cells(null) }, { label: `with \u25cc\u0e48 (${markName("\u0e48")})`, cells: cells("\u0e48") }],
     letters: {
       mid: CONSONANTS.filter((x) => x.class === "mid").map((x) => x.letter),
@@ -478,7 +545,10 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
 
   // Consonant units open with the class card, in the test-out and in lesson
   // 1: a learner may start at either, and both ask which class a letter is.
-  const concept: ConceptQ[] = items.every((i) => i.kind === "consonant") && (lesson.kind === "check" || lesson.index === 1) ? [classConcept(lessonId)] : [];
+  const opening = lesson.kind === "check" || lesson.index === 1;
+  const concept: ConceptQ[] = !opening ? []
+    : items.every((i) => i.kind === "consonant") ? [classConcept(lessonId)]
+    : items.every((i) => i.kind === "vowel") ? [vowelConcept(lessonId)] : [];
 
   if (lesson.kind === "check") {
     qs.push(...concept);

@@ -1,14 +1,11 @@
 {
- "_about": "Recordings measured with the wrong tone and kept out of the app (2026-11-20). Praat, end-minus-start pitch: rising words should rise; known-good rising words measure +1.0 to +5.2 semitones. pipeline/audio.py never regenerates a held item; delete its entry to try again.",
- "ฉอ": "rising tone, measured -5.6 semitones (falls)",
- "ฐอ": "rising tone, measured -4.1 semitones (falls)",
- "ถอ": "rising tone, measured -4.3 semitones (falls)",
- "ผอ": "rising tone, measured -9.6 semitones (falls)",
- "ฝอ": "rising tone, measured -1.3 semitones (falls)",
- "ศอ": "rising tone, measured -2.6 semitones (falls)",
- "ษอ": "rising tone, measured -1.8 semitones (falls)",
- "สอ": "rising tone, measured -3.6 semitones (falls)",
- "เสือ": "rising tone, measured -1.4 semitones (falls)",
- "ผี": "rising tone, measured -3.0 semitones (falls)",
- "ผี ฝาก ถุง ข้าว สาร ให้ ฉัน": "opens with ผี, which this voice says without its rising tone; cannot be measured inside connected speech"
+ "_about": "Recordings that do not sound their rising tone, kept out of the app. Measure: pipeline/audio_retry.py (dip-rise, octave errors folded), pass 6.0; rising seed words score 6.1-9.6, mid/low/falling 0-5.4. Each was tried in the word voice, with a full stop, in the other three cast voices and on Eleven v4 (2026-11-20). audio.py never regenerates a held item; delete its entry to try again.",
+ "ผี": "rising tone; word voice measured 4.9 (< 6.0), every variant tried",
+ "ผี ฝาก ถุง ข้าว สาร ให้ ฉัน": "opens with ผี, which this voice says without its rising tone; cannot be measured inside connected speech",
+ "ฉอ": "rising tone; best retry measured 5.4 (< 6.0), every variant tried",
+ "ฐอ": "rising tone; best retry measured 4.7 (< 6.0), every variant tried",
+ "ถอ": "rising tone; best retry measured 3.7 (< 6.0), every variant tried",
+ "ผอ": "rising tone; best retry measured 3.3 (< 6.0), every variant tried",
+ "ศอ": "rising tone; best retry measured 2.5 (< 6.0), every variant tried",
+ "สอ": "rising tone; best retry measured 3.3 (< 6.0), every variant tried"
 }

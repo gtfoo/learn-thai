@@ -91,13 +91,16 @@ describe("recordings on the card", () => {
     const held = (await import("../content/audio-held.json")).default as Record<string, string>;
     for (const r of q.rows) for (const c of Object.values(r.cells)) expect(Boolean(c.audio)).toBe(!held[c.thai]);
     for (const r of q.rhymes) for (const w of r.words) expect(Boolean(w.audio)).toBe(!held[w.thai]);
-    // Control: something was held, so the second half of the rule is exercised.
-    expect(q.rhymes.flatMap((r) => r.words).some((w) => held[w.thai])).toBe(true);
+    // Control: the held list is not empty, so "held means silent" is a live rule.
+    expect(Object.keys(held).filter((k) => !k.startsWith("_")).length).toBeGreaterThan(0);
   });
 
-  test("the mid rhyme plays whole; the high one is held (it opens with ผี)", () => {
-    expect(q.rhymes.find((r) => r.cls === "mid")!.line).toBeTruthy();
-    expect(q.rhymes.find((r) => r.cls === "high")!.line).toBeNull();
+  test("both rhymes play whole, and every rhyme word has its own sound (ผี cut from the rhyme, where it rises)", () => {
+    for (const r of q.rhymes) {
+      expect(r.line).toBeTruthy();
+      expect(r.words.every((w) => w.audio)).toBe(true);
+    }
+    expect(q.rhymes.find((r) => r.cls === "high")!.words[0].audio).toMatch(/\.wav$/);
   });
 
   test("the tone mark is shown on a dotted circle, not floating", () => {

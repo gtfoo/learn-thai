@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { ClassConceptQ, ConceptQ, Heard, VowelConceptQ } from "@/lib/lessons";
+import type { ClassConceptQ, ConceptQ, EndingsConceptQ, Heard, VowelConceptQ } from "@/lib/lessons";
 import { Contour, type Tone } from "./tone-pick";
 
 /**
@@ -16,7 +16,9 @@ export function ConceptCard({ q, onContinue }: { q: ConceptQ; onContinue: () => 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onContinue]);
-  return q.topic === "vowels" ? <VowelCard q={q} onContinue={onContinue} /> : <ClassCard q={q} onContinue={onContinue} />;
+  if (q.topic === "vowels") return <VowelCard q={q} onContinue={onContinue} />;
+  if (q.topic === "endings") return <EndingsCard q={q} onContinue={onContinue} />;
+  return <ClassCard q={q} onContinue={onContinue} />;
 }
 
 function usePlay() {
@@ -90,6 +92,50 @@ function VowelCard({ q, onContinue }: { q: VowelConceptQ; onContinue: () => void
           ))}
         </ul>
       </div>
+      <button autoFocus onClick={onContinue} className="w-full rounded-2xl bg-emerald-600 py-3 font-bold text-white">Got it</button>
+    </div>
+  );
+}
+
+/**
+ * Ending sounds (owner, 2026-11-20: "why is this ending with -t? i dont see
+ * any t"). A syllable can end in only 8 sounds, so letters fold into the
+ * ending made at the same place in the mouth. Groups from the letter table.
+ */
+function EndingsCard({ q, onContinue }: { q: EndingsConceptQ; onContinue: () => void }) {
+  const play = usePlay();
+  const big = [...q.groups].sort((a, b) => b.letters.length - a.letters.length)[0];
+  return (
+    <div className="w-full max-w-md space-y-5 text-left">
+      <div>
+        <p className="text-sm font-bold uppercase tracking-wide text-sky-600">New idea</p>
+        <h2 className="mt-1 text-2xl font-bold">Ending sounds</h2>
+      </div>
+      <p>
+        A Thai syllable can end in only <b>{q.groups.length} sounds</b>. A letter at the end of a syllable folds into the
+        one made at the same place in the mouth, cut short instead of released.
+      </p>
+      <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        So <b>{big.starts.map((x) => `${x}-`).join(", ")}</b> all end as <b>-{big.sound}</b>: {big.letters.length} letters
+        that look nothing like a t.
+      </p>
+      <ul className="space-y-3">
+        {q.groups.map((g) => (
+          <li key={g.sound} className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-3">
+            <span className="text-xl font-bold">-{g.sound}</span>
+            <span>
+              <span lang="th" className="font-[family-name:var(--font-thai)] text-xl">{g.letters.join(" ")}</span>
+              {g.starts.length > 1 || g.starts[0] !== g.sound ? (
+                <span className="block text-xs text-zinc-500">start as {g.starts.map((x) => `${x}-`).join(", ")}</span>
+              ) : null}
+            </span>
+            {g.example ? <Word w={g.example} play={play} /> : <span />}
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        Never at the end: <span lang="th" className="font-[family-name:var(--font-thai)] text-lg">{q.never.join(" ")}</span>
+      </p>
       <button autoFocus onClick={onContinue} className="w-full rounded-2xl bg-emerald-600 py-3 font-bold text-white">Got it</button>
     </div>
   );

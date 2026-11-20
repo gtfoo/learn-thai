@@ -2,6 +2,7 @@ import script from "../../content/script.json";
 import audioManifest from "../../content/audio-manifest.json";
 import mnemonics from "../../content/mnemonics.json";
 import seedWords from "../../content/words.enriched.json";
+import wiktionary from "../../content/wiktionary-paiboon.json";
 import { seeded, shuffle } from "@/lib/random";
 
 // The script refresher's lesson path (owner's plan, 2026-11-13). Every fact
@@ -162,7 +163,7 @@ export type IntroQ = {
  * (the verified tone chart) or content/mnemonics.json (pipeline/mnemonics.py).
  */
 export type ConceptCell = { tone: string; thai: string; paiboon: string; audio: string | null };
-export type ConceptQ = ClassConceptQ | VowelConceptQ;
+export type ConceptQ = ClassConceptQ | VowelConceptQ | EndingsConceptQ;
 export type Heard = { thai: string; paiboon: string; audio: string | null };
 /** The vowel card: where vowels sit, short and long, and the romanisation's special letters. */
 export type VowelConceptQ = {
@@ -345,7 +346,10 @@ function introFor(it: Item, lessonId: string): IntroQ | null {
   if (it.kind === "consonant") {
     const c = it.c;
     const e = endExample(c);
-    const finals = c.finals.length ? `ends a syllable as -${c.finals[0]}${e ? `, as in ${e.thai} ${e.paiboon}` : ""}` : "never ends a syllable";
+    const g = groupOf(c);
+    const finals = c.finals.length
+      ? `ends a syllable as -${c.finals[0]}${e ? `, as in ${e.thai} ${e.paiboon}` : ""}${g && g.letters.length > 1 && c.initial !== c.finals[0] ? ` (one of ${g.letters.length} letters that all end as -${c.finals[0]})` : ""}`
+      : "never ends a syllable";
     return {
       id: `${lessonId}.${it.key}.intro`, kind: "intro", itemKey: it.key, big: c.letter, name: c.name,
       paiboon: c.name_paiboon, meaning: c.meaning,
@@ -371,10 +375,17 @@ export const FINAL_SOUNDS = [...new Set(CONSONANTS.flatMap((c) => c.finals))];
 
 // Verified words to show a sound in: seed words first, then the tone chart's
 // examples, the letters' own name syllables last. All carry checked Paiboon.
+/** Wiktionary's Paiboon for a cached word: its first standalone form (a trailing "-" marks a compound-only form). */
+const wikiPaiboon = (rows: string[]) =>
+  rows.flatMap((r) => r.replace(/[(),]/g, " ").split(/\s+/)).find((v) => v && !v.endsWith("-") && /\p{L}/u.test(v));
 const SOUND_POOL: { thai: string; paiboon: string }[] = [
   ...(seedWords as { thai: string; paiboon: string }[]),
   ...EXAMPLES.filter((e) => e.source !== "letter sound"),
   ...EXAMPLES.filter((e) => e.source === "letter sound"),
+  // Last: words checked on Wiktionary but not in the seed list (ประเทศ bprà-têet).
+  ...Object.entries(wiktionary as Record<string, { rows?: string[] }>)
+    .filter(([k, v]) => !k.startsWith("_") && v.rows?.length && wikiPaiboon(v.rows))
+    .map(([thai, v]) => ({ thai, paiboon: wikiPaiboon(v.rows!)! })),
 ];
 const SEED = new Set((seedWords as { thai: string }[]).map((w) => w.thai));
 const bare = (p: string) => p.normalize("NFD").replace(/\p{M}/gu, "");
@@ -396,13 +407,48 @@ export function endExample(c: Consonant) {
   return SOUND_POOL.find((w) => w.thai.length > 1 && w.thai.endsWith(c.letter) && bare(w.paiboon).split("-").pop()!.endsWith(spelt));
 }
 
+/**
+ * The letters grouped by the sound they end a syllable with, from the letter
+ * table: every letter whose sound is made at one place folds into that
+ * place's one ending (ด ต ท ส ศ จ ช ซ... all end as -t).
+ */
+export const ENDING_GROUPS: { sound: string; letters: string[]; starts: string[] }[] = FINAL_SOUNDS.map((sound) => {
+  const cs = CONSONANTS.filter((c) => !c.obsolete && c.finals[0] === sound);
+  return { sound, letters: cs.map((c) => c.letter), starts: [...new Set(cs.map((c) => c.initial).filter(Boolean))] };
+});
+const groupOf = (c: Consonant) => ENDING_GROUPS.find((g) => g.letters.includes(c.letter));
+
 /** Why a letter's end sound differs from its start sound, with real words where there are any. */
 export function finalReason(c: Consonant): string {
   const f = c.finals[0];
   const s = startExample(c), e = endExample(c);
   const start = c.initial ? `starts a syllable as ${c.initial}-${s ? ` (${s.thai} ${s.paiboon})` : ""}` : "is silent at the start";
   const end = `${c.initial === f ? "and ends one as" : "but ends one as"} -${f}${e ? ` (${e.thai} ${e.paiboon})` : ""}`;
-  return `${c.letter} ${start} ${end}. Thai syllables end in only ${FINAL_SOUNDS.length} sounds.`;
+  const g = groupOf(c);
+  const group = g && g.letters.length > 1 ? ` It is one of ${g.letters.length} letters that all end as -${f}: Thai syllables end in only ${FINAL_SOUNDS.length} sounds.` : ` Thai syllables end in only ${FINAL_SOUNDS.length} sounds.`;
+  return `${c.letter} ${start} ${end}.${group}`;
+}
+
+export type EndingsConceptQ = {
+  id: string;
+  kind: "concept";
+  topic: "endings";
+  itemKey: string;
+  groups: { sound: string; letters: string[]; starts: string[]; example: Heard | null }[];
+  never: string[];
+};
+
+/** The ending-sounds card: 8 endings, and which letters fold into each. */
+export function endingsConcept(lessonId: string): EndingsConceptQ {
+  return {
+    id: `${lessonId}.concept.endings`, kind: "concept", topic: "endings", itemKey: "concept:endings",
+    groups: ENDING_GROUPS.map((g) => {
+      // A recorded word ending in one of the group's letters, everyday words first.
+      const e = g.letters.map((l) => endExample(CONSONANTS.find((c) => c.letter === l)!)).find((x) => x && AUDIO[x.thai]);
+      return { ...g, example: e ? { ...e, audio: AUDIO[e.thai] ?? null } : null };
+    }),
+    never: CONSONANTS.filter((c) => !c.obsolete && !c.finals.length).map((c) => c.letter),
+  };
 }
 
 // ------------------------------------------------------------------ vowel card
@@ -547,7 +593,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   // 1: a learner may start at either, and both ask which class a letter is.
   const opening = lesson.kind === "check" || lesson.index === 1;
   const concept: ConceptQ[] = !opening ? []
-    : items.every((i) => i.kind === "consonant") ? [classConcept(lessonId)]
+    : items.every((i) => i.kind === "consonant") ? [classConcept(lessonId), endingsConcept(lessonId)]
     : items.every((i) => i.kind === "vowel") ? [vowelConcept(lessonId)] : [];
 
   if (lesson.kind === "check") {

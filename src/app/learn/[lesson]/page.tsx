@@ -27,7 +27,10 @@ async function Lesson({ params }: { params: PageProps<"/learn/[lesson]">["params
   const attempt = currentAttempt(id);
   const unit = UNITS.find((u) => u.id === lesson.unitId)!;
   return (
+    // Keyed by attempt: Next 16 keeps a visited page's state (Activity), so
+    // without a key "Try again" would leave the last attempt's result showing.
     <LessonRunner
+      key={`${id}:${attempt}`}
       lessonId={id}
       attempt={attempt}
       title={`${unit.title} · ${lesson.kind === "check" ? "Test out" : `Lesson ${lesson.index}`}`}

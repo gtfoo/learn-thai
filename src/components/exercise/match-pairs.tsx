@@ -39,7 +39,10 @@ export function MatchPairs({ pairs, order, onDone, onContinue }: {
   };
 
   const cell = (id: string, side: "l" | "r") =>
-    `rounded-2xl border-2 border-b-4 px-3 py-3 text-center font-medium transition ${
+    // One fixed height for every cell, content centred: Thai in a tall face
+    // and two-line English ("goad, javelin, spear") must not push one column
+    // out of line with the other.
+    `flex h-16 items-center justify-center rounded-2xl border-2 border-b-4 px-3 text-center font-medium leading-tight transition ${
       matched.has(id) ? "border-emerald-300 opacity-40 dark:border-emerald-800"
       : side === "l" && left === id ? "border-sky-500 bg-sky-50 dark:bg-sky-950"
       : side === "r" && wrong === id ? "border-rose-500 bg-rose-50 dark:bg-rose-950"

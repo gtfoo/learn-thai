@@ -29,5 +29,7 @@ async function Practice() {
       </div>
     );
   }
-  return <PracticeRunner cards={cards} />;
+  // A fresh session per visit. Next 16 keeps a visited page's state
+  // (Activity), and a finished runner came back as "Practice done, 3 of 1".
+  return <PracticeRunner key={crypto.randomUUID()} cards={cards} />;
 }

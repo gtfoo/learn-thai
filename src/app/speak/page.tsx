@@ -22,10 +22,11 @@ async function Speak({ searchParams }: { searchParams: Promise<{ mode?: string }
   await connection();
   const { mode } = await searchParams;
   const now = new Date();
-  if (mode === "say") return <SpeakRunner mode="say" items={sayItems(now)} />;
+  // A fresh session per visit: Next 16 keeps a visited page's state (Activity).
+  if (mode === "say") return <SpeakRunner key={crypto.randomUUID()} mode="say" items={sayItems(now)} />;
   if (mode === "tone") {
     const items = toneItems(now);
-    if (items.length) return <SpeakRunner mode="tone" items={items} />;
+    if (items.length) return <SpeakRunner key={crypto.randomUUID()} mode="tone" items={items} />;
   }
   const s = speakingStats(now);
   return (

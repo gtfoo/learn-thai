@@ -1,6 +1,7 @@
 import script from "../../content/script.json";
 import audioManifest from "../../content/audio-manifest.json";
 import mnemonics from "../../content/mnemonics.json";
+import seedWords from "../../content/words.enriched.json";
 import { seeded, shuffle } from "@/lib/random";
 
 // The script refresher's lesson path (owner's plan, 2026-11-13). Every fact
@@ -229,13 +230,12 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
         answerId: `s:${c.initial}`, explain: `${c.letter} (${c.name_paiboon}) starts a syllable with ${soundLabel(c.initial)}`, afterAudio,
       });
     } else if (t === "final" && c.finals.length) {
-      const finals = ["k", "t", "p", "n", "m", "ng", "y", "w"];
-      const others = pickOthers(finals, c.finals[0], (s) => s, 3, rand).filter((f) => !c.finals.includes(f));
+      const others = pickOthers(FINAL_SOUNDS, c.finals[0], (s) => s, 3, rand).filter((f) => !c.finals.includes(f));
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: "How does it sound at the END of a syllable?",
-        prompt: { text: c.letter, lang: "th", big: true, audio: afterAudio },
+        prompt: { text: c.letter, lang: "th", big: true, audio: afterAudio, hint: `Thai syllables end in only ${FINAL_SOUNDS.length} sounds, so many letters change there` },
         options: shuffle([c.finals[0], ...others.slice(0, 3)], rand).map((f) => ({ id: `f:${f}`, label: finalLabel(f) })),
-        answerId: `f:${c.finals[0]}`, explain: `at the end, ${c.letter} (${c.name_paiboon}) sounds ${finalLabel(c.finals[0])}`, afterAudio,
+        answerId: `f:${c.finals[0]}`, explain: finalReason(c), afterAudio,
       });
     }
   }
@@ -329,7 +329,8 @@ function toneQuestions(it: Item, qid: string, rand: () => number, hints: boolean
 function introFor(it: Item, lessonId: string): IntroQ | null {
   if (it.kind === "consonant") {
     const c = it.c;
-    const finals = c.finals.length ? `ends a syllable as -${c.finals[0]}` : "never ends a syllable";
+    const e = endExample(c);
+    const finals = c.finals.length ? `ends a syllable as -${c.finals[0]}${e ? `, as in ${e.thai} ${e.paiboon}` : ""}` : "never ends a syllable";
     return {
       id: `${lessonId}.${it.key}.intro`, kind: "intro", itemKey: it.key, big: c.letter, name: c.name,
       paiboon: c.name_paiboon, meaning: c.meaning,
@@ -347,6 +348,45 @@ function introFor(it: Item, lessonId: string): IntroQ | null {
     };
   }
   return null;
+}
+
+// ------------------------------------------------------- start and end sounds
+/** Every ending sound any letter makes, from the letter table: 8 of them. */
+export const FINAL_SOUNDS = [...new Set(CONSONANTS.flatMap((c) => c.finals))];
+
+// Verified words to show a sound in: seed words first, then the tone chart's
+// examples, the letters' own name syllables last. All carry checked Paiboon.
+const SOUND_POOL: { thai: string; paiboon: string }[] = [
+  ...(seedWords as { thai: string; paiboon: string }[]),
+  ...EXAMPLES.filter((e) => e.source !== "letter sound"),
+  ...EXAMPLES.filter((e) => e.source === "letter sound"),
+];
+const bare = (p: string) => p.normalize("NFD").replace(/\p{M}/gu, "");
+const LETTERS = new Set(CONSONANTS.map((c) => c.letter));
+const firstConsonant = (t: string) => [...t].find((ch) => LETTERS.has(ch));
+
+/** A verified word that starts with this letter, sounding its initial. */
+export function startExample(c: Consonant) {
+  if (!c.initial) return undefined;
+  return SOUND_POOL.find((w) => firstConsonant(w.thai) === c.letter && bare(w.paiboon).startsWith(c.initial));
+}
+
+/** A verified word whose last written letter is this one, ending in its final sound. */
+export function endExample(c: Consonant) {
+  const f = c.finals[0];
+  if (!f) return undefined;
+  // Paiboon writes the glide endings as vowels: ตาย dtaai, ข้าว kâao.
+  const spelt = ({ y: "i", w: "o" } as Record<string, string>)[f] ?? f;
+  return SOUND_POOL.find((w) => w.thai.length > 1 && w.thai.endsWith(c.letter) && bare(w.paiboon).split("-").pop()!.endsWith(spelt));
+}
+
+/** Why a letter's end sound differs from its start sound, with real words where there are any. */
+export function finalReason(c: Consonant): string {
+  const f = c.finals[0];
+  const s = startExample(c), e = endExample(c);
+  const start = c.initial ? `starts a syllable as ${c.initial}-${s ? ` (${s.thai} ${s.paiboon})` : ""}` : "is silent at the start";
+  const end = `${c.initial === f ? "and ends one as" : "but ends one as"} -${f}${e ? ` (${e.thai} ${e.paiboon})` : ""}`;
+  return `${c.letter} ${start} ${end}. Thai syllables end in only ${FINAL_SOUNDS.length} sounds.`;
 }
 
 // ------------------------------------------------------------- consonant class

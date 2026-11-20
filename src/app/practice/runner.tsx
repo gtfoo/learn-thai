@@ -18,7 +18,7 @@ export function PracticeRunner({ cards }: { cards: PracticeCard[] }) {
     return (
       <div className="mt-10 w-full max-w-md text-center">
         <h1 className="text-2xl font-bold">Practice done</h1>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">{right} of {cards.length} right. The ones you got right won&apos;t come up here again until you miss them.</p>
+        <p className="mt-2 text-zinc-600 dark:text-zinc-400">{Math.min(right, cards.length)} of {cards.length} right. The ones you got right won&apos;t come up here again until you miss them.</p>
         <div className="mt-8 flex justify-center gap-3">
           <Link href="/" className="rounded-2xl bg-emerald-600 px-6 py-3 font-bold text-white">Home</Link>
           <Link href="/stats" className="rounded-2xl border-2 border-b-4 border-zinc-300 px-6 py-3 font-bold dark:border-zinc-700">Your stats</Link>

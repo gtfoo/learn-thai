@@ -19,21 +19,24 @@ const card = (thai: string) =>
   raw().prepare("select c.* from cards c join words w on w.id = c.item_id where w.thai = ?").get(thai);
 
 test("the bundled content is the verified seed list", () => {
+  // Counts follow the content file (batch 2 made it 200), with a floor so a
+  // truncated file cannot pass.
   const w = content.CONTENT_WORDS;
-  expect(w.length).toBe(100);
-  expect(new Set(w.map((x) => x.thai)).size).toBe(100);
+  expect(w.length).toBeGreaterThanOrEqual(200);
+  expect(new Set(w.map((x) => x.thai)).size).toBe(w.length);
   expect(w.every((x) => x.paiboon && x.syllables.length > 0)).toBe(true);
 });
 
 test("first import creates every word and one new card each", () => {
-  expect(content.importWords()).toEqual({ words: 100, inserted: 100, cardsCreated: 100 });
-  expect(count("cards")).toBe(100);
-  expect(raw().prepare("select count(*) as n from cards where state = 0 and reps = 0").get()).toEqual({ n: 100 });
+  const N = content.CONTENT_WORDS.length;
+  expect(content.importWords()).toEqual({ words: N, inserted: N, cardsCreated: N });
+  expect(count("cards")).toBe(N);
+  expect(raw().prepare("select count(*) as n from cards where state = 0 and reps = 0").get()).toEqual({ n: N });
 });
 
 test("a second import changes nothing", () => {
   const before = raw().prepare("select * from words order by id").all();
-  expect(content.importWords()).toEqual({ words: 100, inserted: 0, cardsCreated: 0 });
+  expect(content.importWords()).toEqual({ words: content.CONTENT_WORDS.length, inserted: 0, cardsCreated: 0 });
   const after = raw().prepare("select * from words order by id").all() as Record<string, unknown>[];
   // updated_at moves; nothing else may.
   const strip = (rows: Record<string, unknown>[]) =>

@@ -898,5 +898,805 @@
   ],
   "ttc_rank": 570,
   "on_learner_list": false
+ },
+ {
+  "thai": "ร้านอาหาร",
+  "english": "restaurant",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เมนู",
+  "english": "menu",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สั่ง",
+  "english": "to order",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "จาน",
+  "english": "plate, dish",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "แก้ว",
+  "english": "glass",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ช้อน",
+  "english": "spoon",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ส้อม",
+  "english": "fork",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ตะเกียบ",
+  "english": "chopsticks",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ก๋วยเตี๋ยว",
+  "english": "noodle soup",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผัดไทย",
+  "english": "pad thai",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ไข่",
+  "english": "egg",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เนื้อ",
+  "english": "beef, meat",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "กุ้ง",
+  "english": "shrimp",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผัก",
+  "english": "vegetables",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผลไม้",
+  "english": "fruit",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "น้ำแข็ง",
+  "english": "ice",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ชา",
+  "english": "tea",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เบียร์",
+  "english": "beer",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "หวาน",
+  "english": "sweet",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เค็ม",
+  "english": "salty",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เปรี้ยว",
+  "english": "sour",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "อิ่ม",
+  "english": "full (after eating)",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "หิว",
+  "english": "hungry",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "จ่าย",
+  "english": "to pay",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ราคา",
+  "english": "price",
+  "tags": [
+   "food"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "รถ",
+  "english": "car, vehicle",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "รถเมล์",
+  "english": "bus",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "รถไฟ",
+  "english": "train",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เครื่องบิน",
+  "english": "airplane",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "แท็กซี่",
+  "english": "taxi",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สนามบิน",
+  "english": "airport",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สถานี",
+  "english": "station",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "โรงแรม",
+  "english": "hotel",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ถนน",
+  "english": "road, street",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ตรงไป",
+  "english": "go straight",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เลี้ยว",
+  "english": "to turn",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ข้างหน้า",
+  "english": "in front, ahead",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ข้างหลัง",
+  "english": "behind",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "จอด",
+  "english": "to stop, to park",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ถึง",
+  "english": "to arrive, to reach",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ออก",
+  "english": "to go out, to leave",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ทาง",
+  "english": "way, route",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "แผนที่",
+  "english": "map",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ตลาด",
+  "english": "market",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "โรงพยาบาล",
+  "english": "hospital",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ร้าน",
+  "english": "shop",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ห้าง",
+  "english": "shopping mall",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เดิน",
+  "english": "to walk",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ขับ",
+  "english": "to drive",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ตั๋ว",
+  "english": "ticket",
+  "tags": [
+   "getting around"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เช้า",
+  "english": "morning",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "บ่าย",
+  "english": "afternoon",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "คืน",
+  "english": "night",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ชั่วโมง",
+  "english": "hour",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "นาที",
+  "english": "minute",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สัปดาห์",
+  "english": "week",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เดือน",
+  "english": "month",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ปี",
+  "english": "year",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ทุกวัน",
+  "english": "every day",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ตื่น",
+  "english": "to wake up",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "นอน",
+  "english": "to sleep, to lie down",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "อาบน้ำ",
+  "english": "to shower, to bathe",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ทำงาน",
+  "english": "to work",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เรียน",
+  "english": "to study",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ห้อง",
+  "english": "room",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฝน",
+  "english": "rain",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "อากาศ",
+  "english": "weather, air",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "วันจันทร์",
+  "english": "Monday",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "วันเสาร์",
+  "english": "Saturday",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "วันอาทิตย์",
+  "english": "Sunday",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เวลา",
+  "english": "time",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "กลับ",
+  "english": "to go back, to return",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ว่าง",
+  "english": "free, not busy",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ยุ่ง",
+  "english": "busy",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เสร็จ",
+  "english": "to finish, done",
+  "tags": [
+   "daily life"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ลูก",
+  "english": "child (son or daughter)",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "น้อง",
+  "english": "younger sibling",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สามี",
+  "english": "husband",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ภรรยา",
+  "english": "wife",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "แฟน",
+  "english": "boyfriend, girlfriend",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ครอบครัว",
+  "english": "family",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เด็ก",
+  "english": "child",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผู้ชาย",
+  "english": "man",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผู้หญิง",
+  "english": "woman",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ครู",
+  "english": "teacher",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "หมอ",
+  "english": "doctor",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ดีใจ",
+  "english": "glad, happy",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เสียใจ",
+  "english": "sorry, sad",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เหนื่อย",
+  "english": "tired",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สบาย",
+  "english": "comfortable, well",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "กลัว",
+  "english": "afraid",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "รัก",
+  "english": "to love",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "คิดถึง",
+  "english": "to miss (someone)",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "โกรธ",
+  "english": "angry",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สนุก",
+  "english": "fun",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เบื่อ",
+  "english": "bored",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ใจดี",
+  "english": "kind",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ตลก",
+  "english": "funny",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สูง",
+  "english": "tall, high",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ชื่อ",
+  "english": "name",
+  "tags": [
+   "people"
+  ],
+  "batch": "002"
  }
 ]

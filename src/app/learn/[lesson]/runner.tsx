@@ -7,6 +7,7 @@ import { MatchPairs } from "@/components/exercise/match-pairs";
 import { ProgressBar } from "@/components/exercise/progress";
 import { QuestionCard } from "@/components/exercise/question-card";
 import { ConceptCard } from "@/components/exercise/concept-card";
+import { Tiles } from "@/components/exercise/tiles";
 import { IntroCard } from "@/components/exercise/intro-card";
 import { playDone } from "@/components/exercise/sound";
 import type { Answer, Question } from "@/lib/lessons";
@@ -85,6 +86,15 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
         <IntroCard key={q.id} q={q} onContinue={next} />
       ) : q.kind === "concept" ? (
         <ConceptCard key={q.id} q={q} onContinue={next} />
+      ) : q.kind === "tiles" ? (
+        <div className="w-full max-w-md">
+          <p className="mb-2 text-sm font-bold uppercase tracking-wide text-zinc-500">{q.ask}</p>
+          <div className="mb-6 flex items-center gap-3">
+            {q.audio && <button onClick={() => new Audio(`/audio/${q.audio}`).play().catch(() => {})} aria-label="Hear it" className="rounded-2xl border-2 border-b-4 border-sky-300 px-4 py-2 text-xl text-sky-600 dark:border-sky-800">▶</button>}
+            <p className="text-lg">&ldquo;{q.english}&rdquo;</p>
+          </div>
+          <Tiles key={q.id} tiles={q.tiles} answer={q.answer} lang="th" onAnswer={(built) => record({ qid: q.id, order: built })} onContinue={next} />
+        </div>
       ) : q.kind === "mc" ? (
         <QuestionCard key={q.id} q={q} onAnswer={(chosen) => record({ qid: q.id, chosen })} onContinue={next} />
       ) : (

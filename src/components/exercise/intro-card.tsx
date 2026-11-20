@@ -20,7 +20,7 @@ export function IntroCard({ q, onContinue }: { q: IntroQ; onContinue: () => void
   }, [q.id, onContinue]);
   return (
     <div className="w-full max-w-md text-center">
-      <p className="text-sm font-bold uppercase tracking-wide text-sky-600">{q.name ? "New letter" : "New vowel"}</p>
+      <p className="text-sm font-bold uppercase tracking-wide text-sky-600">{q.label ?? (q.name ? "New letter" : "New vowel")}</p>
       <p lang="th" className="mt-6 font-[family-name:var(--font-thai)] text-8xl leading-tight">{q.big}</p>
       {q.name && <p lang="th" className="mt-2 font-[family-name:var(--font-thai)] text-3xl">{q.name}</p>}
       <p className="mt-2 text-2xl font-medium">{q.paiboon}</p>

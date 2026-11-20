@@ -1,55 +1,79 @@
 {
-  "_about": "Corrections to the model, as IPA in its own notation, so they go through the same Paiboon+ converter. An override wins over the model, but not over Wiktionary: enrich.py still holds any override Wiktionary disagrees with. Policy (owner, 2026-11-11): romanisation follows speech, not spelling, for tone; vowel length follows the dictionary, not casual speech. Facts come from Wiktionary's Paiboon rows (content/wiktionary-paiboon.json), not from the owner, who is the learner.",
-  "เขา": {
-    "ipa": "kh aw ˦˥",
-    "reason": "spoken high, spelled rising; romanisation follows speech"
-  },
-  "ฉัน": {
-    "ipa": "t͡ɕh a n ˦˥",
-    "reason": "spoken high, spelled rising; romanisation follows speech"
-  },
-  "ไหม": {
-    "ipa": "m aj ˦˥",
-    "reason": "spoken high, spelled rising; romanisation follows speech"
-  },
-  "ข้าว": {
-    "ipa": "kh aːw ˥˩",
-    "reason": "dictionary long vowel; the model's casual short form merges it with เข้า"
-  },
-  "ได้": {
-    "ipa": "d aːj ˥˩",
-    "reason": "dictionary long vowel; the model shortens it"
-  },
-  "ประเทศ": {
-    "ipa": "p r a ˨˩ . th eː t̚ ˥˩",
-    "reason": "the model adds a phantom third syllable"
-  },
-  "สบาย": {
-    "ipa": "s a ˨˩ . b aːj ˧",
-    "reason": "dictionary low tone on sà; the model gives mid"
-  },
-  "คุณ": {
-    "ipa": "kh u n ˧",
-    "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model read the compound-joining form kun-ná- (as in คุณภาพ)"
-  },
-  "เมื่อไหร่": {
-    "ipa": "m ɯa̯ ˥˩ . r aj ˨˩",
-    "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model produced mʉ̂a-hǎi-sǎa"
-  },
-  "เท่าไหร่": {
-    "ipa": "th aw ˥˩ . r aj ˨˩",
-    "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model produced tâo-hǎi-sǎa"
-  },
-  "ใช่": {
-    "ipa": "t͡ɕh aj ˥˩",
-    "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model read ช as d"
-  },
-  "เอา": {
-    "ipa": "ʔ aw ˧",
-    "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model gave no tone"
-  },
-  "จะ": {
-    "ipa": "t͡ɕ aʔ ˨˩",
-    "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model gave no tone"
-  }
+ "_about": "Corrections to the model, as IPA in its own notation, so they go through the same Paiboon+ converter. An override wins over the model, but not over Wiktionary: enrich.py still holds any override Wiktionary disagrees with. Policy (owner, 2026-11-11): romanisation follows speech, not spelling, for tone; vowel length follows the dictionary, not casual speech. Facts come from Wiktionary's Paiboon rows (content/wiktionary-paiboon.json), not from the owner, who is the learner.",
+ "เขา": {
+  "ipa": "kh aw ˦˥",
+  "reason": "spoken high, spelled rising; romanisation follows speech"
+ },
+ "ฉัน": {
+  "ipa": "t͡ɕh a n ˦˥",
+  "reason": "spoken high, spelled rising; romanisation follows speech"
+ },
+ "ไหม": {
+  "ipa": "m aj ˦˥",
+  "reason": "spoken high, spelled rising; romanisation follows speech"
+ },
+ "ข้าว": {
+  "ipa": "kh aːw ˥˩",
+  "reason": "dictionary long vowel; the model's casual short form merges it with เข้า"
+ },
+ "ได้": {
+  "ipa": "d aːj ˥˩",
+  "reason": "dictionary long vowel; the model shortens it"
+ },
+ "ประเทศ": {
+  "ipa": "p r a ˨˩ . th eː t̚ ˥˩",
+  "reason": "the model adds a phantom third syllable"
+ },
+ "สบาย": {
+  "ipa": "s a ˨˩ . b aːj ˧",
+  "reason": "dictionary low tone on sà; the model gives mid"
+ },
+ "คุณ": {
+  "ipa": "kh u n ˧",
+  "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model read the compound-joining form kun-ná- (as in คุณภาพ)"
+ },
+ "เมื่อไหร่": {
+  "ipa": "m ɯa̯ ˥˩ . r aj ˨˩",
+  "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model produced mʉ̂a-hǎi-sǎa"
+ },
+ "เท่าไหร่": {
+  "ipa": "th aw ˥˩ . r aj ˨˩",
+  "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model produced tâo-hǎi-sǎa"
+ },
+ "ใช่": {
+  "ipa": "t͡ɕh aj ˥˩",
+  "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model read ช as d"
+ },
+ "เอา": {
+  "ipa": "ʔ aw ˧",
+  "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model gave no tone"
+ },
+ "จะ": {
+  "ipa": "t͡ɕ aʔ ˨˩",
+  "reason": "model wrong; matches Wiktionary's Paiboon row (fetched 2026-11-12). The model gave no tone"
+ },
+ "ร้านอาหาร": {
+  "ipa": "r aː n ˦˥ . ʔ aː ˧ . h aː n ˩˩˦",
+  "reason": "model split ร้าน into two syllables (ráa-ná); Wiktionary Paiboon: ráan-aa-hǎan"
+ },
+ "รถเมล์": {
+  "ipa": "r o t̚ ˦˥ . m eː ˧",
+  "reason": "ล์ is silent (karan); model voiced it as -n. Wiktionary Paiboon: rót-mee"
+ },
+ "เครื่องบิน": {
+  "ipa": "kh r ɯa̯ ŋ ˥˩ . b i n ˧",
+  "reason": "model output had an onset the converter cannot read ('rɯ'); Wiktionary Paiboon: krʉ̂ʉang-bin"
+ },
+ "สามี": {
+  "ipa": "s aː ˩˩˦ . m iː ˧",
+  "reason": "model gave h for ม (sǎa-hǐi); Wiktionary Paiboon: sǎa-mii"
+ },
+ "แฟน": {
+  "ipa": "f ɛː n ˧",
+  "reason": "model made the vowel short; แ◌ here is long. Wiktionary Paiboon: fɛɛn"
+ },
+ "เหนื่อย": {
+  "ipa": "n ɯa̯ j ˨˩",
+  "reason": "ห is a silent tone leader before น; model voiced it (hʉ̀ʉan). Wiktionary Paiboon: nʉ̀ai"
+ }
 }

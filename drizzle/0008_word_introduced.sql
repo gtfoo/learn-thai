@@ -1,0 +1,1 @@
+ALTER TABLE `words` ADD `introduced_at` integer;

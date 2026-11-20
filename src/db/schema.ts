@@ -30,6 +30,9 @@ export const words = sqliteTable("words", {
   // Learning state. Owned by the app, never by the content import.
   status: text("status", { enum: ["new", "learning", "known"] }).notNull().default("new"),
   audioFile: text("audio_file"),
+  // Set when a word lesson that teaches this word is passed: the daily review
+  // then starts these new words before the rest (src/lib/srs.ts).
+  introducedAt: integer("introduced_at", { mode: "timestamp_ms" }),
   source: text("source").notNull().default("seed"),
   createdAt: createdAt(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),

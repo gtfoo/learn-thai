@@ -31,10 +31,12 @@ const setStatus = (thai: string[], status: string) => {
 };
 
 describe("import", () => {
-  test("all 42 validated sentences, one card each; a second import changes nothing", () => {
-    expect(C.importSentences(undefined, T0)).toEqual({ sentences: 42, inserted: 42, cardsCreated: 42, skipped: [] });
+  test("every validated sentence, one card each; a second import changes nothing", () => {
+    const N = C.CONTENT_SENTENCES.length;
+    expect(N).toBeGreaterThanOrEqual(103);
+    expect(C.importSentences(undefined, T0)).toEqual({ sentences: N, inserted: N, cardsCreated: N, skipped: [] });
     expect(C.importSentences(undefined, T0)).toMatchObject({ inserted: 0, cardsCreated: 0 });
-    expect(n("select count(*) n from cards where item_type = 'sentence'")).toBe(42);
+    expect(n("select count(*) n from cards where item_type = 'sentence'")).toBe(C.CONTENT_SENTENCES.length);
   });
 
   test("a sentence using a word not in the database is skipped, not half-imported", () => {
@@ -172,7 +174,7 @@ describe("exercises", () => {
 describe("sentence audio", () => {
   test("every imported sentence has its speaker's recording, on disk", () => {
     const rows = raw().prepare("select speaker, thai, audio_file from sentences").all() as { speaker: string; thai: string; audio_file: string | null }[];
-    expect(rows.length).toBe(42);
+    expect(rows.length).toBe(C.CONTENT_SENTENCES.length);
     for (const r of rows) {
       expect(r.audio_file).toBe(C.SPOKEN_MANIFEST[`${r.speaker}:${r.thai}`]);
       expect(fs.existsSync(path.join(process.cwd(), "public", "audio", r.audio_file!))).toBe(true);

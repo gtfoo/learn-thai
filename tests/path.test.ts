@@ -34,9 +34,9 @@ describe("the path", () => {
     expect((raw().prepare("select count(*) n from letters").get() as { n: number }).n).toBe(n);
   });
 
-  test("only unit 1 is open at the start, and its lessons unlock in order", () => {
+  test("only the first unit of each track is open at the start, and its lessons unlock in order", () => {
     const s = P.pathState();
-    expect(s.filter((u) => u.available).map((u) => u.id)).toEqual(["u1"]);
+    expect(s.filter((u) => u.available).map((u) => u.id)).toEqual(["u1", "w1"]);
     const u1 = s[0].lessons;
     expect(u1.map((l) => l.available)).toEqual([true, true, ...u1.slice(2).map(() => false)]);
   });

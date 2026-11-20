@@ -2166,5 +2166,2429 @@
   ],
   "pronunciation": "model",
   "verified": "wiktionary"
+ },
+ {
+  "thai": "ร้านอาหาร",
+  "english": "restaurant",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "ráan-aa-hǎan",
+  "syllables": [
+   {
+    "thai": "ร้าน",
+    "paiboon": "ráan",
+    "tone": "high",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "อา",
+    "paiboon": "aa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   },
+   {
+    "thai": "หาร",
+    "paiboon": "hǎan",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "override",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เมนู",
+  "english": "menu",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "mee-nuu",
+  "syllables": [
+   {
+    "thai": "เม",
+    "paiboon": "mee",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "นู",
+    "paiboon": "nuu",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "สั่ง",
+  "english": "to order",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "sàng",
+  "syllables": [
+   {
+    "thai": "สั่ง",
+    "paiboon": "sàng",
+    "tone": "low",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "จาน",
+  "english": "plate, dish",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "jaan",
+  "syllables": [
+   {
+    "thai": "จาน",
+    "paiboon": "jaan",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "แก้ว",
+  "english": "glass",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "gɛ̂ɛo",
+  "syllables": [
+   {
+    "thai": "แก้ว",
+    "paiboon": "gɛ̂ɛo",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ช้อน",
+  "english": "spoon",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "chɔ́ɔn",
+  "syllables": [
+   {
+    "thai": "ช้อน",
+    "paiboon": "chɔ́ɔn",
+    "tone": "high",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ส้อม",
+  "english": "fork",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "sɔ̂m",
+  "syllables": [
+   {
+    "thai": "ส้อม",
+    "paiboon": "sɔ̂m",
+    "tone": "falling",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ตะเกียบ",
+  "english": "chopsticks",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "dtà-gìiap",
+  "syllables": [
+   {
+    "thai": "ตะ",
+    "paiboon": "dtà",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": "mid"
+   },
+   {
+    "thai": "เกียบ",
+    "paiboon": "gìiap",
+    "tone": "low",
+    "long": true,
+    "live": false,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ก๋วยเตี๋ยว",
+  "english": "noodle soup",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "gǔai-dtǐao",
+  "syllables": [
+   {
+    "thai": "ก๋วย",
+    "paiboon": "gǔai",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   },
+   {
+    "thai": "เตี๋ยว",
+    "paiboon": "dtǐao",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ผัดไทย",
+  "english": "pad thai",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "pàt-tai",
+  "syllables": [
+   {
+    "thai": "ผัด",
+    "paiboon": "pàt",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": "high"
+   },
+   {
+    "thai": "ไทย",
+    "paiboon": "tai",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ไข่",
+  "english": "egg",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "kài",
+  "syllables": [
+   {
+    "thai": "ไข่",
+    "paiboon": "kài",
+    "tone": "low",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เนื้อ",
+  "english": "beef, meat",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "nʉ́ʉa",
+  "syllables": [
+   {
+    "thai": "เนื้อ",
+    "paiboon": "nʉ́ʉa",
+    "tone": "high",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "กุ้ง",
+  "english": "shrimp",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "gûng",
+  "syllables": [
+   {
+    "thai": "กุ้ง",
+    "paiboon": "gûng",
+    "tone": "falling",
+    "long": false,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ผัก",
+  "english": "vegetables",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "pàk",
+  "syllables": [
+   {
+    "thai": "ผัก",
+    "paiboon": "pàk",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ผลไม้",
+  "english": "fruit",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "pǒn-lá-máai",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "pǒn",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "lá",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "máai",
+    "tone": "high",
+    "long": true,
+    "live": true,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "น้ำแข็ง",
+  "english": "ice",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "nám-kɛ̌ng",
+  "syllables": [
+   {
+    "thai": "น้ำ",
+    "paiboon": "nám",
+    "tone": "high",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "แข็ง",
+    "paiboon": "kɛ̌ng",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ชา",
+  "english": "tea",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "chaa",
+  "syllables": [
+   {
+    "thai": "ชา",
+    "paiboon": "chaa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เบียร์",
+  "english": "beer",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "biia",
+  "syllables": [
+   {
+    "thai": "เบียร์",
+    "paiboon": "biia",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "หวาน",
+  "english": "sweet",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "wǎan",
+  "syllables": [
+   {
+    "thai": "หวาน",
+    "paiboon": "wǎan",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เค็ม",
+  "english": "salty",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "kem",
+  "syllables": [
+   {
+    "thai": "เค็ม",
+    "paiboon": "kem",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เปรี้ยว",
+  "english": "sour",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "bprîao",
+  "syllables": [
+   {
+    "thai": "เปรี้ยว",
+    "paiboon": "bprîao",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "อิ่ม",
+  "english": "full (after eating)",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "ìm",
+  "syllables": [
+   {
+    "thai": "อิ่ม",
+    "paiboon": "ìm",
+    "tone": "low",
+    "long": false,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "หิว",
+  "english": "hungry",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "hǐu",
+  "syllables": [
+   {
+    "thai": "หิว",
+    "paiboon": "hǐu",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "จ่าย",
+  "english": "to pay",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "jàai",
+  "syllables": [
+   {
+    "thai": "จ่าย",
+    "paiboon": "jàai",
+    "tone": "low",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ราคา",
+  "english": "price",
+  "tags": [
+   "food"
+  ],
+  "paiboon": "raa-kaa",
+  "syllables": [
+   {
+    "thai": "รา",
+    "paiboon": "raa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "คา",
+    "paiboon": "kaa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "รถ",
+  "english": "car, vehicle",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "rót",
+  "syllables": [
+   {
+    "thai": "รถ",
+    "paiboon": "rót",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "รถเมล์",
+  "english": "bus",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "rót-mee",
+  "syllables": [
+   {
+    "thai": "รถ",
+    "paiboon": "rót",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "เมล์",
+    "paiboon": "mee",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "override",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "รถไฟ",
+  "english": "train",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "rót-fai",
+  "syllables": [
+   {
+    "thai": "รถ",
+    "paiboon": "rót",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "ไฟ",
+    "paiboon": "fai",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เครื่องบิน",
+  "english": "airplane",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "krʉ̂ʉang-bin",
+  "syllables": [
+   {
+    "thai": "เครื่อง",
+    "paiboon": "krʉ̂ʉang",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "บิน",
+    "paiboon": "bin",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "override",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "แท็กซี่",
+  "english": "taxi",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "tɛ́k-sîi",
+  "syllables": [
+   {
+    "thai": "แท็ก",
+    "paiboon": "tɛ́k",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "ซี่",
+    "paiboon": "sîi",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "สนามบิน",
+  "english": "airport",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "sà-nǎam-bin",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "sà",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "nǎam",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "bin",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "สถานี",
+  "english": "station",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "sà-tǎa-nii",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "sà",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "tǎa",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "nii",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "โรงแรม",
+  "english": "hotel",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "roong-rɛɛm",
+  "syllables": [
+   {
+    "thai": "โรง",
+    "paiboon": "roong",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "แรม",
+    "paiboon": "rɛɛm",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ถนน",
+  "english": "road, street",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "tà-nǒn",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "tà",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "nǒn",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ตรงไป",
+  "english": "go straight",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "dtrong-bpai",
+  "syllables": [
+   {
+    "thai": "ตรง",
+    "paiboon": "dtrong",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "mid"
+   },
+   {
+    "thai": "ไป",
+    "paiboon": "bpai",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": null
+ },
+ {
+  "thai": "เลี้ยว",
+  "english": "to turn",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "líao",
+  "syllables": [
+   {
+    "thai": "เลี้ยว",
+    "paiboon": "líao",
+    "tone": "high",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ข้างหน้า",
+  "english": "in front, ahead",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "kâang-nâa",
+  "syllables": [
+   {
+    "thai": "ข้าง",
+    "paiboon": "kâang",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   },
+   {
+    "thai": "หน้า",
+    "paiboon": "nâa",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ข้างหลัง",
+  "english": "behind",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "kâang-lǎng",
+  "syllables": [
+   {
+    "thai": "ข้าง",
+    "paiboon": "kâang",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   },
+   {
+    "thai": "หลัง",
+    "paiboon": "lǎng",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "จอด",
+  "english": "to stop, to park",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "jɔ̀ɔt",
+  "syllables": [
+   {
+    "thai": "จอด",
+    "paiboon": "jɔ̀ɔt",
+    "tone": "low",
+    "long": true,
+    "live": false,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ถึง",
+  "english": "to arrive, to reach",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "tʉ̌ng",
+  "syllables": [
+   {
+    "thai": "ถึง",
+    "paiboon": "tʉ̌ng",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ออก",
+  "english": "to go out, to leave",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "ɔ̀ɔk",
+  "syllables": [
+   {
+    "thai": "ออก",
+    "paiboon": "ɔ̀ɔk",
+    "tone": "low",
+    "long": true,
+    "live": false,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ทาง",
+  "english": "way, route",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "taang",
+  "syllables": [
+   {
+    "thai": "ทาง",
+    "paiboon": "taang",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "แผนที่",
+  "english": "map",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "pɛ̌ɛn-tîi",
+  "syllables": [
+   {
+    "thai": "แผน",
+    "paiboon": "pɛ̌ɛn",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   },
+   {
+    "thai": "ที่",
+    "paiboon": "tîi",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ตลาด",
+  "english": "market",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "dtà-làat",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "dtà",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "làat",
+    "tone": "low",
+    "long": true,
+    "live": false,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "โรงพยาบาล",
+  "english": "hospital",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "roong-pá-yaa-baan",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "roong",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "pá",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "yaa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "baan",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ร้าน",
+  "english": "shop",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "ráan",
+  "syllables": [
+   {
+    "thai": "ร้าน",
+    "paiboon": "ráan",
+    "tone": "high",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ห้าง",
+  "english": "shopping mall",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "hâang",
+  "syllables": [
+   {
+    "thai": "ห้าง",
+    "paiboon": "hâang",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เดิน",
+  "english": "to walk",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "dəən",
+  "syllables": [
+   {
+    "thai": "เดิน",
+    "paiboon": "dəən",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ขับ",
+  "english": "to drive",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "kàp",
+  "syllables": [
+   {
+    "thai": "ขับ",
+    "paiboon": "kàp",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ตั๋ว",
+  "english": "ticket",
+  "tags": [
+   "getting around"
+  ],
+  "paiboon": "dtǔua",
+  "syllables": [
+   {
+    "thai": "ตั๋ว",
+    "paiboon": "dtǔua",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เช้า",
+  "english": "morning",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "cháao",
+  "syllables": [
+   {
+    "thai": "เช้า",
+    "paiboon": "cháao",
+    "tone": "high",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "บ่าย",
+  "english": "afternoon",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "bàai",
+  "syllables": [
+   {
+    "thai": "บ่าย",
+    "paiboon": "bàai",
+    "tone": "low",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "คืน",
+  "english": "night",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "kʉʉn",
+  "syllables": [
+   {
+    "thai": "คืน",
+    "paiboon": "kʉʉn",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ชั่วโมง",
+  "english": "hour",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "chûua-moong",
+  "syllables": [
+   {
+    "thai": "ชั่ว",
+    "paiboon": "chûua",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "โมง",
+    "paiboon": "moong",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "นาที",
+  "english": "minute",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "naa-tii",
+  "syllables": [
+   {
+    "thai": "นา",
+    "paiboon": "naa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "ที",
+    "paiboon": "tii",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "สัปดาห์",
+  "english": "week",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "sàp-daa",
+  "syllables": [
+   {
+    "thai": "สัป",
+    "paiboon": "sàp",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": "high"
+   },
+   {
+    "thai": "ดาห์",
+    "paiboon": "daa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เดือน",
+  "english": "month",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "dʉʉan",
+  "syllables": [
+   {
+    "thai": "เดือน",
+    "paiboon": "dʉʉan",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ปี",
+  "english": "year",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "bpii",
+  "syllables": [
+   {
+    "thai": "ปี",
+    "paiboon": "bpii",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ทุกวัน",
+  "english": "every day",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "túk-wan",
+  "syllables": [
+   {
+    "thai": "ทุก",
+    "paiboon": "túk",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "วัน",
+    "paiboon": "wan",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ตื่น",
+  "english": "to wake up",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "dtʉ̀ʉn",
+  "syllables": [
+   {
+    "thai": "ตื่น",
+    "paiboon": "dtʉ̀ʉn",
+    "tone": "low",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "นอน",
+  "english": "to sleep, to lie down",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "nɔɔn",
+  "syllables": [
+   {
+    "thai": "นอน",
+    "paiboon": "nɔɔn",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "อาบน้ำ",
+  "english": "to shower, to bathe",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "àap-náam",
+  "syllables": [
+   {
+    "thai": "อาบ",
+    "paiboon": "àap",
+    "tone": "low",
+    "long": true,
+    "live": false,
+    "consonantClass": "mid"
+   },
+   {
+    "thai": "น้ำ",
+    "paiboon": "náam",
+    "tone": "high",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ทำงาน",
+  "english": "to work",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "tam-ngaan",
+  "syllables": [
+   {
+    "thai": "ทำ",
+    "paiboon": "tam",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "งาน",
+    "paiboon": "ngaan",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เรียน",
+  "english": "to study",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "riian",
+  "syllables": [
+   {
+    "thai": "เรียน",
+    "paiboon": "riian",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ห้อง",
+  "english": "room",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "hɔ̂ng",
+  "syllables": [
+   {
+    "thai": "ห้อง",
+    "paiboon": "hɔ̂ng",
+    "tone": "falling",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ฝน",
+  "english": "rain",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "fǒn",
+  "syllables": [
+   {
+    "thai": "ฝน",
+    "paiboon": "fǒn",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "อากาศ",
+  "english": "weather, air",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "aa-gàat",
+  "syllables": [
+   {
+    "thai": "อา",
+    "paiboon": "aa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   },
+   {
+    "thai": "กาศ",
+    "paiboon": "gàat",
+    "tone": "low",
+    "long": true,
+    "live": false,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "วันจันทร์",
+  "english": "Monday",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "wan-jan",
+  "syllables": [
+   {
+    "thai": "วัน",
+    "paiboon": "wan",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "จันทร์",
+    "paiboon": "jan",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": null
+ },
+ {
+  "thai": "วันเสาร์",
+  "english": "Saturday",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "wan-sǎo",
+  "syllables": [
+   {
+    "thai": "วัน",
+    "paiboon": "wan",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "เสาร์",
+    "paiboon": "sǎo",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": null
+ },
+ {
+  "thai": "วันอาทิตย์",
+  "english": "Sunday",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "wan-aa-tít",
+  "syllables": [
+   {
+    "thai": "วัน",
+    "paiboon": "wan",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "อา",
+    "paiboon": "aa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   },
+   {
+    "thai": "ทิตย์",
+    "paiboon": "tít",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": null
+ },
+ {
+  "thai": "เวลา",
+  "english": "time",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "wee-laa",
+  "syllables": [
+   {
+    "thai": "เว",
+    "paiboon": "wee",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "ลา",
+    "paiboon": "laa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "กลับ",
+  "english": "to go back, to return",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "glàp",
+  "syllables": [
+   {
+    "thai": "กลับ",
+    "paiboon": "glàp",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ว่าง",
+  "english": "free, not busy",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "wâang",
+  "syllables": [
+   {
+    "thai": "ว่าง",
+    "paiboon": "wâang",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ยุ่ง",
+  "english": "busy",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "yûng",
+  "syllables": [
+   {
+    "thai": "ยุ่ง",
+    "paiboon": "yûng",
+    "tone": "falling",
+    "long": false,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เสร็จ",
+  "english": "to finish, done",
+  "tags": [
+   "daily life"
+  ],
+  "paiboon": "sèt",
+  "syllables": [
+   {
+    "thai": "เสร็จ",
+    "paiboon": "sèt",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ลูก",
+  "english": "child (son or daughter)",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "lûuk",
+  "syllables": [
+   {
+    "thai": "ลูก",
+    "paiboon": "lûuk",
+    "tone": "falling",
+    "long": true,
+    "live": false,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "น้อง",
+  "english": "younger sibling",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "nɔ́ɔng",
+  "syllables": [
+   {
+    "thai": "น้อง",
+    "paiboon": "nɔ́ɔng",
+    "tone": "high",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "สามี",
+  "english": "husband",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "sǎa-mii",
+  "syllables": [
+   {
+    "thai": "สา",
+    "paiboon": "sǎa",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   },
+   {
+    "thai": "มี",
+    "paiboon": "mii",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "override",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ภรรยา",
+  "english": "wife",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "pan-rá-yaa",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "pan",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "rá",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "yaa",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "แฟน",
+  "english": "boyfriend, girlfriend",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "fɛɛn",
+  "syllables": [
+   {
+    "thai": "แฟน",
+    "paiboon": "fɛɛn",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "override",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ครอบครัว",
+  "english": "family",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "krɔ̂ɔp-kruua",
+  "syllables": [
+   {
+    "thai": "ครอบ",
+    "paiboon": "krɔ̂ɔp",
+    "tone": "falling",
+    "long": true,
+    "live": false,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "ครัว",
+    "paiboon": "kruua",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เด็ก",
+  "english": "child",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "dèk",
+  "syllables": [
+   {
+    "thai": "เด็ก",
+    "paiboon": "dèk",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ผู้ชาย",
+  "english": "man",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "pûu-chaai",
+  "syllables": [
+   {
+    "thai": "ผู้",
+    "paiboon": "pûu",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   },
+   {
+    "thai": "ชาย",
+    "paiboon": "chaai",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ผู้หญิง",
+  "english": "woman",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "pûu-yǐng",
+  "syllables": [
+   {
+    "thai": "ผู้",
+    "paiboon": "pûu",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   },
+   {
+    "thai": "หญิง",
+    "paiboon": "yǐng",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ครู",
+  "english": "teacher",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "kruu",
+  "syllables": [
+   {
+    "thai": "ครู",
+    "paiboon": "kruu",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "หมอ",
+  "english": "doctor",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "mɔ̌ɔ",
+  "syllables": [
+   {
+    "thai": "หมอ",
+    "paiboon": "mɔ̌ɔ",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ดีใจ",
+  "english": "glad, happy",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "dii-jai",
+  "syllables": [
+   {
+    "thai": "ดี",
+    "paiboon": "dii",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   },
+   {
+    "thai": "ใจ",
+    "paiboon": "jai",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เสียใจ",
+  "english": "sorry, sad",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "sǐia-jai",
+  "syllables": [
+   {
+    "thai": "เสีย",
+    "paiboon": "sǐia",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   },
+   {
+    "thai": "ใจ",
+    "paiboon": "jai",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เหนื่อย",
+  "english": "tired",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "nʉ̀ai",
+  "syllables": [
+   {
+    "thai": "เหนื่อย",
+    "paiboon": "nʉ̀ai",
+    "tone": "low",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "override",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "สบาย",
+  "english": "comfortable, well",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "sà-baai",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "sà",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "baai",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "override",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "กลัว",
+  "english": "afraid",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "gluua",
+  "syllables": [
+   {
+    "thai": "กลัว",
+    "paiboon": "gluua",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "รัก",
+  "english": "to love",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "rák",
+  "syllables": [
+   {
+    "thai": "รัก",
+    "paiboon": "rák",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "คิดถึง",
+  "english": "to miss (someone)",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "kít-tʉ̌ng",
+  "syllables": [
+   {
+    "thai": "คิด",
+    "paiboon": "kít",
+    "tone": "high",
+    "long": false,
+    "live": false,
+    "consonantClass": "low"
+   },
+   {
+    "thai": "ถึง",
+    "paiboon": "tʉ̌ng",
+    "tone": "rising",
+    "long": false,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "โกรธ",
+  "english": "angry",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "gròot",
+  "syllables": [
+   {
+    "thai": "โกรธ",
+    "paiboon": "gròot",
+    "tone": "low",
+    "long": true,
+    "live": false,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "สนุก",
+  "english": "fun",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "sà-nùk",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "sà",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "nùk",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "เบื่อ",
+  "english": "bored",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "bʉ̀ʉa",
+  "syllables": [
+   {
+    "thai": "เบื่อ",
+    "paiboon": "bʉ̀ʉa",
+    "tone": "low",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ใจดี",
+  "english": "kind",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "jai-dii",
+  "syllables": [
+   {
+    "thai": "ใจ",
+    "paiboon": "jai",
+    "tone": "mid",
+    "long": false,
+    "live": true,
+    "consonantClass": "mid"
+   },
+   {
+    "thai": "ดี",
+    "paiboon": "dii",
+    "tone": "mid",
+    "long": true,
+    "live": true,
+    "consonantClass": "mid"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ตลก",
+  "english": "funny",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "dtà-lòk",
+  "syllables": [
+   {
+    "thai": null,
+    "paiboon": "dtà",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   },
+   {
+    "thai": null,
+    "paiboon": "lòk",
+    "tone": "low",
+    "long": false,
+    "live": false,
+    "consonantClass": null
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "สูง",
+  "english": "tall, high",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "sǔung",
+  "syllables": [
+   {
+    "thai": "สูง",
+    "paiboon": "sǔung",
+    "tone": "rising",
+    "long": true,
+    "live": true,
+    "consonantClass": "high"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
+ },
+ {
+  "thai": "ชื่อ",
+  "english": "name",
+  "tags": [
+   "people"
+  ],
+  "paiboon": "chʉ̂ʉ",
+  "syllables": [
+   {
+    "thai": "ชื่อ",
+    "paiboon": "chʉ̂ʉ",
+    "tone": "falling",
+    "long": true,
+    "live": true,
+    "consonantClass": "low"
+   }
+  ],
+  "pronunciation": "model",
+  "verified": "wiktionary"
  }
 ]

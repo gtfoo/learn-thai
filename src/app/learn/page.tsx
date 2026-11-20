@@ -13,8 +13,8 @@ export default function LearnPage() {
         <Link href="/" className="font-bold text-emerald-700 dark:text-emerald-400">← Home</Link>
         <Link href="/words" className="text-zinc-500 underline">Your words</Link>
       </nav>
-      <h1 className="mb-1 text-2xl font-bold">Script refresher</h1>
-      <p className="mb-8 text-sm text-zinc-500">Each unit starts with a quick check: get 5 of 6 and you can skip it. Letters you miss come back in your daily review.</p>
+      <h1 className="mb-1 text-2xl font-bold">Learn</h1>
+      <p className="mb-8 text-sm text-zinc-500">Two paths, each unlocking in its own order. Every unit starts with a quick check: get 5 of 6 and you can skip it.</p>
       <Suspense fallback={<p className="text-sm text-zinc-500">Loading your path…</p>}>
         <Path />
       </Suspense>
@@ -24,8 +24,20 @@ export default function LearnPage() {
 
 async function Path() {
   await connection();
-  const units = pathState();
+  const all = pathState();
   return (
+    <div className="space-y-10">
+      <Track title="Words" note="Topic units. Words from a passed lesson join your daily review first." units={all.filter((u) => u.track === "words")} />
+      <Track title="Script refresher" note="Letters, vowels and tones. Letters you miss come back in your daily review." units={all.filter((u) => u.track === "script")} />
+    </div>
+  );
+}
+
+function Track({ title, note, units }: { title: string; note: string; units: ReturnType<typeof pathState> }) {
+  return (
+    <section>
+      <h2 className="text-xl font-bold">{title}</h2>
+      <p className="mb-4 text-sm text-zinc-500">{note}</p>
     <ol className="space-y-6">
       {units.map((u, ui) => (
         <li key={u.id} className={`rounded-3xl border-2 p-5 ${u.known ? "border-emerald-300 dark:border-emerald-800" : u.available ? "border-sky-300 dark:border-sky-800" : "border-zinc-200 opacity-60 dark:border-zinc-800"}`}>
@@ -55,5 +67,6 @@ async function Path() {
         </li>
       ))}
     </ol>
+    </section>
   );
 }

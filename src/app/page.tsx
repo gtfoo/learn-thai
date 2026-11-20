@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { UNITS } from "@/lib/lessons";
 import { pathState } from "@/lib/path";
 import { session } from "@/lib/srs";
 import { REST_DAYS_PER_WEEK, streakNow, WEEKLY_GOAL } from "@/lib/streak";
@@ -32,9 +31,14 @@ async function Dashboard() {
 
   // The next thing on the path: the first open unit not yet done, and in it
   // its first open lesson not yet passed (the check first, if never tried).
-  const unit = units.find((u) => u.available && !u.known);
+  const script = units.filter((u) => u.track === "script");
+  const unit = script.find((u) => u.available && !u.known);
   const lesson = unit?.lessons.find((l) => l.available && !l.passed);
-  const unitNo = unit ? UNITS.findIndex((u) => u.id === unit.id) + 1 : 0;
+  const unitNo = unit ? script.findIndex((u) => u.id === unit.id) + 1 : 0;
+  // The words track has its own next lesson: skip the test-out, since its words are new.
+  const wordUnits = units.filter((u) => u.track === "words");
+  const wUnit = wordUnits.find((u) => u.available && !u.known);
+  const wLesson = wUnit?.lessons.find((l) => l.kind === "lesson" && l.available && !l.passed);
 
   return (
     <div className="mt-6 space-y-4">
@@ -76,6 +80,14 @@ async function Dashboard() {
           <p className="text-xs font-bold uppercase tracking-wide text-sky-700 dark:text-sky-400">Your path</p>
           <p className="mt-1 text-lg font-bold">Every unit done ✓</p>
           <p className="text-sm text-zinc-500">Lessons stay open for practice</p>
+        </Link>
+      )}
+
+      {wUnit && wLesson && (
+        <Link href={`/learn/${wLesson.id}`} className="block rounded-3xl border-2 border-b-4 border-emerald-300 p-5 dark:border-emerald-800">
+          <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Learn new words</p>
+          <p className="mt-1 text-lg font-bold">{wUnit.title}</p>
+          <p className="text-sm text-zinc-500">Lesson {wLesson.index} of {wUnit.lessons.filter((l) => l.kind === "lesson").length} · they join your daily review once passed</p>
         </Link>
       )}
 

@@ -863,5 +863,1232 @@
    "ครับ"
   ],
   "batch": "001"
+ },
+ {
+  "thai": "ผมหิวมากครับ",
+  "english": "I'm very hungry.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "หิว",
+   "มาก",
+   "ครับ"
+  ],
+  "paiboon": "pǒm hǐu mâak kráp",
+  "words": [
+   "ผม",
+   "หิว",
+   "มาก",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "คุณจะสั่งอะไรคะ",
+  "english": "What will you order?",
+  "speaker": "pa-noi",
+  "tokens": [
+   "คุณ",
+   "จะ",
+   "สั่ง",
+   "อะไร",
+   "คะ"
+  ],
+  "paiboon": "kun jà sàng à-rai ká",
+  "words": [
+   "คุณ",
+   "จะ",
+   "สั่ง",
+   "อะไร",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมอยากกินก๋วยเตี๋ยวครับ",
+  "english": "I want to eat noodle soup.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "อยาก",
+   "กิน",
+   "ก๋วยเตี๋ยว",
+   "ครับ"
+  ],
+  "paiboon": "pǒm yàak gin gǔai-dtǐao kráp",
+  "words": [
+   "ผม",
+   "อยาก",
+   "กิน",
+   "ก๋วยเตี๋ยว",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ไม่เผ็ดได้ไหมครับ",
+  "english": "Can it be not spicy?",
+  "speaker": "somchai",
+  "tokens": [
+   "ไม่",
+   "เผ็ด",
+   "ได้",
+   "ไหม",
+   "ครับ"
+  ],
+  "paiboon": "mâi pèt dâai mái kráp",
+  "words": [
+   "ไม่",
+   "เผ็ด",
+   "ได้",
+   "ไหม",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผัดไทยอร่อยมากค่ะ",
+  "english": "The pad thai is very tasty.",
+  "speaker": "malee",
+  "tokens": [
+   "ผัดไทย",
+   "อร่อย",
+   "มาก",
+   "ค่ะ"
+  ],
+  "paiboon": "pàt-tai à-rɔ̀i mâak kâ",
+  "words": [
+   "ผัดไทย",
+   "อร่อย",
+   "มาก",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฉันชอบกินผักค่ะ",
+  "english": "I like eating vegetables.",
+  "speaker": "malee",
+  "tokens": [
+   "ฉัน",
+   "ชอบ",
+   "กิน",
+   "ผัก",
+   "ค่ะ"
+  ],
+  "paiboon": "chán chɔ̂ɔp gin pàk kâ",
+  "words": [
+   "ฉัน",
+   "ชอบ",
+   "กิน",
+   "ผัก",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ขอน้ำแข็งครับ",
+  "english": "Ice, please.",
+  "speaker": "somchai",
+  "tokens": [
+   "ขอ",
+   "น้ำแข็ง",
+   "ครับ"
+  ],
+  "paiboon": "kɔ̌ɔ nám-kɛ̌ng kráp",
+  "words": [
+   "ขอ",
+   "น้ำแข็ง",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ขอเมนูครับ",
+  "english": "The menu, please.",
+  "speaker": "somchai",
+  "tokens": [
+   "ขอ",
+   "เมนู",
+   "ครับ"
+  ],
+  "paiboon": "kɔ̌ɔ mee-nuu kráp",
+  "words": [
+   "ขอ",
+   "เมนู",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "กาแฟหวานไหมคะ",
+  "english": "Is the coffee sweet?",
+  "speaker": "malee",
+  "tokens": [
+   "กาแฟ",
+   "หวาน",
+   "ไหม",
+   "คะ"
+  ],
+  "paiboon": "gaa-fɛɛ wǎan mái ká",
+  "words": [
+   "กาแฟ",
+   "หวาน",
+   "ไหม",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ราคาเท่าไหร่ครับ",
+  "english": "How much is it?",
+  "speaker": "somchai",
+  "tokens": [
+   "ราคา",
+   "เท่าไหร่",
+   "ครับ"
+  ],
+  "paiboon": "raa-kaa tâo-rài kráp",
+  "words": [
+   "ราคา",
+   "เท่าไหร่",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ห้าสิบบาทค่ะ",
+  "english": "Fifty baht.",
+  "speaker": "pa-noi",
+  "tokens": [
+   "ห้า",
+   "สิบ",
+   "บาท",
+   "ค่ะ"
+  ],
+  "paiboon": "hâa sìp bàat kâ",
+  "words": [
+   "ห้า",
+   "สิบ",
+   "บาท",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมอิ่มแล้วครับ",
+  "english": "I'm full.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "อิ่ม",
+   "แล้ว",
+   "ครับ"
+  ],
+  "paiboon": "pǒm ìm lɛ́ɛo kráp",
+  "words": [
+   "ผม",
+   "อิ่ม",
+   "แล้ว",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฉันจะจ่ายเงินค่ะ",
+  "english": "I'll pay.",
+  "speaker": "malee",
+  "tokens": [
+   "ฉัน",
+   "จะ",
+   "จ่าย",
+   "เงิน",
+   "ค่ะ"
+  ],
+  "paiboon": "chán jà jàai ngən kâ",
+  "words": [
+   "ฉัน",
+   "จะ",
+   "จ่าย",
+   "เงิน",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "คุณอยากดื่มชาไหมคะ",
+  "english": "Would you like some tea?",
+  "speaker": "malee",
+  "tokens": [
+   "คุณ",
+   "อยาก",
+   "ดื่ม",
+   "ชา",
+   "ไหม",
+   "คะ"
+  ],
+  "paiboon": "kun yàak dʉ̀ʉm chaa mái ká",
+  "words": [
+   "คุณ",
+   "อยาก",
+   "ดื่ม",
+   "ชา",
+   "ไหม",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมไม่ดื่มเบียร์ครับ",
+  "english": "I don't drink beer.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "ไม่",
+   "ดื่ม",
+   "เบียร์",
+   "ครับ"
+  ],
+  "paiboon": "pǒm mâi dʉ̀ʉm biia kráp",
+  "words": [
+   "ผม",
+   "ไม่",
+   "ดื่ม",
+   "เบียร์",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "กุ้งนี้แพงมากค่ะ",
+  "english": "This shrimp is very expensive.",
+  "speaker": "pa-noi",
+  "tokens": [
+   "กุ้ง",
+   "นี้",
+   "แพง",
+   "มาก",
+   "ค่ะ"
+  ],
+  "paiboon": "gûng níi pɛɛng mâak kâ",
+  "words": [
+   "กุ้ง",
+   "นี้",
+   "แพง",
+   "มาก",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมจะไปสนามบินครับ",
+  "english": "I'm going to the airport.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "จะ",
+   "ไป",
+   "สนามบิน",
+   "ครับ"
+  ],
+  "paiboon": "pǒm jà bpai sà-nǎam-bin kráp",
+  "words": [
+   "ผม",
+   "จะ",
+   "ไป",
+   "สนามบิน",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ตรงไปแล้วเลี้ยวซ้ายครับ",
+  "english": "Go straight, then turn left.",
+  "speaker": "khun-wit",
+  "tokens": [
+   "ตรงไป",
+   "แล้ว",
+   "เลี้ยว",
+   "ซ้าย",
+   "ครับ"
+  ],
+  "paiboon": "dtrong-bpai lɛ́ɛo líao sáai kráp",
+  "words": [
+   "ตรงไป",
+   "แล้ว",
+   "เลี้ยว",
+   "ซ้าย",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "จอดข้างหน้าค่ะ",
+  "english": "Stop up ahead.",
+  "speaker": "malee",
+  "tokens": [
+   "จอด",
+   "ข้างหน้า",
+   "ค่ะ"
+  ],
+  "paiboon": "jɔ̀ɔt kâang-nâa kâ",
+  "words": [
+   "จอด",
+   "ข้างหน้า",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "โรงแรมอยู่ใกล้ไหมคะ",
+  "english": "Is the hotel near?",
+  "speaker": "malee",
+  "tokens": [
+   "โรงแรม",
+   "อยู่",
+   "ใกล้",
+   "ไหม",
+   "คะ"
+  ],
+  "paiboon": "roong-rɛɛm yùu glâi mái ká",
+  "words": [
+   "โรงแรม",
+   "อยู่",
+   "ใกล้",
+   "ไหม",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สถานีรถไฟอยู่ที่ไหนครับ",
+  "english": "Where is the train station?",
+  "speaker": "somchai",
+  "tokens": [
+   "สถานี",
+   "รถไฟ",
+   "อยู่",
+   "ที่ไหน",
+   "ครับ"
+  ],
+  "paiboon": "sà-tǎa-nii rót-fai yùu tîi-nǎi kráp",
+  "words": [
+   "สถานี",
+   "รถไฟ",
+   "อยู่",
+   "ที่ไหน",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ตลาดไกลมากครับ",
+  "english": "The market is very far.",
+  "speaker": "khun-wit",
+  "tokens": [
+   "ตลาด",
+   "ไกล",
+   "มาก",
+   "ครับ"
+  ],
+  "paiboon": "dtà-làat glai mâak kráp",
+  "words": [
+   "ตลาด",
+   "ไกล",
+   "มาก",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฉันเดินไปได้ค่ะ",
+  "english": "I can walk there.",
+  "speaker": "malee",
+  "tokens": [
+   "ฉัน",
+   "เดิน",
+   "ไป",
+   "ได้",
+   "ค่ะ"
+  ],
+  "paiboon": "chán dəən bpai dâai kâ",
+  "words": [
+   "ฉัน",
+   "เดิน",
+   "ไป",
+   "ได้",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมขับรถไม่ได้ครับ",
+  "english": "I can't drive.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "ขับ",
+   "รถ",
+   "ไม่",
+   "ได้",
+   "ครับ"
+  ],
+  "paiboon": "pǒm kàp rót mâi dâai kráp",
+  "words": [
+   "ผม",
+   "ขับ",
+   "รถ",
+   "ไม่",
+   "ได้",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ตั๋วรถไฟราคาเท่าไหร่คะ",
+  "english": "How much is a train ticket?",
+  "speaker": "malee",
+  "tokens": [
+   "ตั๋ว",
+   "รถไฟ",
+   "ราคา",
+   "เท่าไหร่",
+   "คะ"
+  ],
+  "paiboon": "dtǔua rót-fai raa-kaa tâo-rài ká",
+  "words": [
+   "ตั๋ว",
+   "รถไฟ",
+   "ราคา",
+   "เท่าไหร่",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมไม่มีแผนที่ครับ",
+  "english": "I don't have a map.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "ไม่",
+   "มี",
+   "แผนที่",
+   "ครับ"
+  ],
+  "paiboon": "pǒm mâi mii pɛ̌ɛn-tîi kráp",
+  "words": [
+   "ผม",
+   "ไม่",
+   "มี",
+   "แผนที่",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ห้องน้ำอยู่ข้างหลังค่ะ",
+  "english": "The toilet is at the back.",
+  "speaker": "pa-noi",
+  "tokens": [
+   "ห้องน้ำ",
+   "อยู่",
+   "ข้างหลัง",
+   "ค่ะ"
+  ],
+  "paiboon": "hɔ̂ng-náam yùu kâang-lǎng kâ",
+  "words": [
+   "ห้องน้ำ",
+   "อยู่",
+   "ข้างหลัง",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เราถึงแล้วครับ",
+  "english": "We've arrived.",
+  "speaker": "khun-wit",
+  "tokens": [
+   "เรา",
+   "ถึง",
+   "แล้ว",
+   "ครับ"
+  ],
+  "paiboon": "rao tʉ̌ng lɛ́ɛo kráp",
+  "words": [
+   "เรา",
+   "ถึง",
+   "แล้ว",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "รถเมล์มาแล้วค่ะ",
+  "english": "The bus is here.",
+  "speaker": "malee",
+  "tokens": [
+   "รถเมล์",
+   "มา",
+   "แล้ว",
+   "ค่ะ"
+  ],
+  "paiboon": "rót-mee maa lɛ́ɛo kâ",
+  "words": [
+   "รถเมล์",
+   "มา",
+   "แล้ว",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "โรงพยาบาลอยู่ทางขวาครับ",
+  "english": "The hospital is on the right.",
+  "speaker": "khun-wit",
+  "tokens": [
+   "โรงพยาบาล",
+   "อยู่",
+   "ทาง",
+   "ขวา",
+   "ครับ"
+  ],
+  "paiboon": "roong-pá-yaa-baan yùu taang kwǎa kráp",
+  "words": [
+   "โรงพยาบาล",
+   "อยู่",
+   "ทาง",
+   "ขวา",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฉันจะไปห้างค่ะ",
+  "english": "I'm going to the mall.",
+  "speaker": "malee",
+  "tokens": [
+   "ฉัน",
+   "จะ",
+   "ไป",
+   "ห้าง",
+   "ค่ะ"
+  ],
+  "paiboon": "chán jà bpai hâang kâ",
+  "words": [
+   "ฉัน",
+   "จะ",
+   "ไป",
+   "ห้าง",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมตื่นเช้าทุกวันครับ",
+  "english": "I wake up early every day.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "ตื่น",
+   "เช้า",
+   "ทุกวัน",
+   "ครับ"
+  ],
+  "paiboon": "pǒm dtʉ̀ʉn cháao túk-wan kráp",
+  "words": [
+   "ผม",
+   "ตื่น",
+   "เช้า",
+   "ทุกวัน",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "วันนี้ฉันยุ่งมากค่ะ",
+  "english": "I'm very busy today.",
+  "speaker": "malee",
+  "tokens": [
+   "วันนี้",
+   "ฉัน",
+   "ยุ่ง",
+   "มาก",
+   "ค่ะ"
+  ],
+  "paiboon": "wan-níi chán yûng mâak kâ",
+  "words": [
+   "วันนี้",
+   "ฉัน",
+   "ยุ่ง",
+   "มาก",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "พรุ่งนี้คุณว่างไหมคะ",
+  "english": "Are you free tomorrow?",
+  "speaker": "malee",
+  "tokens": [
+   "พรุ่งนี้",
+   "คุณ",
+   "ว่าง",
+   "ไหม",
+   "คะ"
+  ],
+  "paiboon": "prûng-níi kun wâang mái ká",
+  "words": [
+   "พรุ่งนี้",
+   "คุณ",
+   "ว่าง",
+   "ไหม",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมทำงานวันเสาร์ครับ",
+  "english": "I work on Saturday.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "ทำงาน",
+   "วันเสาร์",
+   "ครับ"
+  ],
+  "paiboon": "pǒm tam-ngaan wan-sǎo kráp",
+  "words": [
+   "ผม",
+   "ทำงาน",
+   "วันเสาร์",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "วันอาทิตย์ฉันไม่ทำงานค่ะ",
+  "english": "I don't work on Sunday.",
+  "speaker": "malee",
+  "tokens": [
+   "วันอาทิตย์",
+   "ฉัน",
+   "ไม่",
+   "ทำงาน",
+   "ค่ะ"
+  ],
+  "paiboon": "wan-aa-tít chán mâi tam-ngaan kâ",
+  "words": [
+   "วันอาทิตย์",
+   "ฉัน",
+   "ไม่",
+   "ทำงาน",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "วันนี้อากาศร้อนมากค่ะ",
+  "english": "The weather is very hot today.",
+  "speaker": "malee",
+  "tokens": [
+   "วันนี้",
+   "อากาศ",
+   "ร้อน",
+   "มาก",
+   "ค่ะ"
+  ],
+  "paiboon": "wan-níi aa-gàat rɔ́ɔn mâak kâ",
+  "words": [
+   "วันนี้",
+   "อากาศ",
+   "ร้อน",
+   "มาก",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมจะกลับบ้านแล้วครับ",
+  "english": "I'm going home now.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "จะ",
+   "กลับ",
+   "บ้าน",
+   "แล้ว",
+   "ครับ"
+  ],
+  "paiboon": "pǒm jà glàp bâan lɛ́ɛo kráp",
+  "words": [
+   "ผม",
+   "จะ",
+   "กลับ",
+   "บ้าน",
+   "แล้ว",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "คุณเรียนอะไรครับ",
+  "english": "What do you study?",
+  "speaker": "somchai",
+  "tokens": [
+   "คุณ",
+   "เรียน",
+   "อะไร",
+   "ครับ"
+  ],
+  "paiboon": "kun riian à-rai kráp",
+  "words": [
+   "คุณ",
+   "เรียน",
+   "อะไร",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฉันนอนไม่ได้ค่ะ",
+  "english": "I can't sleep.",
+  "speaker": "malee",
+  "tokens": [
+   "ฉัน",
+   "นอน",
+   "ไม่",
+   "ได้",
+   "ค่ะ"
+  ],
+  "paiboon": "chán nɔɔn mâi dâai kâ",
+  "words": [
+   "ฉัน",
+   "นอน",
+   "ไม่",
+   "ได้",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมทำงานเสร็จแล้วครับ",
+  "english": "I've finished work.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "ทำงาน",
+   "เสร็จ",
+   "แล้ว",
+   "ครับ"
+  ],
+  "paiboon": "pǒm tam-ngaan sèt lɛ́ɛo kráp",
+  "words": [
+   "ผม",
+   "ทำงาน",
+   "เสร็จ",
+   "แล้ว",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ห้องนี้เย็นมากค่ะ",
+  "english": "This room is very cold.",
+  "speaker": "malee",
+  "tokens": [
+   "ห้อง",
+   "นี้",
+   "เย็น",
+   "มาก",
+   "ค่ะ"
+  ],
+  "paiboon": "hɔ̂ng níi yen mâak kâ",
+  "words": [
+   "ห้อง",
+   "นี้",
+   "เย็น",
+   "มาก",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมอาบน้ำแล้วครับ",
+  "english": "I've already showered.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "อาบน้ำ",
+   "แล้ว",
+   "ครับ"
+  ],
+  "paiboon": "pǒm àap-náam lɛ́ɛo kráp",
+  "words": [
+   "ผม",
+   "อาบน้ำ",
+   "แล้ว",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "คุณมีเวลาไหมคะ",
+  "english": "Do you have time?",
+  "speaker": "malee",
+  "tokens": [
+   "คุณ",
+   "มี",
+   "เวลา",
+   "ไหม",
+   "คะ"
+  ],
+  "paiboon": "kun mii wee-laa mái ká",
+  "words": [
+   "คุณ",
+   "มี",
+   "เวลา",
+   "ไหม",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฉันจะมาวันจันทร์ค่ะ",
+  "english": "I'll come on Monday.",
+  "speaker": "malee",
+  "tokens": [
+   "ฉัน",
+   "จะ",
+   "มา",
+   "วันจันทร์",
+   "ค่ะ"
+  ],
+  "paiboon": "chán jà maa wan-jan kâ",
+  "words": [
+   "ฉัน",
+   "จะ",
+   "มา",
+   "วันจันทร์",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "สองชั่วโมงค่ะ",
+  "english": "Two hours.",
+  "speaker": "pa-noi",
+  "tokens": [
+   "สอง",
+   "ชั่วโมง",
+   "ค่ะ"
+  ],
+  "paiboon": "sɔ̌ɔng chûua-moong kâ",
+  "words": [
+   "สอง",
+   "ชั่วโมง",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ห้านาทีครับ",
+  "english": "Five minutes.",
+  "speaker": "khun-wit",
+  "tokens": [
+   "ห้า",
+   "นาที",
+   "ครับ"
+  ],
+  "paiboon": "hâa naa-tii kráp",
+  "words": [
+   "ห้า",
+   "นาที",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "คุณชื่ออะไรคะ",
+  "english": "What's your name?",
+  "speaker": "malee",
+  "tokens": [
+   "คุณ",
+   "ชื่อ",
+   "อะไร",
+   "คะ"
+  ],
+  "paiboon": "kun chʉ̂ʉ à-rai ká",
+  "words": [
+   "คุณ",
+   "ชื่อ",
+   "อะไร",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "พ่อแม่ผมใจดีมากครับ",
+  "english": "My parents are very kind.",
+  "speaker": "somchai",
+  "tokens": [
+   "พ่อ",
+   "แม่",
+   "ผม",
+   "ใจดี",
+   "มาก",
+   "ครับ"
+  ],
+  "paiboon": "pɔ̂ɔ mɛ̂ɛ pǒm jai-dii mâak kráp",
+  "words": [
+   "พ่อ",
+   "แม่",
+   "ผม",
+   "ใจดี",
+   "มาก",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฉันมีน้องสองคนค่ะ",
+  "english": "I have two younger siblings.",
+  "speaker": "malee",
+  "tokens": [
+   "ฉัน",
+   "มี",
+   "น้อง",
+   "สอง",
+   "คน",
+   "ค่ะ"
+  ],
+  "paiboon": "chán mii nɔ́ɔng sɔ̌ɔng kon kâ",
+  "words": [
+   "ฉัน",
+   "มี",
+   "น้อง",
+   "สอง",
+   "คน",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ลูกคุณสูงมากค่ะ",
+  "english": "Your child is very tall.",
+  "speaker": "pa-noi",
+  "tokens": [
+   "ลูก",
+   "คุณ",
+   "สูง",
+   "มาก",
+   "ค่ะ"
+  ],
+  "paiboon": "lûuk kun sǔung mâak kâ",
+  "words": [
+   "ลูก",
+   "คุณ",
+   "สูง",
+   "มาก",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมเหนื่อยมากครับ",
+  "english": "I'm very tired.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "เหนื่อย",
+   "มาก",
+   "ครับ"
+  ],
+  "paiboon": "pǒm nʉ̀ai mâak kráp",
+  "words": [
+   "ผม",
+   "เหนื่อย",
+   "มาก",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฉันดีใจมากค่ะ",
+  "english": "I'm very glad.",
+  "speaker": "malee",
+  "tokens": [
+   "ฉัน",
+   "ดีใจ",
+   "มาก",
+   "ค่ะ"
+  ],
+  "paiboon": "chán dii-jai mâak kâ",
+  "words": [
+   "ฉัน",
+   "ดีใจ",
+   "มาก",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมคิดถึงครอบครัวครับ",
+  "english": "I miss my family.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "คิดถึง",
+   "ครอบครัว",
+   "ครับ"
+  ],
+  "paiboon": "pǒm kít-tʉ̌ng krɔ̂ɔp-kruua kráp",
+  "words": [
+   "ผม",
+   "คิดถึง",
+   "ครอบครัว",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "คุณสบายดีไหมคะ",
+  "english": "How are you?",
+  "speaker": "malee",
+  "tokens": [
+   "คุณ",
+   "สบาย",
+   "ดี",
+   "ไหม",
+   "คะ"
+  ],
+  "paiboon": "kun sà-baai dii mái ká",
+  "words": [
+   "คุณ",
+   "สบาย",
+   "ดี",
+   "ไหม",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เด็กกลัวหมอค่ะ",
+  "english": "The child is afraid of the doctor.",
+  "speaker": "pa-noi",
+  "tokens": [
+   "เด็ก",
+   "กลัว",
+   "หมอ",
+   "ค่ะ"
+  ],
+  "paiboon": "dèk gluua mɔ̌ɔ kâ",
+  "words": [
+   "เด็ก",
+   "กลัว",
+   "หมอ",
+   "ค่ะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ครูคนนี้ตลกมากครับ",
+  "english": "This teacher is very funny.",
+  "speaker": "somchai",
+  "tokens": [
+   "ครู",
+   "คน",
+   "นี้",
+   "ตลก",
+   "มาก",
+   "ครับ"
+  ],
+  "paiboon": "kruu kon níi dtà-lòk mâak kráp",
+  "words": [
+   "ครู",
+   "คน",
+   "นี้",
+   "ตลก",
+   "มาก",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "แฟนคุณสวยมากครับ",
+  "english": "Your girlfriend is very beautiful.",
+  "speaker": "somchai",
+  "tokens": [
+   "แฟน",
+   "คุณ",
+   "สวย",
+   "มาก",
+   "ครับ"
+  ],
+  "paiboon": "fɛɛn kun sǔai mâak kráp",
+  "words": [
+   "แฟน",
+   "คุณ",
+   "สวย",
+   "มาก",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ผมเสียใจครับ",
+  "english": "I'm sorry.",
+  "speaker": "somchai",
+  "tokens": [
+   "ผม",
+   "เสียใจ",
+   "ครับ"
+  ],
+  "paiboon": "pǒm sǐia-jai kráp",
+  "words": [
+   "ผม",
+   "เสียใจ",
+   "ครับ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "เขาโกรธไหมคะ",
+  "english": "Is he angry?",
+  "speaker": "malee",
+  "tokens": [
+   "เขา",
+   "โกรธ",
+   "ไหม",
+   "คะ"
+  ],
+  "paiboon": "káo gròot mái ká",
+  "words": [
+   "เขา",
+   "โกรธ",
+   "ไหม",
+   "คะ"
+  ],
+  "batch": "002"
+ },
+ {
+  "thai": "ฉันเบื่อแล้วค่ะ",
+  "english": "I'm bored now.",
+  "speaker": "malee",
+  "tokens": [
+   "ฉัน",
+   "เบื่อ",
+   "แล้ว",
+   "ค่ะ"
+  ],
+  "paiboon": "chán bʉ̀ʉa lɛ́ɛo kâ",
+  "words": [
+   "ฉัน",
+   "เบื่อ",
+   "แล้ว",
+   "ค่ะ"
+  ],
+  "batch": "002"
  }
 ]

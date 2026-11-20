@@ -1,0 +1,307 @@
+[
+ {
+  "thai": "ผมหิวมากครับ",
+  "english": "I'm very hungry.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "คุณจะสั่งอะไรคะ",
+  "english": "What will you order?",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ผมอยากกินก๋วยเตี๋ยวครับ",
+  "english": "I want to eat noodle soup.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ไม่เผ็ดได้ไหมครับ",
+  "english": "Can it be not spicy?",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ผัดไทยอร่อยมากค่ะ",
+  "english": "The pad thai is very tasty.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ฉันชอบกินผักค่ะ",
+  "english": "I like eating vegetables.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ขอน้ำแข็งครับ",
+  "english": "Ice, please.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ขอเมนูครับ",
+  "english": "The menu, please.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "กาแฟหวานไหมคะ",
+  "english": "Is the coffee sweet?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ราคาเท่าไหร่ครับ",
+  "english": "How much is it?",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ห้าสิบบาทค่ะ",
+  "english": "Fifty baht.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ผมอิ่มแล้วครับ",
+  "english": "I'm full.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันจะจ่ายเงินค่ะ",
+  "english": "I'll pay.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "คุณอยากดื่มชาไหมคะ",
+  "english": "Would you like some tea?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมไม่ดื่มเบียร์ครับ",
+  "english": "I don't drink beer.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "กุ้งนี้แพงมากค่ะ",
+  "english": "This shrimp is very expensive.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ผมจะไปสนามบินครับ",
+  "english": "I'm going to the airport.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ตรงไปแล้วเลี้ยวซ้ายครับ",
+  "english": "Go straight, then turn left.",
+  "speaker": "khun-wit"
+ },
+ {
+  "thai": "จอดข้างหน้าค่ะ",
+  "english": "Stop up ahead.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "โรงแรมอยู่ใกล้ไหมคะ",
+  "english": "Is the hotel near?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "สถานีรถไฟอยู่ที่ไหนครับ",
+  "english": "Where is the train station?",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ตลาดไกลมากครับ",
+  "english": "The market is very far.",
+  "speaker": "khun-wit"
+ },
+ {
+  "thai": "ฉันเดินไปได้ค่ะ",
+  "english": "I can walk there.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมขับรถไม่ได้ครับ",
+  "english": "I can't drive.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ตั๋วรถไฟราคาเท่าไหร่คะ",
+  "english": "How much is a train ticket?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมไม่มีแผนที่ครับ",
+  "english": "I don't have a map.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ห้องน้ำอยู่ข้างหลังค่ะ",
+  "english": "The toilet is at the back.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "เราถึงแล้วครับ",
+  "english": "We've arrived.",
+  "speaker": "khun-wit"
+ },
+ {
+  "thai": "รถเมล์มาแล้วค่ะ",
+  "english": "The bus is here.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "โรงพยาบาลอยู่ทางขวาครับ",
+  "english": "The hospital is on the right.",
+  "speaker": "khun-wit"
+ },
+ {
+  "thai": "ฉันจะไปห้างค่ะ",
+  "english": "I'm going to the mall.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมตื่นเช้าทุกวันครับ",
+  "english": "I wake up early every day.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "วันนี้ฉันยุ่งมากค่ะ",
+  "english": "I'm very busy today.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "พรุ่งนี้คุณว่างไหมคะ",
+  "english": "Are you free tomorrow?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมทำงานวันเสาร์ครับ",
+  "english": "I work on Saturday.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "วันอาทิตย์ฉันไม่ทำงานค่ะ",
+  "english": "I don't work on Sunday.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "วันนี้อากาศร้อนมากค่ะ",
+  "english": "The weather is very hot today.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมจะกลับบ้านแล้วครับ",
+  "english": "I'm going home now.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "คุณเรียนอะไรครับ",
+  "english": "What do you study?",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันนอนไม่ได้ค่ะ",
+  "english": "I can't sleep.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมทำงานเสร็จแล้วครับ",
+  "english": "I've finished work.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ห้องนี้เย็นมากค่ะ",
+  "english": "This room is very cold.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมอาบน้ำแล้วครับ",
+  "english": "I've already showered.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "คุณมีเวลาไหมคะ",
+  "english": "Do you have time?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ฉันจะมาวันจันทร์ค่ะ",
+  "english": "I'll come on Monday.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "สองชั่วโมงค่ะ",
+  "english": "Two hours.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ห้านาทีครับ",
+  "english": "Five minutes.",
+  "speaker": "khun-wit"
+ },
+ {
+  "thai": "คุณชื่ออะไรคะ",
+  "english": "What's your name?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "พ่อแม่ผมใจดีมากครับ",
+  "english": "My parents are very kind.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันมีน้องสองคนค่ะ",
+  "english": "I have two younger siblings.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ลูกคุณสูงมากค่ะ",
+  "english": "Your child is very tall.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ผมเหนื่อยมากครับ",
+  "english": "I'm very tired.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันดีใจมากค่ะ",
+  "english": "I'm very glad.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมคิดถึงครอบครัวครับ",
+  "english": "I miss my family.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "คุณสบายดีไหมคะ",
+  "english": "How are you?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "เด็กกลัวหมอค่ะ",
+  "english": "The child is afraid of the doctor.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ครูคนนี้ตลกมากครับ",
+  "english": "This teacher is very funny.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "แฟนคุณสวยมากครับ",
+  "english": "Your girlfriend is very beautiful.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ผมเสียใจครับ",
+  "english": "I'm sorry.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "เขาโกรธไหมคะ",
+  "english": "Is he angry?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ฉันเบื่อแล้วค่ะ",
+  "english": "I'm bored now.",
+  "speaker": "malee"
+ }
+]

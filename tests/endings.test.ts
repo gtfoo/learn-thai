@@ -37,9 +37,9 @@ describe("ending groups", () => {
 });
 
 describe("ศ explained", () => {
-  test("the reason shows ประเทศ, its Wiktionary romanisation, and the group", () => {
+  test("the reason shows a verified word ending in ศ said with -t, an everyday seed word first, and the group", () => {
     const r = finalReason(C("ศ"));
-    expect(r).toContain("ends one as -t (ประเทศ bprà-têet)");
+    expect(r).toContain("ends one as -t (อากาศ aa-gàat)"); // batch 2's "weather" outranks the Wiktionary-only ประเทศ
     expect(r).toMatch(/one of \d+ letters that all end as -t/);
     expect((wiki as unknown as Record<string, { rows: string[] }>)["ประเทศ"].rows[0]).toContain("bprà-têet");
   });
@@ -49,7 +49,7 @@ describe("ศ explained", () => {
       const e = endExample(c);
       if (e) expect(e.thai.endsWith(c.letter)).toBe(true);
     }
-    expect(endExample(C("ศ"))?.thai).toBe("ประเทศ");
+    expect(endExample(C("ศ"))?.thai).toBe("อากาศ");
   });
 });
 

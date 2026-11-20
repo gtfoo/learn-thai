@@ -1,6 +1,6 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 import { Rating, createEmptyCard } from "ts-fsrs";
-import { cards, lessonProgress, letters } from "@/db/schema";
+import { cards, lessonProgress, letters, words } from "@/db/schema";
 import { db } from "@/lib/db";
 import {
   ALL_ITEMS, findLesson, gradeLesson, letterReviewQuestion, unitLessons, UNITS, type Answer,
@@ -14,6 +14,7 @@ export function importLetters(): number {
   const d = db();
   d.transaction((tx) => {
     for (const it of ALL_ITEMS()) {
+      if (it.kind === "word") continue; // words live in the words table
       const data = (it.kind === "consonant" ? it.c : it.kind === "vowel" ? it.v : it.kind === "mark" ? { mark: it.mark } : it.e) as unknown as Record<string, unknown>;
       tx.insert(letters).values({ key: it.key, kind: it.kind, data })
         .onConflictDoUpdate({ target: letters.key, set: { kind: it.kind, data } }).run();
@@ -25,13 +26,16 @@ export function importLetters(): number {
 type Progress = typeof lessonProgress.$inferSelect;
 
 export type LessonState = { id: string; kind: "check" | "lesson"; index: number; available: boolean; passed: boolean; best: number; total: number };
-export type UnitState = { id: string; title: string; comingIn?: string; available: boolean; known: boolean; viaCheck: boolean; lessons: LessonState[] };
+export type UnitState = { id: string; title: string; track: string; comingIn?: string; available: boolean; known: boolean; viaCheck: boolean; lessons: LessonState[] };
 
 export function pathState(): UnitState[] {
   const rows = new Map(db().select().from(lessonProgress).all().map((r) => [r.lessonId, r]));
   const out: UnitState[] = [];
-  let prevKnown = true;
+  // Each track unlocks in its own order: the words units are not behind the script units.
+  const prevKnownBy = new Map<string, boolean>();
   for (const u of UNITS) {
+    const track = u.track ?? "script";
+    const prevKnown = prevKnownBy.get(track) ?? true;
     const defs = unitLessons(u.id);
     const check = defs.find((l) => l.kind === "check");
     const viaCheck = Boolean(check && rows.get(check.id)?.passed);
@@ -45,8 +49,8 @@ export function pathState(): UnitState[] {
       if (l.kind === "lesson") prevPassed = Boolean(r?.passed);
       return { id: l.id, kind: l.kind, index: l.index, available: ok, passed: Boolean(r?.passed), best: r?.best ?? 0, total: r?.total ?? 0 };
     });
-    out.push({ id: u.id, title: u.title, comingIn: u.comingIn, available, known, viaCheck, lessons });
-    prevKnown = known;
+    out.push({ id: u.id, title: u.title, track, comingIn: u.comingIn, available, known, viaCheck, lessons });
+    prevKnownBy.set(track, known);
   }
   return out;
 }
@@ -85,8 +89,24 @@ export function submitLesson(lessonId: string, attempt: number, answers: Answer[
     tx.insert(lessonProgress).values({ lessonId, ...row }).onConflictDoUpdate({ target: lessonProgress.lessonId, set: row }).run();
     recordActivity(tx, now, "lesson");
     for (const w of g.wrong) {
+      // Word lessons log words (practised by meaning) and sentences; script lessons log letters.
+      if (w.itemKey.startsWith("w:")) {
+        const hear = w.q.kind === "mc" && w.q.id.endsWith(".hear");
+        recordMistake(tx, { at: now, source: "lesson", itemType: "word", itemKey: w.itemKey.slice(2), expected: w.q.kind === "mc" ? w.q.answerId : null, given: w.chosen ?? null, category: "words", kind: hear ? "word by ear" : w.q.kind === "match" ? "word meaning (match)" : "word meaning" });
+        continue;
+      }
+      if (w.itemKey.startsWith("s:")) {
+        recordMistake(tx, { at: now, source: "lesson", itemType: "sentence", itemKey: w.itemKey.slice(2), expected: w.q.kind === "tiles" ? w.q.answer.join(" ") : null, given: w.chosen ?? null, category: "sentences", kind: "word order" });
+        continue;
+      }
       const c = w.q.kind === "mc" ? classifyQuestion(w.q, w.chosen) : { category: "consonants" as const, kind: "letter meaning" };
       recordMistake(tx, { at: now, source: "lesson", itemType: "letter", itemKey: w.itemKey, expected: w.q.kind === "mc" ? w.q.answerId : null, given: w.chosen ?? null, ...c });
+    }
+    // A passed word lesson introduces its words: the daily review starts them first.
+    const lesson = findLesson(lessonId)!;
+    if (g.passed && lesson.kind === "lesson") {
+      const ws = lesson.itemKeys.filter((k) => k.startsWith("w:")).map((k) => k.slice(2));
+      if (ws.length) tx.update(words).set({ introducedAt: now }).where(and(inArray(words.thai, ws), isNull(words.introducedAt))).run();
     }
     let newCards = 0;
     for (const key of g.missed) {

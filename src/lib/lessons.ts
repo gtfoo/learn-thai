@@ -3,6 +3,8 @@ import audioManifest from "../../content/audio-manifest.json";
 import mnemonics from "../../content/mnemonics.json";
 import seedWords from "../../content/words.enriched.json";
 import wiktionary from "../../content/wiktionary-paiboon.json";
+import sentencesJson from "../../content/sentences.json";
+import spokenManifest from "../../content/audio-spoken.json";
 import { seeded, shuffle } from "@/lib/random";
 
 // The script refresher's lesson path (owner's plan, 2026-11-13). Every fact
@@ -34,7 +36,7 @@ export function vowelSound(v: Vowel): string {
   return [...v.paiboon].sort((a, b) => b.length - a.length)[0];
 }
 
-type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; kind?: "mark" | "livedead" | "rule" | "listen"; comingIn?: string };
+type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; kind?: "mark" | "livedead" | "rule" | "listen"; comingIn?: string; track?: "words"; topics?: string[] };
 
 /**
  * Consonant groups the way Thai is taught: by class, and the low class split
@@ -53,13 +55,24 @@ export const UNITS: UnitDef[] = [
   { id: "u8", title: "Live and dead syllables", kind: "livedead" },
   { id: "u9", title: "Tone rules", kind: "rule" },
   { id: "u10", title: "Tone listening", kind: "listen" },
+  // The words track (owner, 2026-11-20): topic units, open from the start and
+  // unlocked in their own order, not behind the script units. A unit holds
+  // every seed word tagged with its topics, the first batch's words first.
+  { id: "w1", title: "Food and ordering", track: "words", topics: ["food"] },
+  { id: "w2", title: "Getting around", track: "words", topics: ["getting around"] },
+  { id: "w3", title: "Daily life and time", track: "words", topics: ["daily life", "time"] },
+  { id: "w4", title: "People and feelings", track: "words", topics: ["people"] },
 ];
+
+export type SeedWord = { thai: string; english: string; paiboon: string; tags: string[]; syllables: { tone: string }[] };
+const WORDS = seedWords as unknown as SeedWord[];
 
 export type Item =
   | { key: string; kind: "consonant"; c: Consonant }
   | { key: string; kind: "vowel"; v: Vowel }
   | { key: string; kind: "mark"; mark: string }
-  | { key: string; kind: "livedead" | "rule" | "listen"; e: ToneExample; audio?: string | null };
+  | { key: string; kind: "livedead" | "rule" | "listen"; e: ToneExample; audio?: string | null }
+  | { key: string; kind: "word"; w: SeedWord };
 
 // Meaningful words teach better than bare letter sounds; sources in that order.
 const SOURCE_RANK: Record<string, number> = { "seed word": 0, "letter keyword": 1, "vowel example": 2, "fixture word": 3, "letter sound": 4 };
@@ -91,6 +104,9 @@ export function unitItems(unitId: string): Item[] {
     return TONE_IDS.flatMap((t) => withAudio.filter((e) => e.actual === t).sort(byRank).slice(0, 4))
       .map((e) => ({ key: `tl:${e.thai}`, kind: "listen" as const, e, audio: AUDIO[e.thai] }));
   }
+  if (u.track === "words") {
+    return WORDS.filter((w) => w.tags.some((t) => u.topics?.includes(t))).map((w) => ({ key: `w:${w.thai}`, kind: "word" as const, w }));
+  }
   if (u.letters) {
     return u.letters.map((l) => {
       const c = CONSONANTS.find((x) => x.letter === l);
@@ -105,6 +121,7 @@ export function unitItems(unitId: string): Item[] {
 const askable = (items: Item[]) => items.filter((i) => i.kind !== "consonant" || !i.c.obsolete);
 
 const LESSON_SIZE = 4;
+const WORD_LESSON_SIZE = 5;
 
 export type LessonDef = { id: string; unitId: string; kind: "check" | "lesson"; index: number; itemKeys: string[] };
 
@@ -112,8 +129,9 @@ export function unitLessons(unitId: string): LessonDef[] {
   const items = askable(unitItems(unitId));
   if (!items.length) return [];
   const lessons: LessonDef[] = [{ id: `${unitId}.check`, unitId, kind: "check", index: 0, itemKeys: items.map((i) => i.key) }];
-  for (let i = 0; i < items.length; i += LESSON_SIZE) {
-    let chunk = items.slice(i, i + LESSON_SIZE);
+  const size = items[0].kind === "word" ? WORD_LESSON_SIZE : LESSON_SIZE;
+  for (let i = 0; i < items.length; i += size) {
+    let chunk = items.slice(i, i + size);
     // A last lesson of one or two would be thin: fold it into the previous one.
     if (chunk.length < 3 && lessons.length > 1) {
       lessons[lessons.length - 1].itemKeys.push(...chunk.map((c) => c.key));
@@ -149,6 +167,7 @@ export type MatchQ = { id: string; kind: "match"; itemKeys: string[]; ask: strin
 export type IntroQ = {
   id: string;
   kind: "intro";
+  label?: string; // "New word"; letters and vowels say so themselves
   itemKey: string;
   big: string; // the letter, or the vowel form
   name?: string; // ก ไก่
@@ -164,6 +183,8 @@ export type IntroQ = {
  */
 export type ConceptCell = { tone: string; thai: string; paiboon: string; audio: string | null };
 export type ConceptQ = ClassConceptQ | VowelConceptQ | EndingsConceptQ;
+/** Build a sentence from tiles: its own words, shuffled, plus a decoy. Graded on the order. */
+export type TilesQ = { id: string; kind: "tiles"; itemKey: string; ask: string; english: string; audio: string | null; tiles: { id: string; text: string }[]; answer: string[] };
 export type Heard = { thai: string; paiboon: string; audio: string | null };
 /** The vowel card: where vowels sit, short and long, and the romanisation's special letters. */
 export type VowelConceptQ = {
@@ -184,7 +205,7 @@ export type ClassConceptQ = {
   letters: { mid: string[]; high: string[]; low: number };
   rhymes: { cls: "mid" | "high"; words: { thai: string; paiboon: string; audio: string | null }[]; line: string | null; english: string; rest: { letter: string; sound: string; obsolete: boolean }[] }[];
 };
-export type Question = MCQ | MatchQ | IntroQ | ConceptQ;
+export type Question = MCQ | MatchQ | IntroQ | ConceptQ | TilesQ;
 
 const CLASS_OPTS: Opt[] = [{ id: "mid", label: "mid" }, { id: "high", label: "high" }, { id: "low", label: "low" }];
 const soundLabel = (s: string) => (s === "" ? "silent (vowel carrier)" : `${s}-`);
@@ -342,7 +363,65 @@ function toneQuestions(it: Item, qid: string, rand: () => number, hints: boolean
   return [];
 }
 
+// ------------------------------------------------------------------ words
+type SentenceRow = { thai: string; english: string; speaker: string; tokens: string[]; paiboon: string; words: string[] };
+const SENTENCES = sentencesJson as SentenceRow[];
+const SPOKEN = spokenManifest as Record<string, string>;
+const BATCH_ONE = new Set(WORDS.slice(0, 100).map((w) => w.thai));
+
+/** Meaning (hear and read it, pick the English) and, with a recording, listening (hear it, pick the Thai). */
+function wordQuestions(w: SeedWord, unitWords: SeedWord[], qid: string, rand: () => number, types: ("meaning" | "hear")[]): MCQ[] {
+  const audio = AUDIO[w.thai] ?? null;
+  const qs: MCQ[] = [];
+  for (const t of types) {
+    if (t === "meaning") {
+      const same = WORDS.filter((x) => x.thai !== w.thai && x.english !== w.english && x.tags.some((g) => w.tags.includes(g)));
+      const pool = same.length >= 3 ? same : WORDS.filter((x) => x.thai !== w.thai && x.english !== w.english);
+      const others = shuffle(pool, rand).filter((x, i, a) => a.findIndex((y) => y.english === x.english) === i).slice(0, 3);
+      qs.push({
+        id: `${qid}.meaning`, kind: "mc", itemKey: `w:${w.thai}`, ask: "What does this mean?",
+        prompt: { text: w.thai, lang: "th", big: w.thai.length <= 6, audio },
+        options: shuffle([w, ...others], rand).map((x) => ({ id: x.english, label: x.english })),
+        answerId: w.english, explain: `${w.thai} (${w.paiboon}) means "${w.english}"`,
+      });
+    } else if (audio) {
+      const others = shuffle(unitWords.filter((x) => x.thai !== w.thai), rand).slice(0, 3);
+      qs.push({
+        id: `${qid}.hear`, kind: "mc", itemKey: `w:${w.thai}`, ask: "Which word do you hear?",
+        prompt: { audio },
+        options: shuffle([w, ...others], rand).map((x) => ({ id: x.thai, label: x.thai, lang: "th" as const })),
+        answerId: w.thai, explain: `${w.thai} (${w.paiboon}), "${w.english}"`,
+      });
+    }
+  }
+  return qs;
+}
+
+/**
+ * One sentence to build in a word lesson: it uses one of this lesson's words,
+ * and every other word in it is from this unit so far or the first batch.
+ */
+function sentenceTiles(lessonWords: SeedWord[], known: Set<string>, qid: string, rand: () => number): TilesQ | null {
+  const mine = new Set(lessonWords.map((w) => w.thai));
+  const s = shuffle(SENTENCES.filter((x) => x.words.some((w) => mine.has(w)) && x.words.every((w) => known.has(w))), rand)[0];
+  if (!s) return null;
+  const decoy = shuffle([...known].filter((w) => !s.tokens.includes(w)), rand)[0];
+  const texts = decoy ? [...s.tokens, decoy] : [...s.tokens];
+  return {
+    id: `${qid}.tiles`, kind: "tiles", itemKey: `s:${s.thai}`, ask: "Build the sentence", english: s.english,
+    audio: SPOKEN[`${s.speaker}:${s.thai}`] ?? null,
+    tiles: shuffle(texts.map((text, i) => ({ id: `t${i}`, text })), rand), answer: s.tokens,
+  };
+}
+
 function introFor(it: Item, lessonId: string): IntroQ | null {
+  if (it.kind === "word") {
+    const w = it.w;
+    return {
+      id: `${lessonId}.${it.key}.intro`, kind: "intro", label: "New word", itemKey: it.key, big: w.thai, paiboon: w.paiboon,
+      meaning: w.english, facts: [], audio: AUDIO[w.thai] ?? null,
+    };
+  }
   if (it.kind === "consonant") {
     const c = it.c;
     const e = endExample(c);
@@ -569,6 +648,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const items = unitItems(lesson.unitId).filter((i) => lesson.itemKeys.includes(i.key));
   const qs: Question[] = [];
 
+  if (items.length && items[0].kind === "word") return wordLesson(lesson, items as Extract<Item, { kind: "word" }>[], rand, lessonId);
   const tonal = items.length > 0 && !["consonant", "vowel"].includes(items[0].kind);
   if (tonal) {
     const lessons = unitLessons(lesson.unitId).filter((l) => l.kind === "lesson");
@@ -632,7 +712,26 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   return [...concept, ...intros, ...mcs, ...match, ...hear];
 }
 
-export type Answer = { qid: string; chosen?: string; wrongKeys?: string[] };
+function wordLesson(lesson: LessonDef, items: Extract<Item, { kind: "word" }>[], rand: () => number, lessonId: string): Question[] {
+  const unitWords = (unitItems(lesson.unitId) as Extract<Item, { kind: "word" }>[]).map((i) => i.w);
+  if (lesson.kind === "check") {
+    return shuffle(items, rand).slice(0, 6).map((it, k) =>
+      wordQuestions(it.w, unitWords, `${lessonId}.${it.key}`, rand, [k % 2 && AUDIO[it.w.thai] ? "hear" : "meaning"])[0]);
+  }
+  // Words met so far: this unit's lessons up to this one, plus the first batch.
+  const upTo = unitLessons(lesson.unitId).filter((l) => l.kind === "lesson" && l.index <= lesson.index).flatMap((l) => l.itemKeys);
+  const known = new Set([...BATCH_ONE, ...upTo.map((k) => k.slice(2))]);
+  const intros = items.map((i) => introFor(i, lessonId)).filter((x): x is IntroQ => x !== null);
+  const mcs = shuffle(items.flatMap((it) => wordQuestions(it.w, unitWords, `${lessonId}.${it.key}`, rand, ["meaning", "hear"])), rand);
+  const match: MatchQ = {
+    id: `${lessonId}.match`, kind: "match", itemKeys: items.map((i) => i.key), ask: "Match each word to its meaning",
+    pairs: items.map((i) => ({ id: i.key, left: i.w.thai, right: i.w.english })), order: shuffle(items.map((i) => i.key), rand),
+  };
+  const tiles = sentenceTiles(items.map((i) => i.w), known, `${lessonId}.s`, rand);
+  return [...intros, ...mcs, match, ...(tiles ? [tiles] : [])];
+}
+
+export type Answer = { qid: string; chosen?: string; wrongKeys?: string[]; order?: string[] };
 
 export const PASS = 0.75;
 
@@ -644,8 +743,8 @@ export function gradeLesson(lessonId: string, attempt: number, answers: Answer[]
   let right = 0;
   const missed = new Set<string>();
   // Each wrong answer, with the question it answered: the mistake log reads its kind from the question.
-  const wrong_: { q: MCQ | MatchQ; itemKey: string; chosen?: string }[] = [];
-  const graded = qs.filter((q): q is MCQ | MatchQ => q.kind === "mc" || q.kind === "match");
+  const wrong_: { q: MCQ | MatchQ | TilesQ; itemKey: string; chosen?: string }[] = [];
+  const graded = qs.filter((q): q is MCQ | MatchQ | TilesQ => q.kind === "mc" || q.kind === "match" || q.kind === "tiles");
   for (const q of graded) {
     const a = byId.get(q.id);
     if (q.kind === "mc") {
@@ -654,6 +753,11 @@ export function gradeLesson(lessonId: string, attempt: number, answers: Answer[]
         missed.add(q.itemKey);
         wrong_.push({ q, itemKey: q.itemKey, chosen: a?.chosen });
       }
+    } else if (q.kind === "tiles") {
+      // Whitespace is not a word: the order of the tiles is the answer.
+      const built = (a?.order ?? []).join("").replace(/\s+/g, "");
+      if (built && built === q.answer.join("").replace(/\s+/g, "")) right++;
+      else wrong_.push({ q, itemKey: q.itemKey, chosen: (a?.order ?? []).join(" ") });
     } else if (q.kind === "match") {
       // Only keys that belong to this question count; anything else is ignored.
       const wrongKeys = (a?.wrongKeys ?? []).filter((k) => q.itemKeys.includes(k));
@@ -688,4 +792,5 @@ export function letterReviewQuestion(key: string, seed: number): MCQ | null {
   return qs.length ? qs[Math.floor(rand() * qs.length)] : null;
 }
 
-export const ALL_ITEMS = (): Item[] => UNITS.flatMap((u) => unitItems(u.id));
+/** Letters, vowels and tone items: what the letters table holds. Words live in the words table. */
+export const ALL_ITEMS = (): Item[] => UNITS.filter((u) => u.track !== "words").flatMap((u) => unitItems(u.id));

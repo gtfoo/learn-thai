@@ -167,9 +167,11 @@ def generate_spoken(model: str, synth, cap: int = DEFAULT_CAP, go: bool = False,
     cost = sum(len(t) for t, _ in todo)
     if not go:
         return {"items": len(items), "to_generate": len(todo), "chars": cost}
-    for v, ts in by_voice.items():
-        # The guard counts each voice's batch against the month as it goes.
-        generate(ts, v, model, synth, cap=cap, out=out, usage=usage, manifest=out / f".manifest-{v}.json")
+    import tempfile
+    with tempfile.TemporaryDirectory() as scratch:  # never in public/audio: it would ship and be served
+        for v, ts in by_voice.items():
+            # The guard counts each voice's batch against the month as it goes.
+            generate(ts, v, model, synth, cap=cap, out=out, usage=usage, manifest=Path(scratch) / f"manifest-{v}.json")
     mf = {f"{sp}:{thai}": file_name(thai, cast[sp]["voice"], model) for sp, thai in items}
     missing = [k for k, f in mf.items() if not (out / f).exists()]
     if missing:
@@ -253,7 +255,9 @@ def main(argv: list[str]) -> int:
         return 0
     voice, model = env.get("ELEVENLABS_VOICE_ID"), env.get("ELEVENLABS_MODEL_ID")
     missing = [k for k, v in (("ELEVENLABS_API_KEY", key), ("ELEVENLABS_VOICE_ID", voice), ("ELEVENLABS_MODEL_ID", model)) if not v]
-    words = [w["thai"] for w in json.loads((CONTENT / "words.enriched.json").read_text(encoding="utf-8"))]
+    held = json.loads((CONTENT / "audio-held.json").read_text(encoding="utf-8")) if (CONTENT / "audio-held.json").exists() else {}
+    # A held word measured with the wrong tone; audio_retry.py decides it, never this batch.
+    words = [w["thai"] for w in json.loads((CONTENT / "words.enriched.json").read_text(encoding="utf-8")) if w["thai"] not in held]
     cap = int(env.get("AUDIO_MONTHLY_CAP", DEFAULT_CAP))
     month = datetime.now(timezone.utc).strftime("%Y-%m")
     if voice and model:

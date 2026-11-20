@@ -110,7 +110,8 @@ export function session(now: Date = new Date()): Session {
         .from(cards)
         .innerJoin(words, and(eq(cards.itemType, "word"), eq(words.id, cards.itemId)))
         .where(eq(cards.state, State.New))
-        .orderBy(asc(words.id))
+        // Words met in a passed word lesson come first, in the order they were met.
+        .orderBy(sql`${words.introducedAt} IS NULL`, asc(words.introducedAt), asc(words.id))
         .limit(newLeft)
         .all()
     : [];

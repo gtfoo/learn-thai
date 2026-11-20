@@ -122,6 +122,13 @@ cd pipeline && .venv/bin/python -m pytest -q          # 78 tests, ~20 s
 cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no model
 ```
 
+- **Audio tone check** (`audio_retry.py`, `tests/test_audio_tones.py`):
+  every shipped recording of a one-syllable rising word must measure as
+  rising (dip-rise with octave errors folded, pass 6.0; calibrated on the
+  seed recordings). A failing one goes in `content/audio-held.json` and
+  out of the manifest, and no batch re-records a held item:
+  `audio_retry.py --go <word>` tries the other voices and models. After
+  generating word audio, run that test.
 - `pitch.py` tracks every one-syllable recording with Praat (Parselmouth)
   into `content/pitch.json`, plus the cross-check fixture. Parselmouth has
   no aarch64 wheel: `pip install` builds Praat from source (~15 min).
@@ -207,6 +214,17 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   `src/lib/random.ts` has no imports on purpose: an import cycle through
   `lessons.ts` once left `UNITS` uninitialised and three test files silently
   did not run (92 tests reported instead of 119). Watch the count.
+- **The words track** (`UNITS` with `track: "words"` in `src/lib/lessons.ts`):
+  topic units holding every seed word tagged with their topics, open from
+  the start and unlocked in their own order, never behind the script units.
+  A lesson introduces each word with its recording, asks meaning and
+  listening, a match, and one sentence to build from tiles (graded by
+  order). Its sentence may use only this unit's words so far and the first
+  batch. Passing a word lesson sets `words.introduced_at`, and the daily
+  review starts introduced words first, earliest met first; it never fakes
+  a review. Missed words are logged as **word** mistakes: `ALL_ITEMS` and
+  the letters table hold script items only, so a word can never become a
+  letter card.
 - **Speaking** (`src/lib/speaking.ts`, `/speak`): practice only. It
   counts the day, never moves FSRS, and never enters the mistake log
   (whose items are drilled by meaning, the wrong drill for a spoken miss).

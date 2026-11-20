@@ -115,6 +115,16 @@ letter or the build plan, and a bare task strands the *why*.
           the browser vendor's speech service does the listening.
       `from: build plan Phase 5`
 
+- [x] **Words track + batch 2** (2026-11-20; owner chose topic units, 100
+      words, 60 sentences). Four units on a second path: Food and ordering,
+      Getting around, Daily life and time, People and feelings (129 words,
+      26 lessons). 100 new words, all Wiktionary-verified (6 held by the
+      pipeline, corrected with cited overrides). 61 new sentences (one
+      duplicate rejected), 103 in all. Audio: 95 words, 61 sentences;
+      ตั๋ว re-recorded after failing the tone check. Month: 3,499 of 18,000.
+    - [ ] A Thai speaker's skim of batch 2 (and still batch 1).
+      `from: owner 2026-11-20: "can we add more lessons and vocab?"`
+
 ## Done
 
 - [x] **Phase 0 — repo, Next, Tailwind, SQLite, live hello-world behind a

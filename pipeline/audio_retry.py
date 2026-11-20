@@ -2,6 +2,7 @@
 
     pipeline/.venv/bin/python pipeline/audio_retry.py        # dry run: worst-case cost
     pipeline/.venv/bin/python pipeline/audio_retry.py --go
+    pipeline/.venv/bin/python pipeline/audio_retry.py --go ตั๋ว   # only the items named
 
 Held items are rising-tone words the voice read falling. For each, variants
 are tried in order, stopping at the first that passes:
@@ -100,7 +101,8 @@ def main(argv: list[str]) -> int:
         return 2
     cast = [c["voice"] for c in json.loads((A.CONTENT / "characters.json").read_text(encoding="utf-8"))["characters"]]
     held = json.loads(HELD.read_text(encoding="utf-8"))
-    items = [t for t in held if not t.startswith("_")]
+    only = [a for a in argv if not a.startswith("--")]  # retry just these, if named
+    items = [t for t in held if not t.startswith("_") and (not only or t in only)]
     words = [t for t in items if " " not in t]
     lines = [t for t in items if " " in t]
     cap = int(env.get("AUDIO_MONTHLY_CAP", A.DEFAULT_CAP))
@@ -158,7 +160,7 @@ def main(argv: list[str]) -> int:
     A.MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     HELD.write_text(json.dumps(held, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     left = [t for t in held if not t.startswith("_")]
-    print(f"fixed {len(items) - len(left)} of {len(items)}; still held: {' '.join(left) or 'none'}. {month}: {A.month_spent(month)} of {cap}")
+    print(f"fixed {sum(1 for t in items if t not in held)} of {len(items)}; still held: {' '.join(left) or 'none'}. {month}: {A.month_spent(month)} of {cap}")
     return 0
 
 

@@ -2,9 +2,17 @@
  "_about": "Model results the cross-check doubts. Add the correct IPA to pronunciation-overrides.json, then re-run enrich.py.",
  "words": [],
  "compounds": {
+  "ร้านอาหาร": [
+   "ร้าน",
+   "อาหาร"
+  ],
   "วันนี้": [
    "วัน",
    "นี้"
+  ],
+  "ห้องน้ำ": [
+   "ห้อง",
+   "น้ำ"
   ]
  }
 }

@@ -192,6 +192,8 @@ def letter_items() -> list[str]:
     obsolete = {c["letter"] for c in script["consonants"] if c.get("obsolete")}
     out = [e["thai"] for e in script["tone_examples"]
            if e["source"] in ("letter sound", "letter keyword") and not any(ch in obsolete for ch in e["thai"])]
+    # The tone chart's mai tri and mai chattawa examples: the tone-mark card plays one per cell.
+    out += [e["thai"] for e in script["tone_examples"] if e["mark"] in ("\u0e4a", "\u0e4b")]
     # Each vowel's first example word: the vowel questions and intros play it.
     out += [v["examples"][0]["thai"] for v in script["vowels"] if v["examples"]]
     for cls in ("mid", "high"):

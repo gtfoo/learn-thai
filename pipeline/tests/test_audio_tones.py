@@ -27,7 +27,7 @@ def rising_items() -> dict[str, str]:
             out[w["thai"]] = "seed word"
     script = json.loads((C / "script.json").read_text(encoding="utf-8"))
     for e in script["tone_examples"]:
-        if e["actual"] == "rising" and e["source"] in ("letter sound", "letter keyword"):
+        if e["actual"] == "rising" and "-" not in e["paiboon"]:  # every one-syllable rising chart example
             out[e["thai"]] = e["source"]
     # Vowel examples carry their tone in the romanisation: a caron is rising (หิว hǐu).
     import unicodedata

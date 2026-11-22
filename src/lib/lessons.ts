@@ -182,7 +182,20 @@ export type IntroQ = {
  * (the verified tone chart) or content/mnemonics.json (pipeline/mnemonics.py).
  */
 export type ConceptCell = { tone: string; thai: string; paiboon: string; audio: string | null };
-export type ConceptQ = ClassConceptQ | VowelConceptQ | EndingsConceptQ;
+export type ConceptQ = ClassConceptQ | VowelConceptQ | EndingsConceptQ | ToneConceptQ;
+type Cls = "mid" | "high" | "low";
+/** The tone units' cards (owner, 2026-11-22: "there's no way a new learner will know this"). */
+export type ToneConceptQ = {
+  id: string;
+  kind: "concept";
+  topic: "marks" | "livedead" | "rules" | "tones";
+  itemKey: string;
+  marks: { mark: string; name: string; ordinal: string; cells: Record<Cls, ConceptCell | null> }[];
+  live: { examples: (Heard & { why: string })[] };
+  dead: { examples: (Heard & { why: string })[] };
+  chart: { label: string; cells: Record<Cls, ConceptCell | null> }[];
+  tones: { tone: string; example: Heard }[];
+};
 /** Build a sentence from tiles: its own words, shuffled, plus a decoy. Graded on the order. */
 export type TilesQ = { id: string; kind: "tiles"; itemKey: string; ask: string; english: string; audio: string | null; tiles: { id: string; text: string }[]; answer: string[] };
 export type Heard = { thai: string; paiboon: string; audio: string | null };
@@ -640,6 +653,63 @@ export function classConcept(lessonId: string): ClassConceptQ {
   };
 }
 
+// ------------------------------------------------------------------ tone cards
+/** A verified example for a chart cell, recorded, everyday words first. */
+function chartExample(category: string, cls: string): ConceptCell | null {
+  const e = EXAMPLES.filter((x) => (x.mark ?? x.kind) === category && x.class === cls && AUDIO[x.thai]).sort(byRank)[0];
+  return e ? { tone: e.actual, thai: e.thai, paiboon: e.paiboon, audio: AUDIO[e.thai] } : null;
+}
+
+/** One card for each tone unit, every Thai word from the verified tone chart. */
+export function toneConcept(lessonId: string, topic: ToneConceptQ["topic"]): ToneConceptQ {
+  const classes: Cls[] = ["mid", "high", "low"];
+  const row = (category: string) => Object.fromEntries(classes.map((c) => [c, CHART[category]?.[c] ? chartExample(category, c) : null])) as Record<Cls, ConceptCell | null>;
+  // One example per reason, so the card shows each way a syllable is live or dead.
+  const pick = (kinds: string[], n: number) => {
+    const seen = new Set<string>();
+    return EXAMPLES.filter((e) => kinds.includes(e.kind) && !e.mark && AUDIO[e.thai] && !e.paiboon.includes("-")).sort(byRank)
+      .map((e) => ({ thai: e.thai, paiboon: e.paiboon, audio: AUDIO[e.thai], why: syllableEnd(e.paiboon, e.kind !== "live") }))
+      .filter((e) => !seen.has(e.why) && (seen.add(e.why), true)).slice(0, n);
+  };
+  return {
+    id: `${lessonId}.concept.${topic}`, kind: "concept", topic, itemKey: `concept:${topic}`,
+    marks: MARKS.map((m) => ({ mark: m, name: markName(m), ordinal: MARK_ORDINAL[m], cells: row(m) })),
+    live: { examples: pick(["live"], 4) },
+    dead: { examples: pick(["dead short", "dead long"], 4) },
+    chart: [
+      { label: "no mark, live", cells: row("live") },
+      { label: "no mark, dead, short vowel", cells: row("dead short") },
+      { label: "no mark, dead, long vowel", cells: row("dead long") },
+      ...MARKS.map((m) => ({ label: `\u25cc${m} ${markName(m)}`, cells: row(m) })),
+    ],
+    tones: TONE_IDS.map((t) => {
+      const e = EXAMPLES.filter((x) => x.actual === t && AUDIO[x.thai] && !x.paiboon.includes("-")).sort(byRank)[0];
+      if (!e) throw new Error(`no recorded example of the ${t} tone`);
+      return { tone: t, example: { thai: e.thai, paiboon: e.paiboon, audio: AUDIO[e.thai] } };
+    }),
+  };
+}
+
+/**
+ * Why one syllable is live or dead, read from its verified romanisation:
+ * the ending it has, or its vowel's length. Paiboon writes -y as i and -w as
+ * o after a vowel (ไกล glai, ข้าว kâao), and a long vowel doubled (ขวา kwǎa).
+ */
+export function syllableEnd(paiboon: string, dead: boolean): string {
+  const b = paiboon.normalize("NFD").replace(/\p{M}/gu, "");
+  const stop = b.match(/[ktp]$/)?.[0];
+  if (dead) return stop ? `ends in -${stop}` : "ends in a short vowel";
+  if (b.endsWith("ng")) return "ends in -ng";
+  const nasal = b.match(/[nm]$/)?.[0];
+  if (nasal) return `ends in -${nasal}`;
+  if (/(.)\1$/.test(b) || /(ia|ʉa|ua)$/.test(b)) return "ends in a long vowel";
+  if (/[aeiouɛɔəʉ]i$/.test(b)) return "ends in -y (written i)";
+  if (/[aeiouɛɔəʉ]o$/.test(b)) return "ends in -w (written o)";
+  return "ends in a long vowel";
+}
+
+const TONE_TOPIC: Record<string, ToneConceptQ["topic"]> = { mark: "marks", livedead: "livedead", rule: "rules", listen: "tones" };
+
 /** The questions of one lesson attempt. Pure: same (lesson, attempt) → same questions. */
 export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const lesson = findLesson(lessonId);
@@ -656,9 +726,12 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
     // half of the lessons, and none in the second half or the check: the build
     // plan's milestone is predicting the tone of a word unaided.
     const hints = lesson.kind === "lesson" && lesson.index <= Math.ceil(lessons.length / 2);
+    const unitKind = UNITS.find((u) => u.id === lesson.unitId)?.kind;
+    const card: ConceptQ[] = (lesson.kind === "check" || lesson.index === 1) && unitKind && TONE_TOPIC[unitKind] ? [toneConcept(lessonId, TONE_TOPIC[unitKind])] : [];
     if (lesson.kind === "check") {
+      qs.push(...card);
       const pool = shuffle(items, rand);
-      for (let k = 0; qs.length < 6 && k < 24; k++) {
+      for (let k = 0; qs.length < 6 + card.length && k < 24; k++) {
         const it = pool[k % pool.length];
         const options = toneQuestions(it, `${lessonId}.${it.key}.${k}`, rand, false);
         qs.push(options[k % options.length]);
@@ -666,7 +739,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
       return qs;
     }
     for (const it of items) qs.push(...toneQuestions(it, `${lessonId}.${it.key}`, rand, hints));
-    return shuffle(qs, rand);
+    return [...card, ...shuffle(qs, rand)];
   }
 
   // Consonant units open with the class card, in the test-out and in lesson

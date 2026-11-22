@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { ClassConceptQ, ConceptQ, EndingsConceptQ, Heard, VowelConceptQ } from "@/lib/lessons";
+import type { ClassConceptQ, ConceptCell, ConceptQ, EndingsConceptQ, Heard, ToneConceptQ, VowelConceptQ } from "@/lib/lessons";
 import { Contour, type Tone } from "./tone-pick";
 
 /**
@@ -18,7 +18,8 @@ export function ConceptCard({ q, onContinue }: { q: ConceptQ; onContinue: () => 
   }, [onContinue]);
   if (q.topic === "vowels") return <VowelCard q={q} onContinue={onContinue} />;
   if (q.topic === "endings") return <EndingsCard q={q} onContinue={onContinue} />;
-  return <ClassCard q={q} onContinue={onContinue} />;
+  if (q.topic === "class") return <ClassCard q={q} onContinue={onContinue} />;
+  return <ToneCard q={q} onContinue={onContinue} />;
 }
 
 function usePlay() {
@@ -136,6 +137,135 @@ function EndingsCard({ q, onContinue }: { q: EndingsConceptQ; onContinue: () => 
       <p className="text-sm text-zinc-600 dark:text-zinc-400">
         Never at the end: <span lang="th" className="font-[family-name:var(--font-thai)] text-lg">{q.never.join(" ")}</span>
       </p>
+      <button autoFocus onClick={onContinue} className="w-full rounded-2xl bg-emerald-600 py-3 font-bold text-white">Got it</button>
+    </div>
+  );
+}
+
+const CLS = ["mid", "high", "low"] as const;
+
+/** A chart cell: the tone with its shape, and a word to hear it in. */
+function Cell({ c, play }: { c: ConceptCell | null; play: (f: string) => void }) {
+  if (!c) return <span className="text-xs text-zinc-400">not used</span>;
+  return (
+    <button type="button" disabled={!c.audio} onClick={() => c.audio && play(c.audio)} aria-label={`Hear ${c.paiboon}`} className="mx-auto flex flex-col items-center">
+      <span lang="th" className="font-[family-name:var(--font-thai)] text-xl">{c.thai}</span>
+      <span className="text-xs text-zinc-500">{c.paiboon}{c.audio ? " ▶" : ""}</span>
+      <span className="mt-0.5 flex items-center gap-1 text-xs"><Contour tone={c.tone as Tone} />{c.tone}</span>
+    </button>
+  );
+}
+
+function ChartTable({ rows, play }: { rows: { label: string; cells: Record<"mid" | "high" | "low", ConceptCell | null> }[]; play: (f: string) => void }) {
+  return (
+    <table className="w-full table-fixed text-center text-sm">
+      <thead><tr className="text-xs text-zinc-500"><th className="w-24 text-left font-normal" />{CLS.map((c) => <th key={c} className="font-bold">{c}</th>)}</tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.label} className="border-t border-zinc-200 dark:border-zinc-800">
+            <td lang="th" className="py-2 text-left text-xs text-zinc-500">{r.label}</td>
+            {CLS.map((c) => <td key={c} className="py-2"><Cell c={r.cells[c]} play={play} /></td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const TONE_SHAPE: Record<string, string> = {
+  mid: "level, in the middle of your voice",
+  low: "low, and falling a little",
+  falling: "starts high, then drops",
+  high: "high, rising a little at the end",
+  rising: "dips low, then climbs",
+};
+
+/**
+ * The tone units' cards. Units 7-10 asked about marks, live and dead
+ * syllables, rules and tones with nothing to say what they are (owner,
+ * 2026-11-22). Every Thai word is from the verified tone chart; the English
+ * descriptions of the tones are a guide, and the recordings are what to trust.
+ */
+function ToneCard({ q, onContinue }: { q: ToneConceptQ; onContinue: () => void }) {
+  const play = usePlay();
+  const head = { marks: "Tone marks", livedead: "Live and dead syllables", rules: "Working out the tone", tones: "The five tones" }[q.topic];
+  return (
+    <div className="w-full max-w-md space-y-5 text-left">
+      <div>
+        <p className="text-sm font-bold uppercase tracking-wide text-sky-600">New idea</p>
+        <h2 className="mt-1 text-2xl font-bold">{head}</h2>
+      </div>
+
+      {q.topic === "marks" && (
+        <>
+          <p>
+            Thai has <b>four tone marks</b>, written above the consonant (above any vowel there too). Their names count up:
+            <span lang="th" className="font-[family-name:var(--font-thai)]"> เอก</span> 1st,
+            <span lang="th" className="font-[family-name:var(--font-thai)]"> โท</span> 2nd,
+            <span lang="th" className="font-[family-name:var(--font-thai)]"> ตรี</span> 3rd,
+            <span lang="th" className="font-[family-name:var(--font-thai)]"> จัตวา</span> 4th.
+          </p>
+          <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+            A mark does <b>not</b> name the tone by itself: the same mark gives a different tone on each consonant class.
+            In the questions, <span lang="th" className="font-[family-name:var(--font-thai)] text-lg">อ</span> only carries the mark; look at the small sign above it.
+          </p>
+          <ul className="space-y-2">
+            {q.marks.map((m) => (
+              <li key={m.mark} className="grid grid-cols-[2.5rem_1fr] items-center gap-3">
+                <span lang="th" className="font-[family-name:var(--font-thai)] text-3xl">{"\u25cc" + m.mark}</span>
+                <span><span lang="th" className="font-[family-name:var(--font-thai)] text-lg">{m.name}</span> · {m.ordinal} mark{!m.cells.high && !m.cells.low ? " · mid-class letters only" : ""}</span>
+              </li>
+            ))}
+          </ul>
+          <ChartTable rows={q.marks.map((m) => ({ label: `\u25cc${m.mark} ${m.name}`, cells: m.cells }))} play={play} />
+        </>
+      )}
+
+      {q.topic === "livedead" && (
+        <>
+          <p>Every syllable is <b>live</b> or <b>dead</b>. Without a tone mark, that decides its tone.</p>
+          {([["Live", "ends in a long vowel, or in -n, -m, -ng, -y or -w: sounds you can hold", q.live.examples], ["Dead", "ends in a short vowel, or in -k, -t or -p: sounds that stop", q.dead.examples]] as const).map(([name, rule, ex]) => (
+            <div key={name}>
+              <p className="text-sm"><b>{name}</b>: {rule}.</p>
+              <ul className="mt-2 space-y-1">
+                {ex.map((e) => (
+                  <li key={e.thai} className="grid grid-cols-[auto_1fr] items-center gap-3 text-sm">
+                    <Word w={e} play={play} />
+                    <span className="text-zinc-600 dark:text-zinc-400">{e.why}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </>
+      )}
+
+      {q.topic === "rules" && (
+        <>
+          <ol className="list-decimal space-y-1 pl-5 text-sm">
+            <li>Find the <b>class</b> of the first consonant.</li>
+            <li>A <b>tone mark</b>? Read the tone from the mark and the class.</li>
+            <li>No mark? Is the syllable <b>live or dead</b>? A dead low-class syllable also depends on the vowel&apos;s length.</li>
+          </ol>
+          <ChartTable rows={q.chart} play={play} />
+        </>
+      )}
+
+      {q.topic === "tones" && (
+        <>
+          <p>Thai has <b>five tones</b>. The same syllable on a different tone is a different word. Tap each to hear it.</p>
+          <ul className="space-y-3">
+            {q.tones.map((t) => (
+              <li key={t.tone} className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-3">
+                <Contour tone={t.tone as Tone} />
+                <span className="text-sm"><b>{t.tone}</b>: {TONE_SHAPE[t.tone]}</span>
+                <Word w={t.example} play={play} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
       <button autoFocus onClick={onContinue} className="w-full rounded-2xl bg-emerald-600 py-3 font-bold text-white">Got it</button>
     </div>
   );

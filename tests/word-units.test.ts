@@ -12,8 +12,8 @@ const perfect = (id: string, a = 0): Answer[] => lessonQuestions(id, a).flatMap(
   q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : q.kind === "tiles" ? [{ qid: q.id, order: q.answer }] : []);
 
 describe("word units", () => {
-  test("four topic units, each a check plus lessons of up to 5 words, every word in exactly one unit", () => {
-    expect(wordUnits).toEqual(["w1", "w2", "w3", "w4"]);
+  test("eight topic units, each a check plus lessons of up to 5 words, every word in exactly one unit", () => {
+    expect(wordUnits).toEqual(["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8"]);
     const seen = new Set<string>();
     for (const u of wordUnits) {
       const items = unitItems(u);

@@ -125,6 +125,20 @@ letter or the build plan, and a bare task strands the *why*.
     - [ ] A Thai speaker's skim of batch 2 (and still batch 1).
       `from: owner 2026-11-20: "can we add more lessons and vocab?"`
 
+- [x] **Improve and expand** (2026-12-08; owner: "i've completed quite a
+      number of lessons... improve on this, or expand"; chose all four).
+      From the data: lessons on most days, reviews on 5 of 18.
+    - [x] Reviews inside lessons: a warm-up of up to 3 due cards.
+    - [x] Dialogues: 8 (one per word unit), 69 lines, voiced, 3 questions each.
+    - [x] Reading new words: unit 11, 30 words, after the tone units.
+    - [x] Batch 3: four units (shopping, health, work and school, numbers
+          and time), 100 words (7 corrected with Wiktionary overrides;
+          อีเมล replaced by ห้องสมุด, its -l ending is outside Thai's 8),
+          61 sentences (164 in all). ขา, สี, หัว re-recorded after the tone
+          check; ตั๋ว restored after the word batch overwrote it (fixed).
+          December: 1,857 of 18,000 characters.
+      `from: owner 2026-12-08`
+
 ## Done
 
 - [x] **Phase 0 — repo, Next, Tailwind, SQLite, live hello-world behind a

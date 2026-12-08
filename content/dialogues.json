@@ -658,5 +658,702 @@
    "มาก",
    "ขอบคุณ"
   ]
+ },
+ {
+  "unit": "w5",
+  "title": "Buying a shirt",
+  "lines": [
+   {
+    "speaker": "malee",
+    "thai": "เสื้อนี้ราคาเท่าไหร่คะ",
+    "english": "How much is this shirt?",
+    "tokens": [
+     "เสื้อ",
+     "นี้",
+     "ราคา",
+     "เท่าไหร่",
+     "คะ"
+    ],
+    "paiboon": "sʉ̂ʉa níi raa-kaa tâo-rài ká"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "สองร้อยบาทค่ะ",
+    "english": "Two hundred baht.",
+    "tokens": [
+     "สอง",
+     "ร้อย",
+     "บาท",
+     "ค่ะ"
+    ],
+    "paiboon": "sɔ̌ɔng rɔ́ɔi bàat kâ"
+   },
+   {
+    "speaker": "malee",
+    "thai": "มีสีแดงไหมคะ",
+    "english": "Do you have it in red?",
+    "tokens": [
+     "มี",
+     "สี",
+     "แดง",
+     "ไหม",
+     "คะ"
+    ],
+    "paiboon": "mii sǐi dɛɛng mái ká"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "ไม่มีค่ะ",
+    "english": "No.",
+    "tokens": [
+     "ไม่",
+     "มี",
+     "ค่ะ"
+    ],
+    "paiboon": "mâi mii kâ"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "มีสีขาวกับสีดำค่ะ",
+    "english": "There's white and black.",
+    "tokens": [
+     "มี",
+     "สี",
+     "ขาว",
+     "กับ",
+     "สี",
+     "ดำ",
+     "ค่ะ"
+    ],
+    "paiboon": "mii sǐi kǎao gàp sǐi dam kâ"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ฉันลองได้ไหมคะ",
+    "english": "Can I try it on?",
+    "tokens": [
+     "ฉัน",
+     "ลอง",
+     "ได้",
+     "ไหม",
+     "คะ"
+    ],
+    "paiboon": "chán lɔɔng dâai mái ká"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "ได้ค่ะ",
+    "english": "Sure.",
+    "tokens": [
+     "ได้",
+     "ค่ะ"
+    ],
+    "paiboon": "dâai kâ"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ลดได้ไหมคะ",
+    "english": "Can you give a discount?",
+    "tokens": [
+     "ลด",
+     "ได้",
+     "ไหม",
+     "คะ"
+    ],
+    "paiboon": "lót dâai mái ká"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "ร้อยห้าสิบบาทค่ะ",
+    "english": "A hundred and fifty baht.",
+    "tokens": [
+     "ร้อย",
+     "ห้า",
+     "สิบ",
+     "บาท",
+     "ค่ะ"
+    ],
+    "paiboon": "rɔ́ɔi hâa sìp bàat kâ"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ขอสีดำค่ะ",
+    "english": "The black one, please.",
+    "tokens": [
+     "ขอ",
+     "สี",
+     "ดำ",
+     "ค่ะ"
+    ],
+    "paiboon": "kɔ̌ɔ sǐi dam kâ"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was the first price?",
+    "options": [
+     "200 baht",
+     "150 baht",
+     "100 baht",
+     "250 baht"
+    ],
+    "answer": "200 baht"
+   },
+   {
+    "q": "Which colours did Pa Noi have?",
+    "options": [
+     "White and black",
+     "Red",
+     "Red and black",
+     "Green"
+    ],
+    "answer": "White and black"
+   },
+   {
+    "q": "What did Malee buy?",
+    "options": [
+     "The black shirt",
+     "The white shirt",
+     "A red shirt",
+     "Nothing"
+    ],
+    "answer": "The black shirt"
+   }
+  ],
+  "words": [
+   "เสื้อ",
+   "นี้",
+   "ราคา",
+   "เท่าไหร่",
+   "คะ",
+   "สอง",
+   "ร้อย",
+   "บาท",
+   "ค่ะ",
+   "มี",
+   "สี",
+   "แดง",
+   "ไหม",
+   "ไม่",
+   "ขาว",
+   "กับ",
+   "ดำ",
+   "ฉัน",
+   "ลอง",
+   "ได้",
+   "ลด",
+   "ห้า",
+   "สิบ",
+   "ขอ"
+  ]
+ },
+ {
+  "unit": "w6",
+  "title": "Somchai is unwell",
+  "lines": [
+   {
+    "speaker": "malee",
+    "thai": "คุณสบายดีไหมคะ",
+    "english": "How are you?",
+    "tokens": [
+     "คุณ",
+     "สบาย",
+     "ดี",
+     "ไหม",
+     "คะ"
+    ],
+    "paiboon": "kun sà-baai dii mái ká"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ผมไม่สบายครับ",
+    "english": "I'm not well.",
+    "tokens": [
+     "ผม",
+     "ไม่",
+     "สบาย",
+     "ครับ"
+    ],
+    "paiboon": "pǒm mâi sà-baai kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "คุณเป็นอะไรคะ",
+    "english": "What's wrong?",
+    "tokens": [
+     "คุณ",
+     "เป็น",
+     "อะไร",
+     "คะ"
+    ],
+    "paiboon": "kun bpen à-rai ká"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ผมปวดหัวครับ",
+    "english": "I have a headache.",
+    "tokens": [
+     "ผม",
+     "ปวด",
+     "หัว",
+     "ครับ"
+    ],
+    "paiboon": "pǒm bpùuat hǔua kráp"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ผมเป็นไข้ครับ",
+    "english": "I have a fever.",
+    "tokens": [
+     "ผม",
+     "เป็น",
+     "ไข้",
+     "ครับ"
+    ],
+    "paiboon": "pǒm bpen kâi kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "คุณไปคลินิกไหมคะ",
+    "english": "Are you going to the clinic?",
+    "tokens": [
+     "คุณ",
+     "ไป",
+     "คลินิก",
+     "ไหม",
+     "คะ"
+    ],
+    "paiboon": "kun bpai klí-nìk mái ká"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ผมจะไปพรุ่งนี้ครับ",
+    "english": "I'll go tomorrow.",
+    "tokens": [
+     "ผม",
+     "จะ",
+     "ไป",
+     "พรุ่งนี้",
+     "ครับ"
+    ],
+    "paiboon": "pǒm jà bpai prûng-níi kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "วันนี้คุณพักที่บ้านค่ะ",
+    "english": "Today, rest at home.",
+    "tokens": [
+     "วันนี้",
+     "คุณ",
+     "พัก",
+     "ที่",
+     "บ้าน",
+     "ค่ะ"
+    ],
+    "paiboon": "wan-níi kun pák tîi bâan kâ"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ขอบคุณครับ",
+    "english": "Thank you.",
+    "tokens": [
+     "ขอบคุณ",
+     "ครับ"
+    ],
+    "paiboon": "kɔ̀ɔp-kun kráp"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What's wrong with Somchai?",
+    "options": [
+     "A headache and a fever",
+     "A stomach ache",
+     "A sore leg",
+     "A cough"
+    ],
+    "answer": "A headache and a fever"
+   },
+   {
+    "q": "When will he go to the clinic?",
+    "options": [
+     "Tomorrow",
+     "Today",
+     "On Saturday",
+     "He won't go"
+    ],
+    "answer": "Tomorrow"
+   },
+   {
+    "q": "What does Malee tell him to do today?",
+    "options": [
+     "Rest at home",
+     "Go to work",
+     "Take a taxi",
+     "Eat more"
+    ],
+    "answer": "Rest at home"
+   }
+  ],
+  "words": [
+   "คุณ",
+   "สบาย",
+   "ดี",
+   "ไหม",
+   "คะ",
+   "ผม",
+   "ไม่",
+   "ครับ",
+   "เป็น",
+   "อะไร",
+   "ปวด",
+   "หัว",
+   "ไข้",
+   "ไป",
+   "คลินิก",
+   "จะ",
+   "พรุ่งนี้",
+   "วันนี้",
+   "พัก",
+   "ที่",
+   "บ้าน",
+   "ค่ะ",
+   "ขอบคุณ"
+  ]
+ },
+ {
+  "unit": "w7",
+  "title": "A busy day at work",
+  "lines": [
+   {
+    "speaker": "somchai",
+    "thai": "วันนี้คุณยุ่งไหมครับ",
+    "english": "Are you busy today?",
+    "tokens": [
+     "วันนี้",
+     "คุณ",
+     "ยุ่ง",
+     "ไหม",
+     "ครับ"
+    ],
+    "paiboon": "wan-níi kun yûng mái kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ยุ่งมากค่ะ ฉันมีประชุมค่ะ",
+    "english": "Very busy. I have a meeting.",
+    "tokens": [
+     "ยุ่ง",
+     "มาก",
+     "ค่ะ",
+     "ฉัน",
+     "มี",
+     "ประชุม",
+     "ค่ะ"
+    ],
+    "paiboon": "yûng mâak kâ chán mii bprà-chum kâ"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ประชุมกี่โมงครับ",
+    "english": "What time is the meeting?",
+    "tokens": [
+     "ประชุม",
+     "กี่",
+     "โมง",
+     "ครับ"
+    ],
+    "paiboon": "bprà-chum gìi moong kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "บ่ายสองโมงค่ะ",
+    "english": "Two in the afternoon.",
+    "tokens": [
+     "บ่าย",
+     "สอง",
+     "โมง",
+     "ค่ะ"
+    ],
+    "paiboon": "bàai sɔ̌ɔng moong kâ"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "หัวหน้ามาไหมครับ",
+    "english": "Is the boss coming?",
+    "tokens": [
+     "หัวหน้า",
+     "มา",
+     "ไหม",
+     "ครับ"
+    ],
+    "paiboon": "hǔua-nâa maa mái kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "มาค่ะ ลูกค้าก็มาค่ะ",
+    "english": "Yes. The customer is coming too.",
+    "tokens": [
+     "มา",
+     "ค่ะ",
+     "ลูกค้า",
+     "ก็",
+     "มา",
+     "ค่ะ"
+    ],
+    "paiboon": "maa kâ lûuk-káa gɔ̂ɔ maa kâ"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ผมลืมเอกสารครับ",
+    "english": "I forgot the documents.",
+    "tokens": [
+     "ผม",
+     "ลืม",
+     "เอกสาร",
+     "ครับ"
+    ],
+    "paiboon": "pǒm lʉʉm èek-gà-sǎan kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ไม่เป็นไรค่ะ ฉันมีค่ะ",
+    "english": "Don't worry, I have them.",
+    "tokens": [
+     "ไม่เป็นไร",
+     "ค่ะ",
+     "ฉัน",
+     "มี",
+     "ค่ะ"
+    ],
+    "paiboon": "mâi-bpen-rai kâ chán mii kâ"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why is Malee busy?",
+    "options": [
+     "She has a meeting",
+     "She's unwell",
+     "She's shopping",
+     "She has an exam"
+    ],
+    "answer": "She has a meeting"
+   },
+   {
+    "q": "When is it?",
+    "options": [
+     "2 in the afternoon",
+     "2 in the morning",
+     "At noon",
+     "8 in the evening"
+    ],
+    "answer": "2 in the afternoon"
+   },
+   {
+    "q": "What did Somchai forget?",
+    "options": [
+     "The documents",
+     "His phone",
+     "A pen",
+     "His email"
+    ],
+    "answer": "The documents"
+   }
+  ],
+  "words": [
+   "วันนี้",
+   "คุณ",
+   "ยุ่ง",
+   "ไหม",
+   "ครับ",
+   "มาก",
+   "ค่ะ",
+   "ฉัน",
+   "มี",
+   "ประชุม",
+   "กี่",
+   "โมง",
+   "บ่าย",
+   "สอง",
+   "หัวหน้า",
+   "มา",
+   "ลูกค้า",
+   "ก็",
+   "ผม",
+   "ลืม",
+   "เอกสาร",
+   "ไม่เป็นไร"
+  ]
+ },
+ {
+  "unit": "w8",
+  "title": "Late for school?",
+  "lines": [
+   {
+    "speaker": "somchai",
+    "thai": "ตอนนี้กี่โมงครับ",
+    "english": "What time is it now?",
+    "tokens": [
+     "ตอนนี้",
+     "กี่",
+     "โมง",
+     "ครับ"
+    ],
+    "paiboon": "dtɔɔn-níi gìi moong kráp"
+   },
+   {
+    "speaker": "khun-wit",
+    "thai": "เจ็ดโมงครึ่งครับ",
+    "english": "Half past seven.",
+    "tokens": [
+     "เจ็ด",
+     "โมง",
+     "ครึ่ง",
+     "ครับ"
+    ],
+    "paiboon": "jèt moong krʉ̂ng kráp"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ผมสายแล้วครับ",
+    "english": "I'm already late.",
+    "tokens": [
+     "ผม",
+     "สาย",
+     "แล้ว",
+     "ครับ"
+    ],
+    "paiboon": "pǒm sǎai lɛ́ɛo kráp"
+   },
+   {
+    "speaker": "khun-wit",
+    "thai": "คุณจะไปที่ไหนครับ",
+    "english": "Where are you going?",
+    "tokens": [
+     "คุณ",
+     "จะ",
+     "ไป",
+     "ที่ไหน",
+     "ครับ"
+    ],
+    "paiboon": "kun jà bpai tîi-nǎi kráp"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ผมจะไปโรงเรียนครับ",
+    "english": "I'm going to school.",
+    "tokens": [
+     "ผม",
+     "จะ",
+     "ไป",
+     "โรงเรียน",
+     "ครับ"
+    ],
+    "paiboon": "pǒm jà bpai roong-riian kráp"
+   },
+   {
+    "speaker": "khun-wit",
+    "thai": "เรียนกี่โมงครับ",
+    "english": "What time is class?",
+    "tokens": [
+     "เรียน",
+     "กี่",
+     "โมง",
+     "ครับ"
+    ],
+    "paiboon": "riian gìi moong kráp"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "แปดโมงครับ",
+    "english": "Eight o'clock.",
+    "tokens": [
+     "แปด",
+     "โมง",
+     "ครับ"
+    ],
+    "paiboon": "bpɛ̀ɛt moong kráp"
+   },
+   {
+    "speaker": "khun-wit",
+    "thai": "ไม่สายครับ",
+    "english": "You're not late.",
+    "tokens": [
+     "ไม่",
+     "สาย",
+     "ครับ"
+    ],
+    "paiboon": "mâi sǎai kráp"
+   },
+   {
+    "speaker": "khun-wit",
+    "thai": "เราถึงก่อนแปดโมงครับ",
+    "english": "We'll get there before eight.",
+    "tokens": [
+     "เรา",
+     "ถึง",
+     "ก่อน",
+     "แปด",
+     "โมง",
+     "ครับ"
+    ],
+    "paiboon": "rao tʉ̌ng gɔ̀ɔn bpɛ̀ɛt moong kráp"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What time is it?",
+    "options": [
+     "Half past seven",
+     "Eight o'clock",
+     "Seven o'clock",
+     "Half past six"
+    ],
+    "answer": "Half past seven"
+   },
+   {
+    "q": "Where is Somchai going?",
+    "options": [
+     "School",
+     "Work",
+     "The airport",
+     "The market"
+    ],
+    "answer": "School"
+   },
+   {
+    "q": "Will he be late?",
+    "options": [
+     "No, they'll arrive before eight",
+     "Yes, a little",
+     "Yes, very late",
+     "He doesn't say"
+    ],
+    "answer": "No, they'll arrive before eight"
+   }
+  ],
+  "words": [
+   "ตอนนี้",
+   "กี่",
+   "โมง",
+   "ครับ",
+   "เจ็ด",
+   "ครึ่ง",
+   "ผม",
+   "สาย",
+   "แล้ว",
+   "คุณ",
+   "จะ",
+   "ไป",
+   "ที่ไหน",
+   "โรงเรียน",
+   "เรียน",
+   "แปด",
+   "ไม่",
+   "เรา",
+   "ถึง",
+   "ก่อน"
+  ]
  }
 ]

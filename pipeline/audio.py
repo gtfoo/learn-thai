@@ -260,7 +260,13 @@ def main(argv: list[str]) -> int:
     missing = [k for k, v in (("ELEVENLABS_API_KEY", key), ("ELEVENLABS_VOICE_ID", voice), ("ELEVENLABS_MODEL_ID", model)) if not v]
     held = json.loads((CONTENT / "audio-held.json").read_text(encoding="utf-8")) if (CONTENT / "audio-held.json").exists() else {}
     # A held word measured with the wrong tone; audio_retry.py decides it, never this batch.
-    words = [w["thai"] for w in json.loads((CONTENT / "words.enriched.json").read_text(encoding="utf-8")) if w["thai"] not in held]
+    # Nor does it touch a word that already has an accepted recording: one chosen by
+    # audio_retry.py in another voice (ตั๋ว, Malee) would otherwise be re-recorded in the
+    # default voice, which failed the tone check, and the manifest pointed back at it.
+    # That happened on 2026-12-08, caught by tests/test_audio_tones.py.
+    manifest_now = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    words = [w["thai"] for w in json.loads((CONTENT / "words.enriched.json").read_text(encoding="utf-8"))
+             if w["thai"] not in held and not (w["thai"] in manifest_now and (OUT / manifest_now[w["thai"]]).exists())]
     cap = int(env.get("AUDIO_MONTHLY_CAP", DEFAULT_CAP))
     month = datetime.now(timezone.utc).strftime("%Y-%m")
     if voice and model:

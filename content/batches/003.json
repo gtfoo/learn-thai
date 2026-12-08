@@ -1,0 +1,307 @@
+[
+ {
+  "thai": "เสื้อนี้ราคาเท่าไหร่คะ",
+  "english": "How much is this shirt?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "สองร้อยบาทค่ะ",
+  "english": "Two hundred baht.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ลดได้ไหมคะ",
+  "english": "Can you give a discount?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ได้ค่ะ ร้อยห้าสิบบาทค่ะ",
+  "english": "Okay, a hundred and fifty baht.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ฉันลองได้ไหมคะ",
+  "english": "Can I try it on?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "มีสีแดงไหมคะ",
+  "english": "Do you have it in red?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "มีสีขาวกับสีดำค่ะ",
+  "english": "There's white and black.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "รองเท้าใหม่สวยมากครับ",
+  "english": "The new shoes are really nice.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ผมอยากซื้อหมวกครับ",
+  "english": "I want to buy a hat.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ร้านเปิดทุกวันค่ะ",
+  "english": "The shop is open every day.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ร้านปิดแล้วครับ",
+  "english": "The shop has closed.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ขอถุงค่ะ",
+  "english": "A bag, please.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "บัตรได้ไหมครับ",
+  "english": "Can I pay by card?",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "เงินทอนห้าสิบบาทค่ะ",
+  "english": "Fifty baht change.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "กางเกงนี้ใหญ่มากค่ะ",
+  "english": "These trousers are very big.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมไม่สบายครับ",
+  "english": "I'm not well.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันปวดหัวค่ะ",
+  "english": "I have a headache.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมเจ็บคอครับ",
+  "english": "I have a sore throat.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "คุณเป็นไข้ไหมคะ",
+  "english": "Do you have a fever?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมเป็นหวัดครับ",
+  "english": "I have a cold.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันปวดท้องมากค่ะ",
+  "english": "My stomach really hurts.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมแพ้กุ้งครับ",
+  "english": "I'm allergic to shrimp.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "กินยานี้ทุกวันค่ะ",
+  "english": "Take this medicine every day.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมจะไปคลินิกครับ",
+  "english": "I'm going to the clinic.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "คุณพักที่บ้านค่ะ",
+  "english": "Rest at home.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมนอนไม่หลับครับ",
+  "english": "I can't get to sleep.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันไอมากค่ะ",
+  "english": "I'm coughing a lot.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ขาผมเจ็บครับ",
+  "english": "My leg hurts.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ลูกฉันแข็งแรงแล้วค่ะ",
+  "english": "My child is well again.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ตาฉันเจ็บค่ะ",
+  "english": "My eye hurts.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "วันนี้ผมมีประชุมครับ",
+  "english": "I have a meeting today.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "หัวหน้าฉันใจดีมากค่ะ",
+  "english": "My boss is very kind.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมทำงานที่บริษัทครับ",
+  "english": "I work at a company.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันจะโทรพรุ่งนี้ค่ะ",
+  "english": "I'll call tomorrow.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมลืมโทรศัพท์ครับ",
+  "english": "I forgot my phone.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ห้องสมุดอยู่ที่ไหนคะ",
+  "english": "Where is the library?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมเรียนภาษาไทยครับ",
+  "english": "I'm studying Thai.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันพูดภาษาอังกฤษได้ค่ะ",
+  "english": "I can speak English.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ครูสอนภาษาไทยครับ",
+  "english": "The teacher teaches Thai.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันมีการบ้านมากค่ะ",
+  "english": "I have a lot of homework.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "พรุ่งนี้ผมมีสอบครับ",
+  "english": "I have an exam tomorrow.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ขอปากกาค่ะ",
+  "english": "A pen, please.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมอ่านหนังสือทุกวันครับ",
+  "english": "I read every day.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ลูกค้ามาแล้วค่ะ",
+  "english": "The customer is here.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมถามครูครับ",
+  "english": "I asked the teacher.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ตอนนี้กี่โมงคะ",
+  "english": "What time is it now?",
+  "speaker": "malee"
+ },
+ {
+  "thai": "สามโมงครึ่งครับ",
+  "english": "Half past three.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันตื่นหกโมงเช้าค่ะ",
+  "english": "I wake up at six in the morning.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมกินข้าวเที่ยงครับ",
+  "english": "I have lunch at noon.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันกลับบ้านสองทุ่มค่ะ",
+  "english": "I go home at eight in the evening.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมมาสายครับ",
+  "english": "I came late.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "เดี๋ยวฉันมาค่ะ",
+  "english": "I'll be right back.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "คุณเคยไปตลาดไหมครับ",
+  "english": "Have you ever been to the market?",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "ฉันไปบ่อยค่ะ",
+  "english": "I go often.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "ผมยังไม่กินข้าวครับ",
+  "english": "I haven't eaten yet.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "รถไฟเร็วมากค่ะ",
+  "english": "The train is very fast.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "รถเมล์ช้ามากครับ",
+  "english": "The bus is very slow.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "สองร้อยยี่สิบบาทค่ะ",
+  "english": "Two hundred and twenty baht.",
+  "speaker": "pa-noi"
+ },
+ {
+  "thai": "ผมทำงานก่อนเก้าโมงครับ",
+  "english": "I start work before nine.",
+  "speaker": "somchai"
+ },
+ {
+  "thai": "บางทีฉันไปห้างค่ะ",
+  "english": "Sometimes I go to the mall.",
+  "speaker": "malee"
+ },
+ {
+  "thai": "นาฬิกาฉันช้าค่ะ",
+  "english": "My watch is slow.",
+  "speaker": "malee"
+ }
+]

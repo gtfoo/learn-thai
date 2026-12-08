@@ -36,7 +36,8 @@ CONTENT = ROOT / "content"
 
 MALE_ONLY = {"ผม", "ครับ"}
 FEMALE_ONLY = {"ฉัน", "ค่ะ", "คะ"}
-QUESTION_WORDS = {"ไหม", "อะไร", "ใคร", "ที่ไหน", "เมื่อไหร่", "ทำไม", "ยังไง", "เท่าไหร่"}
+# กี่ (how many) joined with batch 3: "ตอนนี้กี่โมงคะ" was refused as a statement with คะ.
+QUESTION_WORDS = {"ไหม", "อะไร", "ใคร", "ที่ไหน", "เมื่อไหร่", "ทำไม", "ยังไง", "เท่าไหร่", "กี่"}
 MIN_TOKENS, MAX_TOKENS = 3, 8
 
 

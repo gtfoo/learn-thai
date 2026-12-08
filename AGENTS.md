@@ -225,6 +225,17 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   a review. Missed words are logged as **word** mistakes: `ALL_ITEMS` and
   the letters table hold script items only, so a word can never become a
   letter card.
+- **Warm-up** (`src/lib/warmup.ts`): a lesson opens with up to 3 due
+  word or letter cards, asked with the review page's seeds and graded by
+  its own actions (`answerWord`, `answerLetter`): real reviews. They are
+  never part of the lesson's questions or grade.
+- **Dialogues** (`content/dialogues/source.json` → `pipeline/dialogues.py`
+  → `content/dialogues.json`, `/dialogue/<unit>`): one per word unit, open
+  once the unit is done. Every line passes `validate.py`'s own check (two-
+  word lines allowed); voiced by `audio.py spoken`.
+- **Reading** (unit u11, `kind: "read"`): script only, four readings that
+  differ from the verified Paiboon by exactly one tone or one vowel length;
+  a miss is logged as `tones` or `vowels` by which one it was.
 - **Speaking** (`src/lib/speaking.ts`, `/speak`): practice only. It
   counts the day, never moves FSRS, and never enters the mistake log
   (whose items are drilled by meaning, the wrong drill for a spoken miss).

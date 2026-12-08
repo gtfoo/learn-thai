@@ -1698,5 +1698,805 @@
    "people"
   ],
   "batch": "002"
+ },
+ {
+  "thai": "ขาย",
+  "english": "to sell",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ลด",
+  "english": "to reduce, discount",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ถุง",
+  "english": "bag",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เสื้อ",
+  "english": "shirt, top",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "กางเกง",
+  "english": "trousers",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "รองเท้า",
+  "english": "shoes",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "หมวก",
+  "english": "hat",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "กระเป๋า",
+  "english": "bag, wallet",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "สี",
+  "english": "colour",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "แดง",
+  "english": "red",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ขาว",
+  "english": "white",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ดำ",
+  "english": "black",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เขียว",
+  "english": "green",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ใหม่",
+  "english": "new",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เก่า",
+  "english": "old (things)",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ใส่",
+  "english": "to wear, to put in",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ลอง",
+  "english": "to try",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ขนาด",
+  "english": "size",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "บัตร",
+  "english": "card",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ร้อย",
+  "english": "hundred",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "พัน",
+  "english": "thousand",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เปิด",
+  "english": "to open",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ปิด",
+  "english": "to close",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เงินทอน",
+  "english": "change (money)",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ตัว",
+  "english": "classifier: clothes, animals",
+  "tags": [
+   "shopping"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ป่วย",
+  "english": "sick",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เจ็บ",
+  "english": "to hurt",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ปวด",
+  "english": "to ache",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "หัว",
+  "english": "head",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ท้อง",
+  "english": "stomach, belly",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ตา",
+  "english": "eye",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ปาก",
+  "english": "mouth",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "มือ",
+  "english": "hand",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เท้า",
+  "english": "foot",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ฟัน",
+  "english": "tooth, teeth",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ยา",
+  "english": "medicine",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ไข้",
+  "english": "fever",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ไอ",
+  "english": "to cough",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "หวัด",
+  "english": "a cold",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "แพ้",
+  "english": "to be allergic",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "พัก",
+  "english": "to rest",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "หลับ",
+  "english": "to fall asleep",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "แข็งแรง",
+  "english": "strong, healthy",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "คลินิก",
+  "english": "clinic",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ร่างกาย",
+  "english": "body",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "หู",
+  "english": "ear",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "จมูก",
+  "english": "nose",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "คอ",
+  "english": "neck, throat",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ขา",
+  "english": "leg",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "แขน",
+  "english": "arm",
+  "tags": [
+   "health"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "งาน",
+  "english": "work, job",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "บริษัท",
+  "english": "company",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ออฟฟิศ",
+  "english": "office",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ประชุม",
+  "english": "meeting, to meet",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "หัวหน้า",
+  "english": "boss",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ลูกค้า",
+  "english": "customer",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "โทร",
+  "english": "to call (phone)",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "โทรศัพท์",
+  "english": "telephone",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ห้องสมุด",
+  "english": "library",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "คอมพิวเตอร์",
+  "english": "computer",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เอกสาร",
+  "english": "document",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "โรงเรียน",
+  "english": "school",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "มหาวิทยาลัย",
+  "english": "university",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "นักเรียน",
+  "english": "student",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "การบ้าน",
+  "english": "homework",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "สอบ",
+  "english": "exam, to take an exam",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "หนังสือ",
+  "english": "book",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ปากกา",
+  "english": "pen",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ภาษา",
+  "english": "language",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ไทย",
+  "english": "Thai",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "อังกฤษ",
+  "english": "English",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "สอน",
+  "english": "to teach",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ถาม",
+  "english": "to ask",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ตอบ",
+  "english": "to answer",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ลืม",
+  "english": "to forget",
+  "tags": [
+   "work"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ศูนย์",
+  "english": "zero",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ยี่สิบ",
+  "english": "twenty",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "สิบเอ็ด",
+  "english": "eleven",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "โมง",
+  "english": "o'clock (daytime)",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ทุ่ม",
+  "english": "o'clock (evening)",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ครึ่ง",
+  "english": "half",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เที่ยง",
+  "english": "noon",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ตี",
+  "english": "o'clock (small hours)",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "นาฬิกา",
+  "english": "clock, watch",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "กี่",
+  "english": "how many",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เร็ว",
+  "english": "fast, early",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ช้า",
+  "english": "slow, late",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "สาย",
+  "english": "late (in the morning)",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ก่อน",
+  "english": "before",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "หลัง",
+  "english": "after",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ตอน",
+  "english": "at (a time)",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เดี๋ยว",
+  "english": "in a moment",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ยัง",
+  "english": "yet, still",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "เคย",
+  "english": "ever, used to",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "บ่อย",
+  "english": "often",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "บางที",
+  "english": "sometimes, maybe",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ทุก",
+  "english": "every",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "อาทิตย์",
+  "english": "week",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "ล้าน",
+  "english": "million",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
+ },
+ {
+  "thai": "หมื่น",
+  "english": "ten thousand",
+  "tags": [
+   "telling time"
+  ],
+  "batch": "003"
  }
 ]

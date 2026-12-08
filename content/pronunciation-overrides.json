@@ -75,5 +75,29 @@
  "เหนื่อย": {
   "ipa": "n ɯa̯ j ˨˩",
   "reason": "ห is a silent tone leader before น; model voiced it (hʉ̀ʉan). Wiktionary Paiboon: nʉ̀ai"
+ },
+ "คลินิก": {
+  "ipa": "kh l i ˦˥ . n i k̚ ˨˩",
+  "reason": "model gave the last syllable a high tone; Wiktionary Paiboon: klí-nìk"
+ },
+ "โทร": {
+  "ipa": "th oː ˧",
+  "reason": "alone it is one syllable; the model read the compound form (too-rá-). Wiktionary Paiboon: too"
+ },
+ "ไทย": {
+  "ipa": "th aj ˧",
+  "reason": "alone it is one syllable; the model read the compound form (tai-yá-). Wiktionary Paiboon: tai"
+ },
+ "ลืม": {
+  "ipa": "l ɯː m ˧",
+  "reason": "model output had an onset the converter cannot read ('lɯː'); Wiktionary Paiboon: lʉʉm"
+ },
+ "โมง": {
+  "ipa": "m oː ŋ ˧",
+  "reason": "model output had no tone ('ŋ' in its place); Wiktionary Paiboon: moong"
+ },
+ "ครึ่ง": {
+  "ipa": "kh r ɯ ŋ ˥˩",
+  "reason": "model output had an onset the converter cannot read ('rɯ'); Wiktionary Paiboon: krʉ̂ng"
  }
 }

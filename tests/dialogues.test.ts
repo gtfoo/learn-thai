@@ -20,7 +20,7 @@ beforeAll(async () => {
 
 describe("dialogues", () => {
   test("one per word unit; every line voiced by its speaker, the file on disk", () => {
-    expect(D.dialogueList().map((d) => d.unit)).toEqual(["w1", "w2", "w3", "w4"]);
+    expect(D.dialogueList().map((d) => d.unit)).toEqual(["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8"]);
     for (const { unit } of D.dialogueList()) for (const l of D.dialogueFor(unit)!.lines) {
       expect(l.audio, `${l.speaker}: ${l.thai}`).toBeTruthy();
       expect(fs.existsSync(path.join(process.cwd(), "public", "audio", l.audio!))).toBe(true);

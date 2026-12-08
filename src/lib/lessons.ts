@@ -65,6 +65,10 @@ export const UNITS: UnitDef[] = [
   { id: "w2", title: "Getting around", track: "words", topics: ["getting around"] },
   { id: "w3", title: "Daily life and time", track: "words", topics: ["daily life", "time"] },
   { id: "w4", title: "People and feelings", track: "words", topics: ["people"] },
+  { id: "w5", title: "Shopping and money", track: "words", topics: ["shopping"] },
+  { id: "w6", title: "Health and the body", track: "words", topics: ["health"] },
+  { id: "w7", title: "Work and school", track: "words", topics: ["work"] },
+  { id: "w8", title: "Numbers and time", track: "words", topics: ["numbers", "telling time"] },
 ];
 
 export type SeedWord = { thai: string; english: string; paiboon: string; tags: string[]; syllables: { tone: string }[] };

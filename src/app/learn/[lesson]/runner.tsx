@@ -13,9 +13,13 @@ import { playDone } from "@/components/exercise/sound";
 import type { Answer, Question } from "@/lib/lessons";
 import type { SubmitResult } from "@/lib/path";
 import { submitLessonAction } from "../actions";
+import { answerLetter, answerWord } from "@/app/review/actions";
+import type { WarmupCard } from "@/lib/warmup";
 
-export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
+export function LessonRunner({ lessonId, attempt, title, isCheck, questions, warm = [], dueAfter = 0 }: {
   lessonId: string; attempt: number; title: string; isCheck: boolean; questions: Question[];
+  warm?: WarmupCard[]; // due review cards asked first; graded by the review's own actions, not the lesson
+  dueAfter?: number;
 }) {
   const router = useRouter();
   const [i, setI] = useState(0);
@@ -25,8 +29,10 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
   const [pending, start] = useTransition();
 
   const record = (a: Answer) => setAnswers((xs) => [...xs.filter((x) => x.qid !== a.qid), a]);
+  const total = warm.length + questions.length;
+  const [shownAt, setShownAt] = useState(() => Date.now());
   const next = () => {
-    if (i + 1 < questions.length) return setI(i + 1);
+    if (i + 1 < total) { setShownAt(Date.now()); return setI(i + 1); }
     start(async () => {
       try {
         const r = await submitLessonAction(lessonId, attempt, answers);
@@ -52,6 +58,12 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
               {!isCheck && !result!.passed && " Pass with 3 in 4 right; try it again."}
             </p>
             {result!.streak > 0 && <p className="mt-4 text-lg font-bold text-amber-600">{result!.streak}-day streak</p>}
+            {dueAfter > 0 && (
+              <Link href="/review" className="mt-6 block rounded-2xl border-2 border-b-4 border-emerald-300 p-4 dark:border-emerald-800">
+                <p className="font-bold">{dueAfter} more card{dueAfter === 1 ? "" : "s"} due</p>
+                <p className="text-sm text-zinc-500">Today&apos;s review takes a few minutes</p>
+              </Link>
+            )}
             {result!.missed.length > 0 && (
               <div className="mt-6 rounded-2xl border-2 border-amber-200 p-4 dark:border-amber-900">
                 <p className="text-sm text-zinc-500">Coming back in your daily review</p>
@@ -74,12 +86,35 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions }: {
     );
   }
 
-  const q = questions[i];
+  if (i < warm.length) {
+    const w = warm[i];
+    return (
+      <>
+        <header className="mb-6 flex w-full max-w-md items-center gap-4">
+          <Link href="/learn" aria-label="Leave lesson" className="text-2xl text-zinc-400">✕</Link>
+          <ProgressBar value={i / total} />
+        </header>
+        <p className="mb-4 w-full max-w-md text-xs text-zinc-500">{title} · warm-up {i + 1} of {warm.length}</p>
+        <QuestionCard
+          key={w.q.id}
+          q={w.q}
+          onAnswer={(chosen) => {
+            const ms = Date.now() - shownAt;
+            start(async () => {
+              await (w.kind === "word" ? answerWord(w.cardId, chosen, ms) : answerLetter(w.cardId, chosen, ms)).catch(() => {});
+            });
+          }}
+          onContinue={next}
+        />
+      </>
+    );
+  }
+  const q = questions[i - warm.length];
   return (
     <>
       <header className="mb-6 flex w-full max-w-md items-center gap-4">
         <Link href="/learn" aria-label="Leave lesson" className="text-2xl text-zinc-400">✕</Link>
-        <ProgressBar value={i / questions.length} />
+        <ProgressBar value={i / total} />
       </header>
       <p className="mb-4 w-full max-w-md text-xs text-zinc-500">{title}</p>
       {q.kind === "intro" ? (

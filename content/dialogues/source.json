@@ -1,0 +1,59 @@
+[
+ {"unit": "w1", "title": "At Pa Noi's stall", "lines": [
+  {"speaker": "pa-noi", "thai": "สวัสดีค่ะ", "english": "Hello."},
+  {"speaker": "somchai", "thai": "สวัสดีครับ ขอเมนูครับ", "english": "Hello. The menu, please."},
+  {"speaker": "pa-noi", "thai": "คุณจะสั่งอะไรคะ", "english": "What will you order?"},
+  {"speaker": "somchai", "thai": "ผมอยากกินผัดไทยครับ", "english": "I'd like pad thai."},
+  {"speaker": "pa-noi", "thai": "เผ็ดไหมคะ", "english": "Spicy?"},
+  {"speaker": "somchai", "thai": "ไม่เผ็ดครับ ขอน้ำแข็งครับ", "english": "Not spicy. And some ice, please."},
+  {"speaker": "somchai", "thai": "อร่อยมากครับ ราคาเท่าไหร่ครับ", "english": "Very tasty. How much is it?"},
+  {"speaker": "pa-noi", "thai": "ห้าสิบบาทค่ะ", "english": "Fifty baht."},
+  {"speaker": "somchai", "thai": "ขอบคุณครับ", "english": "Thank you."}
+ ], "questions": [
+  {"q": "What did Somchai order?", "options": ["Pad thai", "Noodle soup", "Chicken and rice", "Shrimp"], "answer": "Pad thai"},
+  {"q": "How did he want it?", "options": ["Not spicy", "Very spicy", "Sweet", "Salty"], "answer": "Not spicy"},
+  {"q": "How much did it cost?", "options": ["50 baht", "5 baht", "15 baht", "500 baht"], "answer": "50 baht"}
+ ]},
+ {"unit": "w2", "title": "A taxi to the station", "lines": [
+  {"speaker": "khun-wit", "thai": "สวัสดีครับ คุณจะไปที่ไหนครับ", "english": "Hello. Where are you going?"},
+  {"speaker": "malee", "thai": "ฉันจะไปสถานีรถไฟค่ะ", "english": "I'm going to the train station."},
+  {"speaker": "malee", "thai": "ไกลไหมคะ", "english": "Is it far?"},
+  {"speaker": "khun-wit", "thai": "ไม่ไกลครับ ห้านาทีครับ", "english": "Not far. Five minutes."},
+  {"speaker": "malee", "thai": "ตรงไปแล้วเลี้ยวซ้ายค่ะ", "english": "Go straight, then turn left."},
+  {"speaker": "khun-wit", "thai": "ได้ครับ", "english": "Okay."},
+  {"speaker": "khun-wit", "thai": "ถึงแล้วครับ", "english": "We're here."},
+  {"speaker": "malee", "thai": "จอดข้างหน้าค่ะ ขอบคุณค่ะ", "english": "Stop up ahead. Thank you."}
+ ], "questions": [
+  {"q": "Where is Malee going?", "options": ["The train station", "The airport", "A hotel", "The market"], "answer": "The train station"},
+  {"q": "How long is the ride?", "options": ["Five minutes", "Fifteen minutes", "Fifty minutes", "Two hours"], "answer": "Five minutes"},
+  {"q": "Which way does she tell him to go?", "options": ["Straight, then left", "Straight, then right", "Left, then straight", "Turn back"], "answer": "Straight, then left"}
+ ]},
+ {"unit": "w3", "title": "Plans for Saturday", "lines": [
+  {"speaker": "somchai", "thai": "พรุ่งนี้คุณว่างไหมครับ", "english": "Are you free tomorrow?"},
+  {"speaker": "malee", "thai": "ไม่ว่างค่ะ ฉันทำงานค่ะ", "english": "No, I'm working."},
+  {"speaker": "somchai", "thai": "วันเสาร์คุณว่างไหมครับ", "english": "Are you free on Saturday?"},
+  {"speaker": "malee", "thai": "วันเสาร์ฉันว่างค่ะ", "english": "On Saturday I'm free."},
+  {"speaker": "somchai", "thai": "เราไปตลาดไหมครับ", "english": "Shall we go to the market?"},
+  {"speaker": "malee", "thai": "ได้ค่ะ ฉันชอบตลาดค่ะ", "english": "Sure, I like markets."},
+  {"speaker": "somchai", "thai": "ผมจะมาเช้าครับ", "english": "I'll come in the morning."},
+  {"speaker": "malee", "thai": "ดีค่ะ", "english": "Good."}
+ ], "questions": [
+  {"q": "Why isn't Malee free tomorrow?", "options": ["She's working", "She's tired", "It's raining", "She's at the hospital"], "answer": "She's working"},
+  {"q": "When will they go?", "options": ["Saturday", "Tomorrow", "Sunday", "Monday"], "answer": "Saturday"},
+  {"q": "Where are they going?", "options": ["The market", "The mall", "The airport", "A restaurant"], "answer": "The market"}
+ ]},
+ {"unit": "w4", "title": "Pa Noi is tired", "lines": [
+  {"speaker": "malee", "thai": "คุณสบายดีไหมคะ", "english": "How are you?"},
+  {"speaker": "pa-noi", "thai": "ฉันเหนื่อยค่ะ", "english": "I'm tired."},
+  {"speaker": "malee", "thai": "ทำไมคะ", "english": "Why?"},
+  {"speaker": "pa-noi", "thai": "ลูกฉันไม่สบายค่ะ", "english": "My child is unwell."},
+  {"speaker": "malee", "thai": "ฉันเสียใจค่ะ", "english": "I'm sorry."},
+  {"speaker": "pa-noi", "thai": "เขาไปโรงพยาบาลแล้วค่ะ", "english": "He's gone to the hospital."},
+  {"speaker": "malee", "thai": "หมอใจดีไหมคะ", "english": "Is the doctor kind?"},
+  {"speaker": "pa-noi", "thai": "ใจดีมากค่ะ ขอบคุณค่ะ", "english": "Very kind. Thank you."}
+ ], "questions": [
+  {"q": "How does Pa Noi feel?", "options": ["Tired", "Glad", "Angry", "Bored"], "answer": "Tired"},
+  {"q": "Why?", "options": ["Her child is unwell", "She worked late", "She's hungry", "It's very hot"], "answer": "Her child is unwell"},
+  {"q": "Where is the child?", "options": ["At the hospital", "At school", "At home", "At the market"], "answer": "At the hospital"}
+ ]}
+]

@@ -148,10 +148,11 @@ def thai_models(key: str) -> list[str]:
 
 
 def spoken_items() -> list[tuple[str, str]]:
-    """(speaker, thai) for every validated sentence and character line."""
+    """(speaker, thai) for every validated sentence, character line and dialogue line."""
     sentences = json.loads((CONTENT / "sentences.json").read_text(encoding="utf-8"))
     lines = json.loads((CONTENT / "lines.json").read_text(encoding="utf-8"))["finish"]
-    return list(dict.fromkeys((x["speaker"], x["thai"]) for x in [*sentences, *lines]))
+    dialogue = [ln for d in json.loads((CONTENT / "dialogues.json").read_text(encoding="utf-8")) for ln in d["lines"]] if (CONTENT / "dialogues.json").exists() else []
+    return list(dict.fromkeys((x["speaker"], x["thai"]) for x in [*sentences, *lines, *dialogue]))
 
 
 def generate_spoken(model: str, synth, cap: int = DEFAULT_CAP, go: bool = False, out: Path = OUT, usage: Path = USAGE, spoken: Path = SPOKEN) -> dict:

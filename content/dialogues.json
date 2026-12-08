@@ -1,0 +1,662 @@
+[
+ {
+  "unit": "w1",
+  "title": "At Pa Noi's stall",
+  "lines": [
+   {
+    "speaker": "pa-noi",
+    "thai": "สวัสดีค่ะ",
+    "english": "Hello.",
+    "tokens": [
+     "สวัสดี",
+     "ค่ะ"
+    ],
+    "paiboon": "sà-wàt-dii kâ"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "สวัสดีครับ ขอเมนูครับ",
+    "english": "Hello. The menu, please.",
+    "tokens": [
+     "สวัสดี",
+     "ครับ",
+     "ขอ",
+     "เมนู",
+     "ครับ"
+    ],
+    "paiboon": "sà-wàt-dii kráp kɔ̌ɔ mee-nuu kráp"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "คุณจะสั่งอะไรคะ",
+    "english": "What will you order?",
+    "tokens": [
+     "คุณ",
+     "จะ",
+     "สั่ง",
+     "อะไร",
+     "คะ"
+    ],
+    "paiboon": "kun jà sàng à-rai ká"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ผมอยากกินผัดไทยครับ",
+    "english": "I'd like pad thai.",
+    "tokens": [
+     "ผม",
+     "อยาก",
+     "กิน",
+     "ผัดไทย",
+     "ครับ"
+    ],
+    "paiboon": "pǒm yàak gin pàt-tai kráp"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "เผ็ดไหมคะ",
+    "english": "Spicy?",
+    "tokens": [
+     "เผ็ด",
+     "ไหม",
+     "คะ"
+    ],
+    "paiboon": "pèt mái ká"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ไม่เผ็ดครับ ขอน้ำแข็งครับ",
+    "english": "Not spicy. And some ice, please.",
+    "tokens": [
+     "ไม่",
+     "เผ็ด",
+     "ครับ",
+     "ขอ",
+     "น้ำแข็ง",
+     "ครับ"
+    ],
+    "paiboon": "mâi pèt kráp kɔ̌ɔ nám-kɛ̌ng kráp"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "อร่อยมากครับ ราคาเท่าไหร่ครับ",
+    "english": "Very tasty. How much is it?",
+    "tokens": [
+     "อร่อย",
+     "มาก",
+     "ครับ",
+     "ราคา",
+     "เท่าไหร่",
+     "ครับ"
+    ],
+    "paiboon": "à-rɔ̀i mâak kráp raa-kaa tâo-rài kráp"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "ห้าสิบบาทค่ะ",
+    "english": "Fifty baht.",
+    "tokens": [
+     "ห้า",
+     "สิบ",
+     "บาท",
+     "ค่ะ"
+    ],
+    "paiboon": "hâa sìp bàat kâ"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ขอบคุณครับ",
+    "english": "Thank you.",
+    "tokens": [
+     "ขอบคุณ",
+     "ครับ"
+    ],
+    "paiboon": "kɔ̀ɔp-kun kráp"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Somchai order?",
+    "options": [
+     "Pad thai",
+     "Noodle soup",
+     "Chicken and rice",
+     "Shrimp"
+    ],
+    "answer": "Pad thai"
+   },
+   {
+    "q": "How did he want it?",
+    "options": [
+     "Not spicy",
+     "Very spicy",
+     "Sweet",
+     "Salty"
+    ],
+    "answer": "Not spicy"
+   },
+   {
+    "q": "How much did it cost?",
+    "options": [
+     "50 baht",
+     "5 baht",
+     "15 baht",
+     "500 baht"
+    ],
+    "answer": "50 baht"
+   }
+  ],
+  "words": [
+   "สวัสดี",
+   "ค่ะ",
+   "ครับ",
+   "ขอ",
+   "เมนู",
+   "คุณ",
+   "จะ",
+   "สั่ง",
+   "อะไร",
+   "คะ",
+   "ผม",
+   "อยาก",
+   "กิน",
+   "ผัดไทย",
+   "เผ็ด",
+   "ไหม",
+   "ไม่",
+   "น้ำแข็ง",
+   "อร่อย",
+   "มาก",
+   "ราคา",
+   "เท่าไหร่",
+   "ห้า",
+   "สิบ",
+   "บาท",
+   "ขอบคุณ"
+  ]
+ },
+ {
+  "unit": "w2",
+  "title": "A taxi to the station",
+  "lines": [
+   {
+    "speaker": "khun-wit",
+    "thai": "สวัสดีครับ คุณจะไปที่ไหนครับ",
+    "english": "Hello. Where are you going?",
+    "tokens": [
+     "สวัสดี",
+     "ครับ",
+     "คุณ",
+     "จะ",
+     "ไป",
+     "ที่ไหน",
+     "ครับ"
+    ],
+    "paiboon": "sà-wàt-dii kráp kun jà bpai tîi-nǎi kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ฉันจะไปสถานีรถไฟค่ะ",
+    "english": "I'm going to the train station.",
+    "tokens": [
+     "ฉัน",
+     "จะ",
+     "ไป",
+     "สถานี",
+     "รถไฟ",
+     "ค่ะ"
+    ],
+    "paiboon": "chán jà bpai sà-tǎa-nii rót-fai kâ"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ไกลไหมคะ",
+    "english": "Is it far?",
+    "tokens": [
+     "ไกล",
+     "ไหม",
+     "คะ"
+    ],
+    "paiboon": "glai mái ká"
+   },
+   {
+    "speaker": "khun-wit",
+    "thai": "ไม่ไกลครับ ห้านาทีครับ",
+    "english": "Not far. Five minutes.",
+    "tokens": [
+     "ไม่",
+     "ไกล",
+     "ครับ",
+     "ห้า",
+     "นาที",
+     "ครับ"
+    ],
+    "paiboon": "mâi glai kráp hâa naa-tii kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ตรงไปแล้วเลี้ยวซ้ายค่ะ",
+    "english": "Go straight, then turn left.",
+    "tokens": [
+     "ตรงไป",
+     "แล้ว",
+     "เลี้ยว",
+     "ซ้าย",
+     "ค่ะ"
+    ],
+    "paiboon": "dtrong-bpai lɛ́ɛo líao sáai kâ"
+   },
+   {
+    "speaker": "khun-wit",
+    "thai": "ได้ครับ",
+    "english": "Okay.",
+    "tokens": [
+     "ได้",
+     "ครับ"
+    ],
+    "paiboon": "dâai kráp"
+   },
+   {
+    "speaker": "khun-wit",
+    "thai": "ถึงแล้วครับ",
+    "english": "We're here.",
+    "tokens": [
+     "ถึง",
+     "แล้ว",
+     "ครับ"
+    ],
+    "paiboon": "tʉ̌ng lɛ́ɛo kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "จอดข้างหน้าค่ะ ขอบคุณค่ะ",
+    "english": "Stop up ahead. Thank you.",
+    "tokens": [
+     "จอด",
+     "ข้างหน้า",
+     "ค่ะ",
+     "ขอบคุณ",
+     "ค่ะ"
+    ],
+    "paiboon": "jɔ̀ɔt kâang-nâa kâ kɔ̀ɔp-kun kâ"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is Malee going?",
+    "options": [
+     "The train station",
+     "The airport",
+     "A hotel",
+     "The market"
+    ],
+    "answer": "The train station"
+   },
+   {
+    "q": "How long is the ride?",
+    "options": [
+     "Five minutes",
+     "Fifteen minutes",
+     "Fifty minutes",
+     "Two hours"
+    ],
+    "answer": "Five minutes"
+   },
+   {
+    "q": "Which way does she tell him to go?",
+    "options": [
+     "Straight, then left",
+     "Straight, then right",
+     "Left, then straight",
+     "Turn back"
+    ],
+    "answer": "Straight, then left"
+   }
+  ],
+  "words": [
+   "สวัสดี",
+   "ครับ",
+   "คุณ",
+   "จะ",
+   "ไป",
+   "ที่ไหน",
+   "ฉัน",
+   "สถานี",
+   "รถไฟ",
+   "ค่ะ",
+   "ไกล",
+   "ไหม",
+   "คะ",
+   "ไม่",
+   "ห้า",
+   "นาที",
+   "ตรงไป",
+   "แล้ว",
+   "เลี้ยว",
+   "ซ้าย",
+   "ได้",
+   "ถึง",
+   "จอด",
+   "ข้างหน้า",
+   "ขอบคุณ"
+  ]
+ },
+ {
+  "unit": "w3",
+  "title": "Plans for Saturday",
+  "lines": [
+   {
+    "speaker": "somchai",
+    "thai": "พรุ่งนี้คุณว่างไหมครับ",
+    "english": "Are you free tomorrow?",
+    "tokens": [
+     "พรุ่งนี้",
+     "คุณ",
+     "ว่าง",
+     "ไหม",
+     "ครับ"
+    ],
+    "paiboon": "prûng-níi kun wâang mái kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ไม่ว่างค่ะ ฉันทำงานค่ะ",
+    "english": "No, I'm working.",
+    "tokens": [
+     "ไม่",
+     "ว่าง",
+     "ค่ะ",
+     "ฉัน",
+     "ทำงาน",
+     "ค่ะ"
+    ],
+    "paiboon": "mâi wâang kâ chán tam-ngaan kâ"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "วันเสาร์คุณว่างไหมครับ",
+    "english": "Are you free on Saturday?",
+    "tokens": [
+     "วันเสาร์",
+     "คุณ",
+     "ว่าง",
+     "ไหม",
+     "ครับ"
+    ],
+    "paiboon": "wan-sǎo kun wâang mái kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "วันเสาร์ฉันว่างค่ะ",
+    "english": "On Saturday I'm free.",
+    "tokens": [
+     "วันเสาร์",
+     "ฉัน",
+     "ว่าง",
+     "ค่ะ"
+    ],
+    "paiboon": "wan-sǎo chán wâang kâ"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "เราไปตลาดไหมครับ",
+    "english": "Shall we go to the market?",
+    "tokens": [
+     "เรา",
+     "ไป",
+     "ตลาด",
+     "ไหม",
+     "ครับ"
+    ],
+    "paiboon": "rao bpai dtà-làat mái kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ได้ค่ะ ฉันชอบตลาดค่ะ",
+    "english": "Sure, I like markets.",
+    "tokens": [
+     "ได้",
+     "ค่ะ",
+     "ฉัน",
+     "ชอบ",
+     "ตลาด",
+     "ค่ะ"
+    ],
+    "paiboon": "dâai kâ chán chɔ̂ɔp dtà-làat kâ"
+   },
+   {
+    "speaker": "somchai",
+    "thai": "ผมจะมาเช้าครับ",
+    "english": "I'll come in the morning.",
+    "tokens": [
+     "ผม",
+     "จะ",
+     "มา",
+     "เช้า",
+     "ครับ"
+    ],
+    "paiboon": "pǒm jà maa cháao kráp"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ดีค่ะ",
+    "english": "Good.",
+    "tokens": [
+     "ดี",
+     "ค่ะ"
+    ],
+    "paiboon": "dii kâ"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why isn't Malee free tomorrow?",
+    "options": [
+     "She's working",
+     "She's tired",
+     "It's raining",
+     "She's at the hospital"
+    ],
+    "answer": "She's working"
+   },
+   {
+    "q": "When will they go?",
+    "options": [
+     "Saturday",
+     "Tomorrow",
+     "Sunday",
+     "Monday"
+    ],
+    "answer": "Saturday"
+   },
+   {
+    "q": "Where are they going?",
+    "options": [
+     "The market",
+     "The mall",
+     "The airport",
+     "A restaurant"
+    ],
+    "answer": "The market"
+   }
+  ],
+  "words": [
+   "พรุ่งนี้",
+   "คุณ",
+   "ว่าง",
+   "ไหม",
+   "ครับ",
+   "ไม่",
+   "ค่ะ",
+   "ฉัน",
+   "ทำงาน",
+   "วันเสาร์",
+   "เรา",
+   "ไป",
+   "ตลาด",
+   "ได้",
+   "ชอบ",
+   "ผม",
+   "จะ",
+   "มา",
+   "เช้า",
+   "ดี"
+  ]
+ },
+ {
+  "unit": "w4",
+  "title": "Pa Noi is tired",
+  "lines": [
+   {
+    "speaker": "malee",
+    "thai": "คุณสบายดีไหมคะ",
+    "english": "How are you?",
+    "tokens": [
+     "คุณ",
+     "สบาย",
+     "ดี",
+     "ไหม",
+     "คะ"
+    ],
+    "paiboon": "kun sà-baai dii mái ká"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "ฉันเหนื่อยค่ะ",
+    "english": "I'm tired.",
+    "tokens": [
+     "ฉัน",
+     "เหนื่อย",
+     "ค่ะ"
+    ],
+    "paiboon": "chán nʉ̀ai kâ"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ทำไมคะ",
+    "english": "Why?",
+    "tokens": [
+     "ทำไม",
+     "คะ"
+    ],
+    "paiboon": "tam-mai ká"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "ลูกฉันไม่สบายค่ะ",
+    "english": "My child is unwell.",
+    "tokens": [
+     "ลูก",
+     "ฉัน",
+     "ไม่",
+     "สบาย",
+     "ค่ะ"
+    ],
+    "paiboon": "lûuk chán mâi sà-baai kâ"
+   },
+   {
+    "speaker": "malee",
+    "thai": "ฉันเสียใจค่ะ",
+    "english": "I'm sorry.",
+    "tokens": [
+     "ฉัน",
+     "เสียใจ",
+     "ค่ะ"
+    ],
+    "paiboon": "chán sǐia-jai kâ"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "เขาไปโรงพยาบาลแล้วค่ะ",
+    "english": "He's gone to the hospital.",
+    "tokens": [
+     "เขา",
+     "ไป",
+     "โรงพยาบาล",
+     "แล้ว",
+     "ค่ะ"
+    ],
+    "paiboon": "káo bpai roong-pá-yaa-baan lɛ́ɛo kâ"
+   },
+   {
+    "speaker": "malee",
+    "thai": "หมอใจดีไหมคะ",
+    "english": "Is the doctor kind?",
+    "tokens": [
+     "หมอ",
+     "ใจดี",
+     "ไหม",
+     "คะ"
+    ],
+    "paiboon": "mɔ̌ɔ jai-dii mái ká"
+   },
+   {
+    "speaker": "pa-noi",
+    "thai": "ใจดีมากค่ะ ขอบคุณค่ะ",
+    "english": "Very kind. Thank you.",
+    "tokens": [
+     "ใจดี",
+     "มาก",
+     "ค่ะ",
+     "ขอบคุณ",
+     "ค่ะ"
+    ],
+    "paiboon": "jai-dii mâak kâ kɔ̀ɔp-kun kâ"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How does Pa Noi feel?",
+    "options": [
+     "Tired",
+     "Glad",
+     "Angry",
+     "Bored"
+    ],
+    "answer": "Tired"
+   },
+   {
+    "q": "Why?",
+    "options": [
+     "Her child is unwell",
+     "She worked late",
+     "She's hungry",
+     "It's very hot"
+    ],
+    "answer": "Her child is unwell"
+   },
+   {
+    "q": "Where is the child?",
+    "options": [
+     "At the hospital",
+     "At school",
+     "At home",
+     "At the market"
+    ],
+    "answer": "At the hospital"
+   }
+  ],
+  "words": [
+   "คุณ",
+   "สบาย",
+   "ดี",
+   "ไหม",
+   "คะ",
+   "ฉัน",
+   "เหนื่อย",
+   "ค่ะ",
+   "ทำไม",
+   "ลูก",
+   "ไม่",
+   "เสียใจ",
+   "เขา",
+   "ไป",
+   "โรงพยาบาล",
+   "แล้ว",
+   "หมอ",
+   "ใจดี",
+   "มาก",
+   "ขอบคุณ"
+  ]
+ }
+]

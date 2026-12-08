@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { dialogueList } from "@/lib/dialogues";
 import { pathState } from "@/lib/path";
+
+const DIALOGUES = dialogueList();
 
 export const metadata: Metadata = { title: "Learn · Learn Thai" };
 
@@ -62,6 +65,17 @@ function Track({ title, note, units }: { title: string; note: string; units: Ret
                   );
                 })}
               </div>
+              {(() => {
+                const dlg = DIALOGUES.find((x) => x.unit === u.id);
+                if (!dlg) return null;
+                return u.known ? (
+                  <Link href={`/dialogue/${u.id}`} className="mt-4 flex items-center gap-2 rounded-2xl border-2 border-b-4 border-violet-300 px-4 py-3 text-sm font-bold dark:border-violet-800">
+                    💬 Dialogue: {dlg.title}
+                  </Link>
+                ) : (
+                  <p className="mt-4 text-sm text-zinc-500">💬 Finish the unit to unlock its dialogue, &ldquo;{dlg.title}&rdquo;.</p>
+                );
+              })()}
             </>
           )}
         </li>

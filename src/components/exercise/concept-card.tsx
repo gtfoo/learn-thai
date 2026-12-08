@@ -188,7 +188,7 @@ const TONE_SHAPE: Record<string, string> = {
  */
 function ToneCard({ q, onContinue }: { q: ToneConceptQ; onContinue: () => void }) {
   const play = usePlay();
-  const head = { marks: "Tone marks", livedead: "Live and dead syllables", rules: "Working out the tone", tones: "The five tones" }[q.topic];
+  const head = { marks: "Tone marks", livedead: "Live and dead syllables", rules: "Working out the tone", tones: "The five tones", read: "Reading new words" }[q.topic];
   return (
     <div className="w-full max-w-md space-y-5 text-left">
       <div>
@@ -248,6 +248,26 @@ function ToneCard({ q, onContinue }: { q: ToneConceptQ; onContinue: () => void }
             <li>No mark? Is the syllable <b>live or dead</b>? A dead low-class syllable also depends on the vowel&apos;s length.</li>
           </ol>
           <ChartTable rows={q.chart} play={play} />
+        </>
+      )}
+
+      {q.topic === "read" && (
+        <>
+          <p>Every word here is new to you. Work out how it sounds <b>before</b> you hear it; the recording plays once you answer.</p>
+          <ol className="list-decimal space-y-1 pl-5 text-sm">
+            <li>Find the <b>vowel</b>: where it sits round the consonant, and whether it is short or long.</li>
+            <li>Find the first consonant&apos;s <b>class</b>.</li>
+            <li>A <b>tone mark</b>? Mark and class give the tone. No mark? <b>Live or dead</b> does.</li>
+          </ol>
+          <div className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+            <p>In the romanisation the tone is the mark over the vowel, and a long vowel is written double:</p>
+            <ul className="mt-2 grid grid-cols-5 gap-1 text-center">
+              {[["a", "mid"], ["à", "low"], ["â", "falling"], ["á", "high"], ["ǎ", "rising"]].map(([m, t]) => (
+                <li key={t}><span className="block text-xl font-bold">{m}</span><span className="flex items-center justify-center gap-1 text-xs"><Contour tone={t as Tone} />{t}</span></li>
+              ))}
+            </ul>
+          </div>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">The wrong choices change one thing: a tone, or a vowel&apos;s length.</p>
         </>
       )}
 

@@ -36,7 +36,7 @@ export function vowelSound(v: Vowel): string {
   return [...v.paiboon].sort((a, b) => b.length - a.length)[0];
 }
 
-type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; kind?: "mark" | "livedead" | "rule" | "listen"; comingIn?: string; track?: "words"; topics?: string[] };
+type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; kind?: "mark" | "livedead" | "rule" | "listen" | "read"; comingIn?: string; track?: "words"; topics?: string[] };
 
 /**
  * Consonant groups the way Thai is taught: by class, and the low class split
@@ -55,6 +55,9 @@ export const UNITS: UnitDef[] = [
   { id: "u8", title: "Live and dead syllables", kind: "livedead" },
   { id: "u9", title: "Tone rules", kind: "rule" },
   { id: "u10", title: "Tone listening", kind: "listen" },
+  // Reading (owner, 2026-12-08): after the tone units, unseen words in script
+  // only; you work out how each is said, then hear it.
+  { id: "u11", title: "Reading new words", kind: "read" },
   // The words track (owner, 2026-11-20): topic units, open from the start and
   // unlocked in their own order, not behind the script units. A unit holds
   // every seed word tagged with its topics, the first batch's words first.
@@ -72,7 +75,8 @@ export type Item =
   | { key: string; kind: "vowel"; v: Vowel }
   | { key: string; kind: "mark"; mark: string }
   | { key: string; kind: "livedead" | "rule" | "listen"; e: ToneExample; audio?: string | null }
-  | { key: string; kind: "word"; w: SeedWord };
+  | { key: string; kind: "word"; w: SeedWord }
+  | { key: string; kind: "read"; w: SeedWord };
 
 // Meaningful words teach better than bare letter sounds; sources in that order.
 const SOURCE_RANK: Record<string, number> = { "seed word": 0, "letter keyword": 1, "vowel example": 2, "fixture word": 3, "letter sound": 4 };
@@ -104,6 +108,13 @@ export function unitItems(unitId: string): Item[] {
     return TONE_IDS.flatMap((t) => withAudio.filter((e) => e.actual === t).sort(byRank).slice(0, 4))
       .map((e) => ({ key: `tl:${e.thai}`, kind: "listen" as const, e, audio: AUDIO[e.thai] }));
   }
+  if (u.kind === "read") {
+    // Second-batch words of one or two syllables, with a recording, whose
+    // spelling follows the rules: loanwords with a silent letter (เบียร์,
+    // รถเมล์) or an irregular reading are left out. The first 30, in list order.
+    return WORDS.slice(100).filter((w) => w.syllables.length <= 2 && AUDIO[w.thai] && !/[\u0e4c]/.test(w.thai) && !READ_SKIP.has(w.thai))
+      .slice(0, 30).map((w) => ({ key: `r:${w.thai}`, kind: "read" as const, w }));
+  }
   if (u.track === "words") {
     return WORDS.filter((w) => w.tags.some((t) => u.topics?.includes(t))).map((w) => ({ key: `w:${w.thai}`, kind: "word" as const, w }));
   }
@@ -121,6 +132,7 @@ export function unitItems(unitId: string): Item[] {
 const askable = (items: Item[]) => items.filter((i) => i.kind !== "consonant" || !i.c.obsolete);
 
 const LESSON_SIZE = 4;
+const READ_SKIP = new Set(["แท็กซี่"]); // a loanword spelled outside the rules
 const WORD_LESSON_SIZE = 5;
 
 export type LessonDef = { id: string; unitId: string; kind: "check" | "lesson"; index: number; itemKeys: string[] };
@@ -129,7 +141,7 @@ export function unitLessons(unitId: string): LessonDef[] {
   const items = askable(unitItems(unitId));
   if (!items.length) return [];
   const lessons: LessonDef[] = [{ id: `${unitId}.check`, unitId, kind: "check", index: 0, itemKeys: items.map((i) => i.key) }];
-  const size = items[0].kind === "word" ? WORD_LESSON_SIZE : LESSON_SIZE;
+  const size = items[0].kind === "word" || items[0].kind === "read" ? WORD_LESSON_SIZE : LESSON_SIZE;
   for (let i = 0; i < items.length; i += size) {
     let chunk = items.slice(i, i + size);
     // A last lesson of one or two would be thin: fold it into the previous one.
@@ -188,7 +200,7 @@ type Cls = "mid" | "high" | "low";
 export type ToneConceptQ = {
   id: string;
   kind: "concept";
-  topic: "marks" | "livedead" | "rules" | "tones";
+  topic: "marks" | "livedead" | "rules" | "tones" | "read";
   itemKey: string;
   marks: { mark: string; name: string; ordinal: string; cells: Record<Cls, ConceptCell | null> }[];
   live: { examples: (Heard & { why: string })[] };
@@ -719,6 +731,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const qs: Question[] = [];
 
   if (items.length && items[0].kind === "word") return wordLesson(lesson, items as Extract<Item, { kind: "word" }>[], rand, lessonId);
+  if (items.length && items[0].kind === "read") return readLesson(lesson, items as Extract<Item, { kind: "read" }>[], rand, lessonId);
   const tonal = items.length > 0 && !["consonant", "vowel"].includes(items[0].kind);
   if (tonal) {
     const lessons = unitLessons(lesson.unitId).filter((l) => l.kind === "lesson");
@@ -804,6 +817,70 @@ function wordLesson(lesson: LessonDef, items: Extract<Item, { kind: "word" }>[],
   return [...intros, ...mcs, match, ...(tiles ? [tiles] : [])];
 }
 
+// ----------------------------------------------------------------- reading
+const TONE_MARKS: Record<string, string> = { mid: "", low: "\u0300", falling: "\u0302", high: "\u0301", rising: "\u030c" };
+const VOWEL_LETTER = /[aeiouɛɔəʉ]/;
+
+/** A Paiboon syllable with its tone mark replaced (on the first vowel letter, as Paiboon places it). */
+export function withTone(syl: string, tone: string): string {
+  const bare = syl.normalize("NFD").replace(/[\u0300\u0301\u0302\u030c]/g, "");
+  const i = bare.search(VOWEL_LETTER);
+  return i < 0 ? syl : (bare.slice(0, i + 1) + TONE_MARKS[tone] + bare.slice(i + 1)).normalize("NFC");
+}
+const toneOf = (syl: string) => {
+  const n = syl.normalize("NFD");
+  return n.includes("\u0300") ? "low" : n.includes("\u0302") ? "falling" : n.includes("\u0301") ? "high" : n.includes("\u030c") ? "rising" : "mid";
+};
+/** The same syllable with its simple vowel's length flipped (a <-> aa), or null for a diphthong. */
+export function flipLength(syl: string): string | null {
+  const tone = toneOf(syl);
+  const bare = syl.normalize("NFD").replace(/[\u0300\u0301\u0302\u030c]/g, "");
+  const m = bare.match(/[aeiouɛɔəʉ]+/);
+  if (!m) return null;
+  const run = m[0];
+  let next: string;
+  if (run.length === 2 && run[0] === run[1]) next = run[0];
+  else if (run.length === 1) next = run + run;
+  else return null; // ia, ʉa, ua, ai, ao...: not a simple length pair
+  return withTone(bare.slice(0, m.index) + next + bare.slice(m.index! + run.length), tone);
+}
+
+/** Three wrong readings of a verified Paiboon: other tones, and a flipped vowel length. */
+export function readingDistractors(paiboon: string, rand: () => number): string[] {
+  const syls = paiboon.split("-");
+  const out = new Set<string>();
+  const variants: string[] = [];
+  syls.forEach((s, k) => {
+    for (const t of TONE_IDS) if (t !== toneOf(s)) variants.push([...syls.slice(0, k), withTone(s, t), ...syls.slice(k + 1)].join("-"));
+    const f = flipLength(s);
+    if (f) variants.push([...syls.slice(0, k), f, ...syls.slice(k + 1)].join("-"));
+  });
+  const lengths = variants.filter((v) => v.normalize("NFD").replace(/\p{M}/gu, "") !== paiboon.normalize("NFD").replace(/\p{M}/gu, ""));
+  for (const v of [...shuffle(lengths, rand).slice(0, 1), ...shuffle(variants, rand)]) {
+    if (out.size === 3) break;
+    if (v.normalize("NFC") !== paiboon.normalize("NFC")) out.add(v.normalize("NFC"));
+  }
+  return [...out];
+}
+
+function readLesson(lesson: LessonDef, items: Extract<Item, { kind: "read" }>[], rand: () => number, lessonId: string): Question[] {
+  const pick = lesson.kind === "check" ? shuffle(items, rand).slice(0, 6) : items;
+  const qs: Question[] = pick.map((it) => {
+    const w = it.w;
+    const rule = w.syllables.length === 1 ? EXAMPLES.find((e) => e.thai === w.thai) : undefined;
+    return {
+      id: `${lessonId}.${it.key}.read`, kind: "mc", itemKey: it.key, ask: "How do you read this?",
+      // No sound before the answer: reading is the point. You hear it after.
+      prompt: { text: w.thai, lang: "th", big: w.thai.length <= 6 },
+      options: shuffle([w.paiboon, ...readingDistractors(w.paiboon, rand)], rand).map((p) => ({ id: p, label: p })),
+      answerId: w.paiboon, afterAudio: AUDIO[w.thai] ?? null,
+      explain: `${w.thai} is ${w.paiboon}, "${w.english}"${rule ? `. ${ruleExplanation(rule as ToneExample)}` : ""}`,
+    };
+  });
+  const card: ConceptQ[] = lesson.kind === "check" || lesson.index === 1 ? [toneConcept(lessonId, "read")] : [];
+  return [...card, ...shuffle(qs, rand)];
+}
+
 export type Answer = { qid: string; chosen?: string; wrongKeys?: string[]; order?: string[] };
 
 export const PASS = 0.75;
@@ -866,4 +943,4 @@ export function letterReviewQuestion(key: string, seed: number): MCQ | null {
 }
 
 /** Letters, vowels and tone items: what the letters table holds. Words live in the words table. */
-export const ALL_ITEMS = (): Item[] => UNITS.filter((u) => u.track !== "words").flatMap((u) => unitItems(u.id));
+export const ALL_ITEMS = (): Item[] => UNITS.filter((u) => u.track !== "words" && u.kind !== "read").flatMap((u) => unitItems(u.id));

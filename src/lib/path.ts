@@ -14,7 +14,7 @@ export function importLetters(): number {
   const d = db();
   d.transaction((tx) => {
     for (const it of ALL_ITEMS()) {
-      if (it.kind === "word") continue; // words live in the words table
+      if (it.kind === "word" || it.kind === "read") continue; // words live in the words table
       const data = (it.kind === "consonant" ? it.c : it.kind === "vowel" ? it.v : it.kind === "mark" ? { mark: it.mark } : it.e) as unknown as Record<string, unknown>;
       tx.insert(letters).values({ key: it.key, kind: it.kind, data })
         .onConflictDoUpdate({ target: letters.key, set: { kind: it.kind, data } }).run();
@@ -93,6 +93,14 @@ export function submitLesson(lessonId: string, attempt: number, answers: Answer[
       if (w.itemKey.startsWith("w:")) {
         const hear = w.q.kind === "mc" && w.q.id.endsWith(".hear");
         recordMistake(tx, { at: now, source: "lesson", itemType: "word", itemKey: w.itemKey.slice(2), expected: w.q.kind === "mc" ? w.q.answerId : null, given: w.chosen ?? null, category: "words", kind: hear ? "word by ear" : w.q.kind === "match" ? "word meaning (match)" : "word meaning" });
+        continue;
+      }
+      if (w.itemKey.startsWith("r:")) {
+        // A wrong reading is a tone or a vowel length: the distractors change only one of them.
+        const bare = (x: string) => x.normalize("NFD").replace(/\p{M}/gu, "");
+        const expected = w.q.kind === "mc" ? w.q.answerId : "";
+        const tone = Boolean(w.chosen) && bare(w.chosen!) === bare(expected);
+        recordMistake(tx, { at: now, source: "lesson", itemType: "word", itemKey: w.itemKey.slice(2), expected, given: w.chosen ?? null, category: tone ? "tones" : "vowels", kind: tone ? "tone (reading)" : "vowel length (reading)" });
         continue;
       }
       if (w.itemKey.startsWith("s:")) {

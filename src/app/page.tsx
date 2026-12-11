@@ -2,7 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { pathState } from "@/lib/path";
-import { session } from "@/lib/srs";
+import { session, SITTING } from "@/lib/srs";
 import { REST_DAYS_PER_WEEK, streakNow, WEEKLY_GOAL } from "@/lib/streak";
 import { weakSpots } from "@/lib/practice";
 
@@ -66,7 +66,7 @@ async function Dashboard() {
         ) : (
           <p className="mt-1 text-lg font-bold">Done for today ✓</p>
         )}
-        <p className="text-sm text-zinc-500">{s.doneToday > 0 ? `${s.doneToday} answered today` : "A few minutes, then you're done"}</p>
+        <p className="text-sm text-zinc-500">{s.doneToday > 0 ? `${s.doneToday} answered today` : `Rounds of ${SITTING}, a few minutes each`}</p>
       </Link>
 
       {unit && lesson ? (

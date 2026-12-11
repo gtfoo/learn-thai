@@ -10,8 +10,23 @@ import { recordMistake, type Classified } from "@/lib/mistakes";
 // day, Asia/Singapore by default. A new card introduced at 23:50 counts
 // against that day, not the next.
 
-export const NEW_PER_DAY = Number(process.env.NEW_PER_DAY ?? 10);
-export const NEW_SENTENCES_PER_DAY = Number(process.env.NEW_SENTENCES_PER_DAY ?? 5);
+// Lowered from 10 and 5 on 2026-12-11: word lessons now introduce words too,
+// and the owner found a day's review "way too long" (41 cards that day).
+export const NEW_PER_DAY = Number(process.env.NEW_PER_DAY ?? 5);
+export const NEW_SENTENCES_PER_DAY = Number(process.env.NEW_SENTENCES_PER_DAY ?? 3);
+/**
+ * One sitting is this many answers, then a break screen offers another round.
+ * At ~5 s a card (median of the owner's reviews) that is a couple of minutes;
+ * sentence cards take longer. The day's queue is unchanged, only chunked.
+ */
+export const SITTING = 15;
+/** A sitting older than this is stale (a tab left open): start a fresh one. */
+export const SITTING_MAX_AGE_MS = 3 * 3_600_000;
+
+/** Answers given since a sitting started. */
+export function answeredSince(from: Date): number {
+  return db().select({ n: sql<number>`count(*)` }).from(reviews).where(gte(reviews.reviewedAt, from)).get()?.n ?? 0;
+}
 /** A new sentence unlocks once all but this many of its words have been started. */
 export const UNSEEN_WORDS_ALLOWED = 2;
 export const TIME_ZONE = process.env.LEARNER_TZ ?? "Asia/Singapore";

@@ -32,7 +32,7 @@ describe("dayStart, Asia/Singapore", () => {
 });
 
 describe("the daily session", () => {
-  test("a fresh deck offers the first word as a new card, ten new for the day", () => {
+  test("a fresh deck offers the first word as a new card, NEW_PER_DAY new for the day", () => {
     const s = srs.session(sgt("2026-11-12T08:00:00"));
     expect(s.next?.kind === "word" && s.next.word.thai).toBe("สวัสดี");
     expect([s.due, s.newLeft]).toEqual([0, srs.NEW_PER_DAY]);
@@ -105,5 +105,27 @@ describe("promotion to known", () => {
     [20, [4, 3, 3, 1], true], // the Again is older than the last three
   ])("stability %s, ratings %j -> %s", (stability, ratings, known) => {
     expect(srs.isKnown(stability, ratings)).toBe(known);
+  });
+});
+
+describe("sittings (2026-12-11: the day's review in rounds)", () => {
+  test("defaults: five new words, three new sentences, rounds of fifteen", () => {
+    expect([srs.NEW_PER_DAY, srs.NEW_SENTENCES_PER_DAY, srs.SITTING]).toEqual([5, 3, 15]);
+  });
+
+  test("answeredSince counts only answers at or after the sitting's start", () => {
+    const start = sgt("2026-11-20T10:00:00");
+    const before = srs.answeredSince(start);
+    // Control: an answer before the start must not count.
+    const s0 = srs.session(new Date(start.getTime() - 60_000));
+    srs.grade(s0.next!.card.id, Rating.Good, 1500, new Date(start.getTime() - 60_000));
+    expect(srs.answeredSince(start)).toBe(before);
+    let t = start.getTime();
+    for (let i = 0; i < 3; i++) {
+      const s = srs.session(new Date(t));
+      srs.grade(s.next!.card.id, Rating.Good, 1500, new Date(t));
+      t += 30_000;
+    }
+    expect(srs.answeredSince(start)).toBe(before + 3);
   });
 });

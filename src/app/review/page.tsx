@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { State } from "ts-fsrs";
@@ -12,9 +13,10 @@ import { SPOKEN_MANIFEST } from "@/lib/content";
 import { letterReviewQuestion } from "@/lib/lessons";
 import { ProgressBar } from "@/components/exercise/progress";
 import { Finish } from "@/app/review/finish";
+import { Break } from "@/app/review/break";
 import { db } from "@/lib/db";
 import { wordOptions } from "@/lib/exercise";
-import { dayStart, session } from "@/lib/srs";
+import { answeredSince, dayStart, session, SITTING, SITTING_MAX_AGE_MS } from "@/lib/srs";
 import { streakNow } from "@/lib/streak";
 import { sentences, words } from "@/db/schema";
 
@@ -22,29 +24,48 @@ const TONE = { mid: "mid", low: "low", falling: "falling", high: "high", rising:
 
 export const metadata = { title: "Today's review · Learn Thai" };
 
-export default function ReviewPage() {
+export default function ReviewPage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
   return (
     <main className="flex flex-1 flex-col items-center gap-6 px-4 pb-32 pt-6">
       <Suspense fallback={<p className="text-sm text-zinc-500">Loading today&apos;s cards…</p>}>
-        <Today />
+        <Today searchParams={searchParams} />
       </Suspense>
     </main>
   );
 }
 
 // Per request: the queue depends on the clock and the last answer.
-async function Today() {
+async function Today({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
   await connection();
   const now = new Date();
+  // A sitting is SITTING answers counted from ?from=; without one (or with a
+  // stale one from a tab left open) a fresh sitting starts now.
+  const from = Number((await searchParams).from);
+  if (!Number.isFinite(from) || from > now.getTime() || now.getTime() - from > SITTING_MAX_AGE_MS) {
+    redirect(`/review?from=${now.getTime()}`);
+  }
+  const answered = answeredSince(new Date(from));
   const s = session(now);
-  const total = s.doneToday + s.due + s.newLeft + s.newSentencesLeft;
+  const left = s.due + s.newLeft + s.newSentencesLeft;
+  // The bar shows this sitting, not the day: it fills at SITTING, or sooner
+  // if fewer are left.
+  const goal = Math.min(SITTING, answered + left);
 
   const header = (
     <header className="flex w-full max-w-md items-center gap-4">
       <Link href="/" aria-label="Home" className="text-2xl text-zinc-400">✕</Link>
-      <ProgressBar value={total ? s.doneToday / total : 1} />
+      <ProgressBar value={goal ? answered / goal : 1} />
     </header>
   );
+
+  if (s.next && answered >= SITTING) {
+    return (
+      <>
+        {header}
+        <Break answered={answered} left={left} size={SITTING} />
+      </>
+    );
+  }
 
   if (!s.next) {
     // One verified line a day, rotating through the cast.

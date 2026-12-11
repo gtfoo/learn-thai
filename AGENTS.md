@@ -201,6 +201,14 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   a lesson ate the day's new words. The server picks the exercise (translate
   for a new card, then tiles, listening and translate take turns; listening
   needs the sentence's recording) and refuses an answer to any other.
+- **Review in rounds** (2026-12-11, owner: the review was "wayyyy too
+  long", 41 cards that day). `/review?from=<ms>` is one sitting of
+  `SITTING` (15) answers counted by `answeredSince`; then a break screen
+  offers another round or stopping. No `from`, or one older than 3 h,
+  starts a fresh sitting (a streamed redirect, so 200 with
+  `NEXT_REDIRECT` in the body, not a 307). The day's queue is unchanged,
+  only chunked. New cards a day are now 5 words and 3 sentences, since word
+  lessons introduce words too.
 - **The streak** (`src/lib/streak.ts`): a learner day (Asia/Singapore)
   counts when any review or lesson was done, recorded by `recordActivity`
   **inside the same transaction** as the write it counts. Up to 2 missed days

@@ -9,6 +9,7 @@ import { QuestionCard } from "@/components/exercise/question-card";
 import { ConceptCard } from "@/components/exercise/concept-card";
 import { Tiles } from "@/components/exercise/tiles";
 import { IntroCard } from "@/components/exercise/intro-card";
+import { TypeCard } from "@/components/exercise/type-card";
 import { playDone } from "@/components/exercise/sound";
 import type { Answer, Question } from "@/lib/lessons";
 import type { SubmitResult } from "@/lib/path";
@@ -130,6 +131,8 @@ export function LessonRunner({ lessonId, attempt, title, isCheck, questions, war
           </div>
           <Tiles key={q.id} tiles={q.tiles} answer={q.answer} lang="th" onAnswer={(built) => record({ qid: q.id, order: built })} onContinue={next} />
         </div>
+      ) : q.kind === "type" ? (
+        <TypeCard key={q.id} q={q} onAnswer={(typed) => record({ qid: q.id, chosen: typed })} onContinue={next} />
       ) : q.kind === "mc" ? (
         <QuestionCard key={q.id} q={q} onAnswer={(chosen) => record({ qid: q.id, chosen })} onContinue={next} />
       ) : (

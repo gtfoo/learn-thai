@@ -59,7 +59,7 @@ describe("the endings card in lessons", () => {
       const qs = lessonQuestions(l.id, 0);
       const topics = qs.filter((q) => q.kind === "concept").map((q) => (q.kind === "concept" ? q.topic : ""));
       expect(topics).toEqual(l.kind === "check" || l.index === 1 ? ["class", "endings"] : []);
-      const answers: Answer[] = qs.flatMap((x): Answer[] => (x.kind === "mc" ? [{ qid: x.id, chosen: x.answerId }] : x.kind === "match" ? [{ qid: x.id, wrongKeys: [] }] : []));
+      const answers: Answer[] = qs.flatMap((x): Answer[] => (x.kind === "mc" ? [{ qid: x.id, chosen: x.answerId }] : x.kind === "match" ? [{ qid: x.id, wrongKeys: [] }] : x.kind === "type" ? [{ qid: x.id, chosen: x.answer }] : []));
       expect(gradeLesson(l.id, 0, answers)).toMatchObject({ passed: true, total: answers.length });
     }
   });

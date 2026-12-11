@@ -9,7 +9,7 @@ import { type Answer, gradeLesson, lessonQuestions, type TilesQ, unitItems, unit
 
 const wordUnits = UNITS.filter((u) => u.track === "words").map((u) => u.id);
 const perfect = (id: string, a = 0): Answer[] => lessonQuestions(id, a).flatMap((q): Answer[] =>
-  q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : q.kind === "tiles" ? [{ qid: q.id, order: q.answer }] : []);
+  q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : q.kind === "type" ? [{ qid: q.id, chosen: q.answer }] : q.kind === "tiles" ? [{ qid: q.id, order: q.answer }] : []);
 
 describe("word units", () => {
   test("eight topic units, each a check plus lessons of up to 5 words, every word in exactly one unit", () => {

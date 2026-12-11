@@ -76,9 +76,9 @@ describe("where the card appears, and that it is never graded", () => {
   test("answering every real question right passes; the card is not counted", () => {
     for (const id of ["u2.check", "u2.l1"]) {
       const qs = lessonQuestions(id, 0);
-      const answers: Answer[] = qs.flatMap((q): Answer[] => (q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : []));
+      const answers: Answer[] = qs.flatMap((q): Answer[] => (q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : q.kind === "type" ? [{ qid: q.id, chosen: q.answer }] : []));
       const g = gradeLesson(id, 0, answers);
-      expect(g.total).toBe(qs.filter((q) => q.kind === "mc" || q.kind === "match").length);
+      expect(g.total).toBe(qs.filter((q) => q.kind === "mc" || q.kind === "match" || q.kind === "type").length);
       expect(g.passed).toBe(true);
       expect(qs.some((q): q is ConceptQ => q.kind === "concept")).toBe(true);
     }

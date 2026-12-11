@@ -6,6 +6,7 @@ import wiktionary from "../../content/wiktionary-paiboon.json";
 import sentencesJson from "../../content/sentences.json";
 import spokenManifest from "../../content/audio-spoken.json";
 import { seeded, shuffle } from "@/lib/random";
+import { typedRight } from "@/lib/thai-typing";
 
 // The script refresher's lesson path (owner's plan, 2026-11-13). Every fact
 // comes from content/script.json, which pipeline/script.py verified against
@@ -36,7 +37,7 @@ export function vowelSound(v: Vowel): string {
   return [...v.paiboon].sort((a, b) => b.length - a.length)[0];
 }
 
-type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; kind?: "mark" | "livedead" | "rule" | "listen" | "read"; comingIn?: string; track?: "words"; topics?: string[] };
+type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; kind?: "mark" | "livedead" | "rule" | "listen" | "read" | "typeLetter" | "typeWord" | "typeSentence"; comingIn?: string; track?: "words" | "spelling"; topics?: string[] };
 
 /**
  * Consonant groups the way Thai is taught: by class, and the low class split
@@ -69,6 +70,12 @@ export const UNITS: UnitDef[] = [
   { id: "w6", title: "Health and the body", track: "words", topics: ["health"] },
   { id: "w7", title: "Work and school", track: "words", topics: ["work"] },
   { id: "w8", title: "Numbers and time", track: "words", topics: ["numbers", "telling time"] },
+  // The spelling track (owner, 2026-12-11): type Thai on the phone's own Thai
+  // keyboard, from a single letter up to a sentence. Its own track, open from
+  // the start; typing questions also appear inside consonant and word lessons.
+  { id: "t1", title: "Typing letters", track: "spelling", kind: "typeLetter" },
+  { id: "t2", title: "Typing words", track: "spelling", kind: "typeWord" },
+  { id: "t3", title: "Typing sentences", track: "spelling", kind: "typeSentence" },
 ];
 
 export type SeedWord = { thai: string; english: string; paiboon: string; tags: string[]; syllables: { tone: string }[] };
@@ -80,7 +87,10 @@ export type Item =
   | { key: string; kind: "mark"; mark: string }
   | { key: string; kind: "livedead" | "rule" | "listen"; e: ToneExample; audio?: string | null }
   | { key: string; kind: "word"; w: SeedWord }
-  | { key: string; kind: "read"; w: SeedWord };
+  | { key: string; kind: "read"; w: SeedWord }
+  | { key: string; kind: "typeLetter"; c: Consonant }
+  | { key: string; kind: "typeWord"; w: SeedWord }
+  | { key: string; kind: "typeSentence"; s: SentenceRow };
 
 // Meaningful words teach better than bare letter sounds; sources in that order.
 const SOURCE_RANK: Record<string, number> = { "seed word": 0, "letter keyword": 1, "vowel example": 2, "fixture word": 3, "letter sound": 4 };
@@ -98,6 +108,8 @@ function cellSample(per: number): ToneExample[] {
 }
 
 export function unitItems(unitId: string): Item[] {
+  const typing = typingItems(unitId);
+  if (typing) return typing;
   const u = UNITS.find((x) => x.id === unitId);
   if (!u) return [];
   if (u.kind === "mark") return MARKS.map((m) => ({ key: `m:${m}`, kind: "mark" as const, mark: m }));
@@ -145,7 +157,8 @@ export function unitLessons(unitId: string): LessonDef[] {
   const items = askable(unitItems(unitId));
   if (!items.length) return [];
   const lessons: LessonDef[] = [{ id: `${unitId}.check`, unitId, kind: "check", index: 0, itemKeys: items.map((i) => i.key) }];
-  const size = items[0].kind === "word" || items[0].kind === "read" ? WORD_LESSON_SIZE : LESSON_SIZE;
+  const size = items[0].kind === "typeLetter" ? 6 : items[0].kind === "typeSentence" ? 4
+    : items[0].kind === "word" || items[0].kind === "read" || items[0].kind === "typeWord" ? WORD_LESSON_SIZE : LESSON_SIZE;
   for (let i = 0; i < items.length; i += size) {
     let chunk = items.slice(i, i + size);
     // A last lesson of one or two would be thin: fold it into the previous one.
@@ -234,7 +247,19 @@ export type ClassConceptQ = {
   letters: { mid: string[]; high: string[]; low: number };
   rhymes: { cls: "mid" | "high"; words: { thai: string; paiboon: string; audio: string | null }[]; line: string | null; english: string; rest: { letter: string; sound: string; obsolete: boolean }[] }[];
 };
-export type Question = MCQ | MatchQ | IntroQ | ConceptQ | TilesQ;
+/**
+ * Type the answer in Thai, on the phone's own Thai keyboard. `show` is the
+ * Thai to copy (absent when typing from memory); `paiboon` is a
+ * tap-to-reveal hint except for a letter, whose name is the prompt itself.
+ * Graded with normaliseThai (src/lib/thai-typing.ts) on the page and again
+ * on the server.
+ */
+export type TypeQ = {
+  id: string; kind: "type"; itemKey: string; ask: string;
+  show?: string; english?: string; paiboon?: string; name?: boolean;
+  audio: string | null; answer: string; explain: string;
+};
+export type Question = MCQ | MatchQ | IntroQ | ConceptQ | TilesQ | TypeQ;
 
 const CLASS_OPTS: Opt[] = [{ id: "mid", label: "mid" }, { id: "high", label: "high" }, { id: "low", label: "low" }];
 const soundLabel = (s: string) => (s === "" ? "silent (vowel carrier)" : `${s}-`);
@@ -735,6 +760,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const qs: Question[] = [];
 
   if (items.length && items[0].kind === "word") return wordLesson(lesson, items as Extract<Item, { kind: "word" }>[], rand, lessonId);
+  if (items.length && items[0].kind.startsWith("type")) return typeLesson(lesson, items, rand, lessonId);
   if (items.length && items[0].kind === "read") return readLesson(lesson, items as Extract<Item, { kind: "read" }>[], rand, lessonId);
   const tonal = items.length > 0 && !["consonant", "vowel"].includes(items[0].kind);
   if (tonal) {
@@ -799,7 +825,10 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const match = qs.filter((q) => q.kind === "match");
   const hear = items.filter((i) => i.kind === "consonant").slice(0, 2)
     .flatMap((i) => consonantQuestions((i as { c: Consonant }).c, `${lessonId}.${i.key}`, rand, ["hear"]));
-  return [...concept, ...intros, ...mcs, ...match, ...hear];
+  // One letter to type from its name (owner, 2026-12-11).
+  const typeOne = shuffle(items.filter((i): i is Extract<Item, { kind: "consonant" }> => i.kind === "consonant" && !i.c.obsolete), rand)
+    .slice(0, 1).map((i) => typeLetterQ(i.c, `${lessonId}.${i.key}`));
+  return [...concept, ...intros, ...mcs, ...match, ...hear, ...typeOne];
 }
 
 function wordLesson(lesson: LessonDef, items: Extract<Item, { kind: "word" }>[], rand: () => number, lessonId: string): Question[] {
@@ -818,7 +847,9 @@ function wordLesson(lesson: LessonDef, items: Extract<Item, { kind: "word" }>[],
     pairs: items.map((i) => ({ id: i.key, left: i.w.thai, right: i.w.english })), order: shuffle(items.map((i) => i.key), rand),
   };
   const tiles = sentenceTiles(items.map((i) => i.w), known, `${lessonId}.s`, rand);
-  return [...intros, ...mcs, match, ...(tiles ? [tiles] : [])];
+  // One word of this lesson to type from memory, the shortest (owner, 2026-12-11).
+  const short = [...items].sort((a, b) => [...a.w.thai].length - [...b.w.thai].length || a.w.thai.localeCompare(b.w.thai))[0];
+  return [...intros, ...mcs, match, typeWordQ(short.w, `${lessonId}.${short.key}`, false), ...(tiles ? [tiles] : [])];
 }
 
 // ----------------------------------------------------------------- reading
@@ -885,6 +916,84 @@ function readLesson(lesson: LessonDef, items: Extract<Item, { kind: "read" }>[],
   return [...card, ...shuffle(qs, rand)];
 }
 
+// ------------------------------------------------------------------ typing
+const TYPE_WORDS = 40;
+const TYPE_SENTENCES = 20;
+
+/** The spelling track's items, or null for any other unit. */
+function typingItems(unitId: string): Item[] | null {
+  const kind = UNITS.find((u) => u.id === unitId)?.kind;
+  if (kind === "typeLetter") return CONSONANTS.filter((c) => !c.obsolete).map((c) => ({ key: `k:${c.letter}`, kind: "typeLetter" as const, c }));
+  if (kind === "typeWord") {
+    // The first batch, which every word unit starts with: short words first.
+    return WORDS.slice(0, 100).filter((w) => w.syllables.length <= 2).slice(0, TYPE_WORDS)
+      .map((w) => ({ key: `kw:${w.thai}`, kind: "typeWord" as const, w }));
+  }
+  if (kind === "typeSentence") {
+    const first = new Set(WORDS.slice(0, 100).map((w) => w.thai));
+    return SENTENCES.filter((x) => x.words.every((w) => first.has(w)))
+      .sort((a, b) => [...a.thai].length - [...b.thai].length || a.thai.localeCompare(b.thai)).slice(0, TYPE_SENTENCES)
+      .map((x) => ({ key: `ks:${x.thai}`, kind: "typeSentence" as const, s: x }));
+  }
+  return null;
+}
+
+/** Type a letter from its name, which you see and hear. Missed, it becomes a letter mistake (and card). */
+function typeLetterQ(c: Consonant, qid: string): TypeQ {
+  return {
+    id: `${qid}.type`, kind: "type", itemKey: c.letter, ask: "Type the letter", name: true,
+    paiboon: c.name_paiboon, english: c.meaning, audio: AUDIO[c.name] ?? null, answer: c.letter,
+    explain: `${c.letter} is ${c.name_paiboon}, "${c.meaning}"`,
+  };
+}
+
+/** Type a word: copy it (`show`), or from its sound and meaning. */
+function typeWordQ(w: SeedWord, qid: string, copy: boolean): TypeQ {
+  return {
+    id: `${qid}.${copy ? "copy" : "type"}`, kind: "type", itemKey: `w:${w.thai}`, ask: copy ? "Copy the word" : "Type the word",
+    ...(copy ? { show: w.thai } : {}), english: w.english, paiboon: w.paiboon, audio: AUDIO[w.thai] ?? null, answer: w.thai,
+    explain: `${w.thai} (${w.paiboon}), "${w.english}"`,
+  };
+}
+
+function typeSentenceQ(x: SentenceRow, qid: string, copy: boolean): TypeQ {
+  return {
+    id: `${qid}.${copy ? "copy" : "type"}`, kind: "type", itemKey: `s:${x.thai}`, ask: copy ? "Copy the sentence" : "Type the sentence",
+    ...(copy ? { show: x.thai } : {}), english: x.english, paiboon: x.paiboon, audio: SPOKEN[`${x.speaker}:${x.thai}`] ?? null,
+    answer: x.thai, explain: `${x.thai}, "${x.english}"`,
+  };
+}
+
+/**
+ * A spelling lesson. Letters: each typed from its name, then two letters'
+ * keywords as words. Words and sentences: each copied first, then typed from
+ * its sound and meaning, in a new order. A test-out asks six from memory.
+ */
+function typeLesson(lesson: LessonDef, items: Item[], rand: () => number, lessonId: string): Question[] {
+  const recall = (it: Item, qid: string): TypeQ | null =>
+    it.kind === "typeLetter" ? typeLetterQ(it.c, qid)
+    : it.kind === "typeWord" ? typeWordQ(it.w, qid, false)
+    : it.kind === "typeSentence" ? typeSentenceQ(it.s, qid, false) : null;
+  const ok = (q: TypeQ | null): q is TypeQ => q !== null;
+  if (lesson.kind === "check") return shuffle(items, rand).slice(0, 6).map((it) => recall(it, `${lessonId}.${it.key}`)).filter(ok);
+  if (items[0].kind === "typeLetter") {
+    const letters = items as Extract<Item, { kind: "typeLetter" }>[];
+    const keywords = shuffle(letters, rand).map((it) => {
+      const e = EXAMPLES.find((x) => x.source === "letter keyword" && x.thai === it.c.keyword);
+      return e ? { it, e } : null;
+    }).filter((x) => x !== null).slice(0, 2).map(({ it, e }) => ({
+      id: `${lessonId}.${it.key}.keyword`, kind: "type" as const, itemKey: it.c.letter, ask: "Type the word",
+      english: it.c.meaning, paiboon: e.paiboon, audio: AUDIO[e.thai] ?? null, answer: e.thai,
+      explain: `${e.thai} (${e.paiboon}), "${it.c.meaning}", the keyword of ${it.c.letter}`,
+    }));
+    return [...shuffle(letters.map((it) => typeLetterQ(it.c, `${lessonId}.${it.key}`)), rand), ...keywords];
+  }
+  const copies = items.map((it) =>
+    it.kind === "typeWord" ? typeWordQ(it.w, `${lessonId}.${it.key}`, true)
+    : it.kind === "typeSentence" ? typeSentenceQ(it.s, `${lessonId}.${it.key}`, true) : null).filter(ok);
+  return [...copies, ...shuffle(items, rand).map((it) => recall(it, `${lessonId}.${it.key}`)).filter(ok)];
+}
+
 export type Answer = { qid: string; chosen?: string; wrongKeys?: string[]; order?: string[] };
 
 export const PASS = 0.75;
@@ -897,14 +1006,21 @@ export function gradeLesson(lessonId: string, attempt: number, answers: Answer[]
   let right = 0;
   const missed = new Set<string>();
   // Each wrong answer, with the question it answered: the mistake log reads its kind from the question.
-  const wrong_: { q: MCQ | MatchQ | TilesQ; itemKey: string; chosen?: string }[] = [];
-  const graded = qs.filter((q): q is MCQ | MatchQ | TilesQ => q.kind === "mc" || q.kind === "match" || q.kind === "tiles");
+  const wrong_: { q: MCQ | MatchQ | TilesQ | TypeQ; itemKey: string; chosen?: string }[] = [];
+  const graded = qs.filter((q): q is MCQ | MatchQ | TilesQ | TypeQ => q.kind === "mc" || q.kind === "match" || q.kind === "tiles" || q.kind === "type");
   for (const q of graded) {
     const a = byId.get(q.id);
     if (q.kind === "mc") {
       if (a?.chosen === q.answerId) right++;
       else {
         missed.add(q.itemKey);
+        wrong_.push({ q, itemKey: q.itemKey, chosen: a?.chosen });
+      }
+    } else if (q.kind === "type") {
+      if (typedRight(a?.chosen ?? "", q.answer)) right++;
+      else {
+        // A letter missed becomes a letter card; words and sentences are logged, as in their lessons.
+        if (!q.itemKey.includes(":")) missed.add(q.itemKey);
         wrong_.push({ q, itemKey: q.itemKey, chosen: a?.chosen });
       }
     } else if (q.kind === "tiles") {
@@ -947,4 +1063,4 @@ export function letterReviewQuestion(key: string, seed: number): MCQ | null {
 }
 
 /** Letters, vowels and tone items: what the letters table holds. Words live in the words table. */
-export const ALL_ITEMS = (): Item[] => UNITS.filter((u) => u.track !== "words" && u.kind !== "read").flatMap((u) => unitItems(u.id));
+export const ALL_ITEMS = (): Item[] => UNITS.filter((u) => !u.track && u.kind !== "read").flatMap((u) => unitItems(u.id));

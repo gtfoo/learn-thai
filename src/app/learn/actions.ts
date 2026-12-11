@@ -9,7 +9,7 @@ import { streakNow } from "@/lib/streak";
 // submitLesson, from questions the server regenerates itself.
 export async function submitLessonAction(lessonId: string, attempt: number, answers: Answer[]): Promise<SubmitResult & { streak: number }> {
   await requireOwner();
-  if (typeof lessonId !== "string" || !/^[uw]\d{1,2}\.(check|l\d{1,2})$/.test(lessonId)) throw new Error("bad lesson");
+  if (typeof lessonId !== "string" || !/^[uwt]\d{1,2}\.(check|l\d{1,2})$/.test(lessonId)) throw new Error("bad lesson");
   if (!Number.isInteger(attempt) || attempt < 0) throw new Error("bad attempt");
   if (!Array.isArray(answers) || answers.length > 60) throw new Error("bad answers");
   const clean: Answer[] = answers.map((a) => {

@@ -244,6 +244,19 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
 - **Reading** (unit u11, `kind: "read"`): script only, four readings that
   differ from the verified Paiboon by exactly one tone or one vowel length;
   a miss is logged as `tones` or `vowels` by which one it was.
+- **Typing** (2026-12-11; owner chose the phone's real Thai keyboard, a
+  spelling track *and* typing inside lessons). `TypeQ` in `lessons.ts`;
+  answers are compared by `normaliseThai` (`src/lib/thai-typing.ts`, no
+  imports, shared by page and server), which forgives only keyboard
+  differences: spaces, ํา for ำ, and a tone mark typed before the vowel
+  above or below it. The spelling track (t1 letters by name plus keywords,
+  t2 short first-batch words, t3 first-batch sentences; words and
+  sentences copied first, then typed from sound and meaning) is open from
+  the start. Every consonant lesson types one letter and every word lesson
+  one word, from memory. Every answer is verified content (a letter, a
+  letter keyword, a seed word or a sentence), never typed by the agent. A
+  miss is logged under its item's own category, kind "spelling (typed)";
+  a missed letter gets a letter card.
 - **Speaking** (`src/lib/speaking.ts`, `/speak`): practice only. It
   counts the day, never moves FSRS, and never enters the mistake log
   (whose items are drilled by meaning, the wrong drill for a spoken miss).

@@ -22,7 +22,7 @@ beforeAll(async () => {
 });
 
 const perfect = (id: string, attempt: number) =>
-  L.lessonQuestions(id, attempt).map((q) => (q.kind === "mc" ? { qid: q.id, chosen: q.answerId } : { qid: q.id, wrongKeys: [] }));
+  L.lessonQuestions(id, attempt).map((q) => (q.kind === "mc" ? { qid: q.id, chosen: q.answerId } : q.kind === "type" ? { qid: q.id, chosen: q.answer } : { qid: q.id, wrongKeys: [] }));
 const letterCards = () => (raw().prepare("select count(*) n from cards where item_type = 'letter'").get() as { n: number }).n;
 
 describe("the path", () => {
@@ -36,7 +36,7 @@ describe("the path", () => {
 
   test("only the first unit of each track is open at the start, and its lessons unlock in order", () => {
     const s = P.pathState();
-    expect(s.filter((u) => u.available).map((u) => u.id)).toEqual(["u1", "w1"]);
+    expect(s.filter((u) => u.available).map((u) => u.id)).toEqual(["u1", "w1", "t1"]);
     const u1 = s[0].lessons;
     expect(u1.map((l) => l.available)).toEqual([true, true, ...u1.slice(2).map(() => false)]);
   });

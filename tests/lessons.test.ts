@@ -76,7 +76,7 @@ describe("questions", () => {
 
 describe("grading", () => {
   const perfect = (id: string, attempt: number) =>
-    lessonQuestions(id, attempt).flatMap((q): Answer[] => (q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : []));
+    lessonQuestions(id, attempt).flatMap((q): Answer[] => (q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : q.kind === "type" ? [{ qid: q.id, chosen: q.answer }] : []));
 
   test("all right passes with nothing missed", () => {
     expect(gradeLesson("u1.l1", 2, perfect("u1.l1", 2))).toMatchObject({ passed: true, missed: [] });
@@ -129,11 +129,11 @@ describe("new-letter introductions", () => {
   test("intros are never graded: perfect answers to the questions alone pass, and the total excludes them", () => {
     const qs = lessonQuestions("u1.l1", 0);
     const answers: Answer[] = qs.flatMap((q): Answer[] =>
-      q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : [],
+      q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : q.kind === "type" ? [{ qid: q.id, chosen: q.answer }] : [],
     );
     const r = gradeLesson("u1.l1", 0, answers);
     expect(r).toMatchObject({ passed: true, missed: [] });
-    expect(r.total).toBe(qs.filter((q) => q.kind === "mc" || q.kind === "match").length);
+    expect(r.total).toBe(qs.filter((q) => q.kind === "mc" || q.kind === "match" || q.kind === "type").length);
   });
 
   test("every consonant intro carries the recording of its name, and the file exists", () => {

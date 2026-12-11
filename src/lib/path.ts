@@ -14,7 +14,8 @@ export function importLetters(): number {
   const d = db();
   d.transaction((tx) => {
     for (const it of ALL_ITEMS()) {
-      if (it.kind === "word" || it.kind === "read") continue; // words live in the words table
+      // Only script items: words and typing items live elsewhere.
+      if (it.kind === "word" || it.kind === "read" || it.kind === "typeLetter" || it.kind === "typeWord" || it.kind === "typeSentence") continue;
       const data = (it.kind === "consonant" ? it.c : it.kind === "vowel" ? it.v : it.kind === "mark" ? { mark: it.mark } : it.e) as unknown as Record<string, unknown>;
       tx.insert(letters).values({ key: it.key, kind: it.kind, data })
         .onConflictDoUpdate({ target: letters.key, set: { kind: it.kind, data } }).run();
@@ -92,7 +93,7 @@ export function submitLesson(lessonId: string, attempt: number, answers: Answer[
       // Word lessons log words (practised by meaning) and sentences; script lessons log letters.
       if (w.itemKey.startsWith("w:")) {
         const hear = w.q.kind === "mc" && w.q.id.endsWith(".hear");
-        recordMistake(tx, { at: now, source: "lesson", itemType: "word", itemKey: w.itemKey.slice(2), expected: w.q.kind === "mc" ? w.q.answerId : null, given: w.chosen ?? null, category: "words", kind: hear ? "word by ear" : w.q.kind === "match" ? "word meaning (match)" : "word meaning" });
+        recordMistake(tx, { at: now, source: "lesson", itemType: "word", itemKey: w.itemKey.slice(2), expected: w.q.kind === "mc" ? w.q.answerId : w.q.kind === "type" ? w.q.answer : null, given: w.chosen ?? null, category: "words", kind: w.q.kind === "type" ? "spelling (typed)" : hear ? "word by ear" : w.q.kind === "match" ? "word meaning (match)" : "word meaning" });
         continue;
       }
       if (w.itemKey.startsWith("r:")) {
@@ -104,11 +105,13 @@ export function submitLesson(lessonId: string, attempt: number, answers: Answer[
         continue;
       }
       if (w.itemKey.startsWith("s:")) {
-        recordMistake(tx, { at: now, source: "lesson", itemType: "sentence", itemKey: w.itemKey.slice(2), expected: w.q.kind === "tiles" ? w.q.answer.join(" ") : null, given: w.chosen ?? null, category: "sentences", kind: "word order" });
+        recordMistake(tx, { at: now, source: "lesson", itemType: "sentence", itemKey: w.itemKey.slice(2), expected: w.q.kind === "tiles" ? w.q.answer.join(" ") : w.q.kind === "type" ? w.q.answer : null, given: w.chosen ?? null, category: "sentences", kind: w.q.kind === "type" ? "spelling (typed)" : "word order" });
         continue;
       }
-      const c = w.q.kind === "mc" ? classifyQuestion(w.q, w.chosen) : { category: "consonants" as const, kind: "letter meaning" };
-      recordMistake(tx, { at: now, source: "lesson", itemType: "letter", itemKey: w.itemKey, expected: w.q.kind === "mc" ? w.q.answerId : null, given: w.chosen ?? null, ...c });
+      const c = w.q.kind === "mc" ? classifyQuestion(w.q, w.chosen)
+        : w.q.kind === "type" ? { category: "consonants" as const, kind: "spelling (typed)" }
+        : { category: "consonants" as const, kind: "letter meaning" };
+      recordMistake(tx, { at: now, source: "lesson", itemType: "letter", itemKey: w.itemKey, expected: w.q.kind === "mc" ? w.q.answerId : w.q.kind === "type" ? w.q.answer : null, given: w.chosen ?? null, ...c });
     }
     // A passed word lesson introduces its words: the daily review starts them first.
     const lesson = findLesson(lessonId)!;

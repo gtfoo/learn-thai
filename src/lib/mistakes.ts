@@ -5,8 +5,9 @@ import { lengthPartner, type MCQ, unitItems } from "@/lib/lessons";
 
 // What kind of mistake a wrong answer was, read from the QUESTION that was
 // asked (its type and the item it was about), never guessed from the answer
-// text. The build plan names tone, vowel length and wrong word; spelling has
-// no exercise here (nothing is typed), so it never appears.
+// text. The build plan names tone, vowel length and wrong word. A typed
+// answer (2026-12-11) is logged under its item's own category, kind
+// "spelling (typed)": a letter under consonants, a word under words.
 
 export const CATEGORIES = ["tones", "vowels", "consonants", "words", "sentences"] as const;
 export type Category = (typeof CATEGORIES)[number];

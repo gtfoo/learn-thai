@@ -31,6 +31,7 @@ async function Path() {
   return (
     <div className="space-y-10">
       <Track title="Words" note="Topic units. Words from a passed lesson join your daily review first." units={all.filter((u) => u.track === "words")} />
+      <Track title="Spelling" note="Type Thai on your phone's Thai keyboard: letters, then words, then sentences." units={all.filter((u) => u.track === "spelling")} />
       <Track title="Script refresher" note="Letters, vowels and tones. Letters you miss come back in your daily review." units={all.filter((u) => u.track === "script")} />
     </div>
   );

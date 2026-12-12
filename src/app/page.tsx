@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { pathState } from "@/lib/path";
+import { UNITS } from "@/lib/lessons";
 import { session, SITTING } from "@/lib/srs";
 import { REST_DAYS_PER_WEEK, streakNow, WEEKLY_GOAL } from "@/lib/streak";
 import { weakSpots } from "@/lib/practice";
@@ -31,9 +32,13 @@ async function Dashboard() {
 
   // The next thing on the path: the first open unit not yet done, and in it
   // its first open lesson not yet passed (the check first, if never tried).
-  const script = units.filter((u) => u.track === "script");
+  const kindOf = (id: string) => UNITS.find((u) => u.id === id);
+  const script = units.filter((u) => u.track === "script" && !kindOf(u.id)?.optional);
   const unit = script.find((u) => u.available && !u.known);
-  const lesson = unit?.lessons.find((l) => l.available && !l.passed);
+  // Tone units teach something new (2026-12-12: none started, and tones decide
+  // whether you are understood), so they start with lesson 1, not the test-out.
+  const tonal = ["mark", "livedead", "rule", "listen", "read"].includes(kindOf(unit?.id ?? "")?.kind ?? "");
+  const lesson = unit?.lessons.find((l) => l.available && !l.passed && (!tonal || l.kind === "lesson"));
   const unitNo = unit ? script.findIndex((u) => u.id === unit.id) + 1 : 0;
   // The words track has its own next lesson: skip the test-out, since its words are new.
   const wordUnits = units.filter((u) => u.track === "words");
@@ -74,6 +79,7 @@ async function Dashboard() {
           <p className="text-xs font-bold uppercase tracking-wide text-sky-700 dark:text-sky-400">Continue your path</p>
           <p className="mt-1 text-lg font-bold">Unit {unitNo}: {unit.title}</p>
           <p className="text-sm text-zinc-500">{lesson.kind === "check" ? "Test out: skip the unit with 5 of 6" : `Lesson ${lesson.index}`}</p>
+          {tonal && <p className="mt-2 text-sm text-sky-800 dark:text-sky-300">Tones decide whether Thai people understand you. This is the step that matters most now.</p>}
         </Link>
       ) : (
         <Link href="/learn" className="block rounded-3xl border-2 border-b-4 border-sky-300 p-5 dark:border-sky-800">
@@ -98,6 +104,12 @@ async function Dashboard() {
           <p className="text-sm text-zinc-500">{weak.items.length} item{weak.items.length === 1 ? "" : "s"} to practise · doesn&apos;t change your review schedule</p>
         </Link>
       )}
+
+      <Link href="/tones" className="block rounded-3xl border-2 border-b-4 border-violet-300 p-5 dark:border-violet-800">
+        <p className="text-xs font-bold uppercase tracking-wide text-violet-700 dark:text-violet-400">One-minute tone drill</p>
+        <p className="mt-1 text-lg font-bold">Hear five syllables, pick the tone</p>
+        <p className="text-sm text-zinc-500">New ones every day · practice only</p>
+      </Link>
 
       <Link href="/speak" className="block rounded-3xl border-2 border-b-4 border-violet-300 p-5 dark:border-violet-800">
         <p className="text-xs font-bold uppercase tracking-wide text-violet-700 dark:text-violet-400">Speak</p>

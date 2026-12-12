@@ -5,6 +5,8 @@ import seedWords from "../../content/words.enriched.json";
 import wiktionary from "../../content/wiktionary-paiboon.json";
 import sentencesJson from "../../content/sentences.json";
 import spokenManifest from "../../content/audio-spoken.json";
+import lookalikesJson from "../../content/lookalikes.json";
+import characters from "../../content/characters.json";
 import { seeded, shuffle } from "@/lib/random";
 import { typedRight } from "@/lib/thai-typing";
 
@@ -37,7 +39,9 @@ export function vowelSound(v: Vowel): string {
   return [...v.paiboon].sort((a, b) => b.length - a.length)[0];
 }
 
-type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; kind?: "mark" | "livedead" | "rule" | "listen" | "read" | "typeLetter" | "typeWord" | "typeSentence"; comingIn?: string; track?: "words" | "spelling"; topics?: string[] };
+type UnitDef = { id: string; title: string; thai?: string; letters?: string[]; vowelGroups?: string[]; kind?: "mark" | "livedead" | "rule" | "listen" | "read" | "typeLetter" | "typeWord" | "typeSentence" | "lookalike" | "particles"; comingIn?: string; track?: "words" | "spelling";
+  /** Open any time and never in the way: it neither waits for the unit before it nor holds up the next. */
+  optional?: boolean; topics?: string[] };
 
 /**
  * Consonant groups the way Thai is taught: by class, and the low class split
@@ -59,6 +63,9 @@ export const UNITS: UnitDef[] = [
   // Reading (owner, 2026-12-08): after the tone units, unseen words in script
   // only; you work out how each is said, then hear it.
   { id: "u11", title: "Reading new words", kind: "read" },
+  // Extras (owner, 2026-12-12), open any time: most letter-name misses were
+  // letters that look alike, so they are drilled against each other.
+  { id: "u12", title: "Extra: lookalike letters", kind: "lookalike", optional: true },
   // The words track (owner, 2026-11-20): topic units, open from the start and
   // unlocked in their own order, not behind the script units. A unit holds
   // every seed word tagged with its topics, the first batch's words first.
@@ -70,6 +77,8 @@ export const UNITS: UnitDef[] = [
   { id: "w6", title: "Health and the body", track: "words", topics: ["health"] },
   { id: "w7", title: "Work and school", track: "words", topics: ["work"] },
   { id: "w8", title: "Numbers and time", track: "words", topics: ["numbers", "telling time"] },
+  // The most-lapsed word was ค่ะ, picked as the question particle three times.
+  { id: "w9", title: "Extra: polite particles", track: "words", kind: "particles", optional: true },
   // The spelling track (owner, 2026-12-11): type Thai on the phone's own Thai
   // keyboard, from a single letter up to a sentence. Its own track, open from
   // the start; typing questions also appear inside consonant and word lessons.
@@ -90,7 +99,8 @@ export type Item =
   | { key: string; kind: "read"; w: SeedWord }
   | { key: string; kind: "typeLetter"; c: Consonant }
   | { key: string; kind: "typeWord"; w: SeedWord }
-  | { key: string; kind: "typeSentence"; s: SentenceRow };
+  | { key: string; kind: "typeSentence"; s: SentenceRow }
+  | { key: string; kind: "lookalike"; a: Consonant; b: Consonant };
 
 // Meaningful words teach better than bare letter sounds; sources in that order.
 const SOURCE_RANK: Record<string, number> = { "seed word": 0, "letter keyword": 1, "vowel example": 2, "fixture word": 3, "letter sound": 4 };
@@ -108,7 +118,7 @@ function cellSample(per: number): ToneExample[] {
 }
 
 export function unitItems(unitId: string): Item[] {
-  const typing = typingItems(unitId);
+  const typing = typingItems(unitId) ?? extraItems(unitId);
   if (typing) return typing;
   const u = UNITS.find((x) => x.id === unitId);
   if (!u) return [];
@@ -157,7 +167,7 @@ export function unitLessons(unitId: string): LessonDef[] {
   const items = askable(unitItems(unitId));
   if (!items.length) return [];
   const lessons: LessonDef[] = [{ id: `${unitId}.check`, unitId, kind: "check", index: 0, itemKeys: items.map((i) => i.key) }];
-  const size = items[0].kind === "typeLetter" ? 6 : items[0].kind === "typeSentence" ? 4
+  const size = items[0].kind === "lookalike" ? LESSON_SIZE : items[0].kind === "typeLetter" ? 6 : items[0].kind === "typeSentence" ? 4
     : items[0].kind === "word" || items[0].kind === "read" || items[0].kind === "typeWord" ? WORD_LESSON_SIZE : LESSON_SIZE;
   for (let i = 0; i < items.length; i += size) {
     let chunk = items.slice(i, i + size);
@@ -211,7 +221,13 @@ export type IntroQ = {
  * (the verified tone chart) or content/mnemonics.json (pipeline/mnemonics.py).
  */
 export type ConceptCell = { tone: string; thai: string; paiboon: string; audio: string | null };
-export type ConceptQ = ClassConceptQ | VowelConceptQ | EndingsConceptQ | ToneConceptQ;
+export type ConceptQ = ClassConceptQ | VowelConceptQ | EndingsConceptQ | ToneConceptQ | ParticlesConceptQ;
+/** The polite particles, from the verified word list and the cast's verified sentences. */
+export type ParticlesConceptQ = {
+  id: string; kind: "concept"; topic: "particles"; itemKey: string;
+  particles: { thai: string; paiboon: string; english: string; tone: string; audio: string | null }[];
+  examples: { thai: string; english: string; speaker: string; gender: string; particle: string; audio: string | null }[];
+};
 type Cls = "mid" | "high" | "low";
 /** The tone units' cards (owner, 2026-11-22: "there's no way a new learner will know this"). */
 export type ToneConceptQ = {
@@ -259,7 +275,12 @@ export type TypeQ = {
   show?: string; english?: string; paiboon?: string; name?: boolean;
   audio: string | null; answer: string; explain: string;
 };
-export type Question = MCQ | MatchQ | IntroQ | ConceptQ | TilesQ | TypeQ;
+/** Two lookalike letters side by side, each with its name and recording. Shown, never graded. */
+export type PairQ = {
+  id: string; kind: "pair"; itemKey: string;
+  letters: { letter: string; name: string; paiboon: string; meaning: string; audio: string | null }[];
+};
+export type Question = MCQ | MatchQ | IntroQ | ConceptQ | TilesQ | TypeQ | PairQ;
 
 const CLASS_OPTS: Opt[] = [{ id: "mid", label: "mid" }, { id: "high", label: "high" }, { id: "low", label: "low" }];
 const soundLabel = (s: string) => (s === "" ? "silent (vowel carrier)" : `${s}-`);
@@ -277,6 +298,37 @@ function pickOthers<T>(pool: T[], answer: T, key: (t: T) => string, n: number, r
   return out;
 }
 
+// ------------------------------------------------------- rare and lookalike letters
+let rare: Set<string> | null = null;
+/**
+ * A letter in none of the app's words or sentences: measured from the
+ * content, never chosen. It is still taught, but asked less: no extra
+ * question, never in a test-out or typing, never a distractor for an
+ * everyday letter, and no review card when missed.
+ */
+export function isRareLetter(letter: string): boolean {
+  rare ??= new Set(CONSONANTS.filter((c) => !c.obsolete && !WORDS.some((w) => w.thai.includes(c.letter)) && !SENTENCES.some((x) => x.thai.includes(c.letter))).map((c) => c.letter));
+  return rare.has(letter);
+}
+
+type LookPair = { a: string; b: string; overlap: number };
+const LOOK_PAIRS = (lookalikesJson as { pairs: LookPair[] }).pairs;
+const consonant = (l: string) => CONSONANTS.find((c) => c.letter === l)!;
+
+/** Letters that look like this one, most alike first (measured: pipeline/lookalikes.py). */
+export function lookalikesOf(letter: string): string[] {
+  return LOOK_PAIRS.filter((p) => p.a === letter || p.b === letter).sort((x, y) => y.overlap - x.overlap).map((p) => (p.a === letter ? p.b : p.a));
+}
+
+/** Three wrong letters: up to two that look like it, then any; rare letters only against rare ones' own questions. */
+function letterDistractors(c: Consonant, rand: () => number, n = 3): Consonant[] {
+  const allowRare = isRareLetter(c.letter);
+  const ok = (x: Consonant) => !x.obsolete && x.letter !== c.letter && (allowRare || !isRareLetter(x.letter));
+  const look = shuffle(lookalikesOf(c.letter).map(consonant).filter(ok), rand).slice(0, 2);
+  const rest = pickOthers(CONSONANTS.filter((x) => ok(x) && !look.includes(x)), c, (x) => x.letter, n - look.length, rand);
+  return [...look, ...rest];
+}
+
 function consonantQuestions(c: Consonant, qid: string, rand: () => number, types: string[]): MCQ[] {
   const pool = CONSONANTS.filter((x) => !x.obsolete);
   const qs: MCQ[] = [];
@@ -284,7 +336,7 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
     const id = `${qid}.${t}`;
     const afterAudio = AUDIO[c.name] ?? null;
     if (t === "name") {
-      const others = pickOthers(pool, c, (x) => x.name_paiboon, 3, rand);
+      const others = letterDistractors(c, rand);
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: "Which name is this letter?",
         prompt: { text: c.letter, lang: "th", big: true },
@@ -295,7 +347,7 @@ function consonantQuestions(c: Consonant, qid: string, rand: () => number, types
         answerId: c.letter, explain: `${c.name} (${c.name_paiboon}), "${c.meaning}"`, afterAudio,
       });
     } else if (t === "hear") {
-      const others = pickOthers(pool, c, (x) => x.letter, 3, rand);
+      const others = letterDistractors(c, rand);
       const audio = AUDIO[c.name] ?? null;
       qs.push({
         id, kind: "mc", itemKey: c.letter, ask: audio ? "Which letter do you hear?" : "Which letter is this name?",
@@ -486,7 +538,8 @@ function introFor(it: Item, lessonId: string): IntroQ | null {
     return {
       id: `${lessonId}.${it.key}.intro`, kind: "intro", itemKey: it.key, big: c.letter, name: c.name,
       paiboon: c.name_paiboon, meaning: c.meaning,
-      facts: [`${c.class} class`, c.initial ? `starts a syllable as ${c.initial}-` : "a silent vowel carrier at the start", finals],
+      facts: [`${c.class} class`, c.initial ? `starts a syllable as ${c.initial}-` : "a silent vowel carrier at the start", finals,
+        ...(isRareLetter(c.letter) ? [`rare: in none of this app's ${WORDS.length} words, so it is asked less`] : [])],
       audio: AUDIO[c.name] ?? null,
     };
   }
@@ -759,6 +812,9 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const items = unitItems(lesson.unitId).filter((i) => lesson.itemKeys.includes(i.key));
   const qs: Question[] = [];
 
+  const kindOfUnit = UNITS.find((u) => u.id === lesson.unitId)?.kind;
+  if (kindOfUnit === "lookalike") return lookalikeLesson(lesson, items as Extract<Item, { kind: "lookalike" }>[], rand, lessonId);
+  if (kindOfUnit === "particles") return particleLesson(lesson, items as Extract<Item, { kind: "word" }>[], rand, lessonId);
   if (items.length && items[0].kind === "word") return wordLesson(lesson, items as Extract<Item, { kind: "word" }>[], rand, lessonId);
   if (items.length && items[0].kind.startsWith("type")) return typeLesson(lesson, items, rand, lessonId);
   if (items.length && items[0].kind === "read") return readLesson(lesson, items as Extract<Item, { kind: "read" }>[], rand, lessonId);
@@ -795,7 +851,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   if (lesson.kind === "check") {
     qs.push(...concept);
     // Six across the whole unit, to see whether it can be skipped.
-    for (const it of shuffle(items, rand).slice(0, 6)) {
+    for (const it of shuffle(items.filter((i) => i.kind !== "consonant" || !isRareLetter(i.c.letter)), rand).slice(0, 6)) {
       if (it.kind === "vowel") qs.push(vowelQuestion(it.v, `${lessonId}.${it.key}`, rand));
       else if (it.kind === "consonant") qs.push(...consonantQuestions(it.c, `${lessonId}.${it.key}`, rand, [shuffle(["name", "class", "sound"], rand)[0]]));
     }
@@ -807,7 +863,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
       qs.push(vowelQuestion(it.v, `${lessonId}.${it.key}`, rand));
     } else if (it.kind === "consonant") {
       const extra = shuffle(["class", "sound", ...(it.c.finals.length ? ["final"] : [])], rand)[0];
-      qs.push(...consonantQuestions(it.c, `${lessonId}.${it.key}`, rand, ["name", extra]));
+      qs.push(...consonantQuestions(it.c, `${lessonId}.${it.key}`, rand, isRareLetter(it.c.letter) ? ["name"] : ["name", extra]));
     }
   }
   if (items.every((i) => i.kind === "consonant")) {
@@ -826,7 +882,7 @@ export function lessonQuestions(lessonId: string, attempt: number): Question[] {
   const hear = items.filter((i) => i.kind === "consonant").slice(0, 2)
     .flatMap((i) => consonantQuestions((i as { c: Consonant }).c, `${lessonId}.${i.key}`, rand, ["hear"]));
   // One letter to type from its name (owner, 2026-12-11).
-  const typeOne = shuffle(items.filter((i): i is Extract<Item, { kind: "consonant" }> => i.kind === "consonant" && !i.c.obsolete), rand)
+  const typeOne = shuffle(items.filter((i): i is Extract<Item, { kind: "consonant" }> => i.kind === "consonant" && !i.c.obsolete && !isRareLetter(i.c.letter)), rand)
     .slice(0, 1).map((i) => typeLetterQ(i.c, `${lessonId}.${i.key}`));
   return [...concept, ...intros, ...mcs, ...match, ...hear, ...typeOne];
 }
@@ -923,7 +979,7 @@ const TYPE_SENTENCES = 20;
 /** The spelling track's items, or null for any other unit. */
 function typingItems(unitId: string): Item[] | null {
   const kind = UNITS.find((u) => u.id === unitId)?.kind;
-  if (kind === "typeLetter") return CONSONANTS.filter((c) => !c.obsolete).map((c) => ({ key: `k:${c.letter}`, kind: "typeLetter" as const, c }));
+  if (kind === "typeLetter") return CONSONANTS.filter((c) => !c.obsolete && !isRareLetter(c.letter)).map((c) => ({ key: `k:${c.letter}`, kind: "typeLetter" as const, c }));
   if (kind === "typeWord") {
     // The first batch, which every word unit starts with: short words first.
     return WORDS.slice(0, 100).filter((w) => w.syllables.length <= 2).slice(0, TYPE_WORDS)
@@ -992,6 +1048,115 @@ function typeLesson(lesson: LessonDef, items: Item[], rand: () => number, lesson
     it.kind === "typeWord" ? typeWordQ(it.w, `${lessonId}.${it.key}`, true)
     : it.kind === "typeSentence" ? typeSentenceQ(it.s, `${lessonId}.${it.key}`, true) : null).filter(ok);
   return [...copies, ...shuffle(items, rand).map((it) => recall(it, `${lessonId}.${it.key}`)).filter(ok)];
+}
+
+// ------------------------------------------------------- extras: lookalikes, particles
+function extraItems(unitId: string): Item[] | null {
+  const kind = UNITS.find((u) => u.id === unitId)?.kind;
+  if (kind === "lookalike") return LOOK_PAIRS.map((p) => ({ key: `lk:${p.a}${p.b}`, kind: "lookalike" as const, a: consonant(p.a), b: consonant(p.b) }));
+  // The particles are the seed words glossed as particles: chosen by the word list, not typed here.
+  if (kind === "particles") return WORDS.filter((w) => /particle/.test(w.english)).map((w) => ({ key: `w:${w.thai}`, kind: "word" as const, w }));
+  return null;
+}
+
+const nameOpt = (x: Consonant): Opt => ({ id: x.letter, label: `${x.name_paiboon} · ${x.meaning}`, audio: AUDIO[x.name] ?? null });
+
+/**
+ * A lookalike lesson: each pair side by side, then for each pair one letter
+ * picked by ear and the other named, against the pair and one more lookalike.
+ */
+function lookalikeLesson(lesson: LessonDef, items: Extract<Item, { kind: "lookalike" }>[], rand: () => number, lessonId: string): Question[] {
+  const group = (it: Extract<Item, { kind: "lookalike" }>) => {
+    const more = [...lookalikesOf(it.a.letter), ...lookalikesOf(it.b.letter)].filter((l) => l !== it.a.letter && l !== it.b.letter);
+    const third = shuffle([...new Set(more)], rand).slice(0, 1).map(consonant);
+    // A pair with no third lookalike still gets three options: one more letter of the same kind (rare or everyday).
+    const rareOk = isRareLetter(it.a.letter) || isRareLetter(it.b.letter);
+    const fill = third.length ? [] : pickOthers(CONSONANTS.filter((x) => !x.obsolete && x !== it.a && x !== it.b && (rareOk || !isRareLetter(x.letter))), it.a, (x) => x.letter, 1, rand);
+    return [it.a, it.b, ...third, ...fill];
+  };
+  const both = (x: Consonant, y: Consonant) => `${x.letter} is ${x.name_paiboon}, "${x.meaning}"; ${y.letter} is ${y.name_paiboon}, "${y.meaning}"`;
+  const questions = (it: Extract<Item, { kind: "lookalike" }>): MCQ[] => {
+    const [x, y] = rand() < 0.5 ? [it.a, it.b] : [it.b, it.a];
+    const g = group(it);
+    const audio = AUDIO[x.name] ?? null;
+    return [
+      {
+        id: `${lessonId}.${it.key}.${x.letter}.look`, kind: "mc", itemKey: x.letter, ask: audio ? "Which letter do you hear?" : "Which letter is this name?",
+        prompt: { text: audio ? undefined : x.name_paiboon, audio },
+        options: shuffle(g, rand).map((c) => ({ id: c.letter, label: c.letter, lang: "th" as const })),
+        answerId: x.letter, explain: both(x, y),
+      },
+      {
+        id: `${lessonId}.${it.key}.${y.letter}.lookname`, kind: "mc", itemKey: y.letter, ask: "Which name is this letter?",
+        prompt: { text: y.letter, lang: "th", big: true }, options: shuffle(g, rand).map(nameOpt),
+        answerId: y.letter, explain: both(y, x), afterAudio: AUDIO[y.name] ?? null,
+      },
+    ];
+  };
+  if (lesson.kind === "check") {
+    return shuffle(items, rand).slice(0, 6).map((it, k) => questions(it)[k % 2]);
+  }
+  const cards: PairQ[] = items.map((it) => ({
+    id: `${lessonId}.${it.key}.pair`, kind: "pair", itemKey: it.key,
+    letters: [it.a, it.b].map((c) => ({ letter: c.letter, name: c.name, paiboon: c.name_paiboon, meaning: c.meaning, audio: AUDIO[c.name] ?? null })),
+  }));
+  return [...cards, ...shuffle(items.flatMap(questions), rand)];
+}
+
+const CAST = characters.characters as { id: string; english: string; gender: string }[];
+
+/**
+ * The particles card and its drills. Which particle ends a sentence is read
+ * from verified sentences: the speaker's gender and whether it asks.
+ */
+export function particlesConcept(lessonId: string, items: Extract<Item, { kind: "word" }>[]): ParticlesConceptQ {
+  const polite = items.filter((i) => /^polite particle/.test(i.w.english)).map((i) => i.w.thai);
+  const who = (id: string) => CAST.find((c) => c.id === id)!;
+  const pick = (test: (x: SentenceRow) => boolean) => SENTENCES.find((x) => test(x) && SPOKEN[`${x.speaker}:${x.thai}`]);
+  const ex = [
+    ...polite.flatMap((p) => [pick((x) => x.tokens.at(-1) === p && !x.english.endsWith("?")), pick((x) => x.tokens.at(-1) === p && x.english.endsWith("?"))]),
+    ...items.filter((i) => !polite.includes(i.w.thai)).map((i) => pick((x) => x.tokens.includes(i.w.thai))),
+  ].filter((x): x is SentenceRow => Boolean(x));
+  return {
+    id: `${lessonId}.concept.particles`, kind: "concept", topic: "particles", itemKey: "concept:particles",
+    particles: items.map((i) => ({ thai: i.w.thai, paiboon: i.w.paiboon, english: i.w.english, tone: i.w.syllables[0]?.tone ?? "", audio: AUDIO[i.w.thai] ?? null })),
+    examples: [...new Map(ex.map((x) => [x.thai, x])).values()].map((x) => ({
+      thai: x.thai, english: x.english, speaker: who(x.speaker).english, gender: who(x.speaker).gender,
+      particle: x.tokens.find((t) => items.some((i) => i.w.thai === t)) ?? "", audio: SPOKEN[`${x.speaker}:${x.thai}`] ?? null,
+    })),
+  };
+}
+
+function particleLesson(lesson: LessonDef, items: Extract<Item, { kind: "word" }>[], rand: () => number, lessonId: string): Question[] {
+  const polite = items.filter((i) => /^polite particle/.test(i.w.english)).map((i) => i.w);
+  const gloss = (t: string) => polite.find((w) => w.thai === t)!;
+  const who = (id: string) => CAST.find((c) => c.id === id)!;
+  const ending = (p: string) => SENTENCES.filter((x) => x.tokens.length >= 2 && x.tokens.at(-1) === p);
+  // Fill in the ending: balanced across the particles, so guessing one always fails.
+  const fills = (n: number): MCQ[] => {
+    const per = Math.ceil(n / polite.length);
+    return shuffle(polite.flatMap((p) => shuffle(ending(p.thai), rand).slice(0, per)), rand).slice(0, n).map((x) => {
+      const p = x.tokens.at(-1)!;
+      const w = who(x.speaker);
+      return {
+        id: `${lessonId}.w:${p}.${x.thai}.fill`, kind: "mc" as const, itemKey: `w:${p}`, ask: "Which word ends it?",
+        prompt: { text: `${x.tokens.slice(0, -1).join("")} …`, lang: "th" as const, hint: `${w.english} (${w.gender}): “${x.english}”` },
+        options: polite.map((o) => ({ id: o.thai, label: o.thai, lang: "th" as const, audio: AUDIO[o.thai] ?? null })),
+        answerId: p, afterAudio: SPOKEN[`${x.speaker}:${x.thai}`] ?? null,
+        explain: `${w.english} is ${w.gender}, and it ${x.english.endsWith("?") ? "asks" : "says"}: ${p} (${gloss(p).paiboon}), ${gloss(p).english}`,
+      };
+    });
+  };
+  const card = particlesConcept(lessonId, items);
+  if (lesson.kind === "check") return [card, ...fills(6)];
+  // Hear the female pair apart: the same syllable, one tone mark different.
+  const female = polite.filter((w) => /female/.test(w.english) && AUDIO[w.thai]);
+  const hears: MCQ[] = shuffle(female, rand).map((w) => ({
+    id: `${lessonId}.w:${w.thai}.hear`, kind: "mc", itemKey: `w:${w.thai}`, ask: "Which do you hear?",
+    prompt: { audio: AUDIO[w.thai] }, options: female.map((o) => ({ id: o.thai, label: o.thai, lang: "th" as const })),
+    answerId: w.thai, explain: `${w.thai} is ${w.paiboon}, ${w.syllables[0]?.tone} tone: ${w.english}`,
+  }));
+  return [card, ...hears, ...fills(6)];
 }
 
 export type Answer = { qid: string; chosen?: string; wrongKeys?: string[]; order?: string[] };
@@ -1063,4 +1228,4 @@ export function letterReviewQuestion(key: string, seed: number): MCQ | null {
 }
 
 /** Letters, vowels and tone items: what the letters table holds. Words live in the words table. */
-export const ALL_ITEMS = (): Item[] => UNITS.filter((u) => !u.track && u.kind !== "read").flatMap((u) => unitItems(u.id));
+export const ALL_ITEMS = (): Item[] => UNITS.filter((u) => !u.track && u.kind !== "read" && u.kind !== "lookalike").flatMap((u) => unitItems(u.id));

@@ -7,7 +7,8 @@ import { type Answer, gradeLesson, lessonQuestions, type TilesQ, unitItems, unit
 // The words track (owner, 2026-11-20: "can we add more lessons and vocab?";
 // chose topic units, 100 words, 60 sentences).
 
-const wordUnits = UNITS.filter((u) => u.track === "words").map((u) => u.id);
+// Topic units only: w9 (polite particles) is an optional extra with no topic.
+const wordUnits = UNITS.filter((u) => u.track === "words" && u.topics).map((u) => u.id);
 const perfect = (id: string, a = 0): Answer[] => lessonQuestions(id, a).flatMap((q): Answer[] =>
   q.kind === "mc" ? [{ qid: q.id, chosen: q.answerId }] : q.kind === "match" ? [{ qid: q.id, wrongKeys: [] }] : q.kind === "type" ? [{ qid: q.id, chosen: q.answer }] : q.kind === "tiles" ? [{ qid: q.id, order: q.answer }] : []);
 

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { beforeAll, describe, expect, test } from "vitest";
-import { type Answer, gradeLesson, lessonQuestions, type TypeQ, unitItems, unitLessons, UNITS } from "@/lib/lessons";
+import { type Answer, gradeLesson, isRareLetter, lessonQuestions, type TypeQ, unitItems, unitLessons, UNITS } from "@/lib/lessons";
 import { diffThai, looksLatin, normaliseThai, swappedLetter, typedRight } from "@/lib/thai-typing";
 import script from "../content/script.json";
 import words from "../content/words.enriched.json";
@@ -52,9 +52,9 @@ describe("comparing typed Thai", () => {
 describe("the spelling track", () => {
   const spelling = UNITS.filter((u) => u.track === "spelling").map((u) => u.id);
 
-  test("three units: every everyday letter, short first-batch words, and first-batch sentences", () => {
+  test("three units: every letter but the rare ones, short first-batch words, and first-batch sentences", () => {
     expect(spelling).toEqual(["t1", "t2", "t3"]);
-    expect(unitItems("t1").length).toBe(script.consonants.filter((c) => !c.obsolete).length);
+    expect(unitItems("t1").length).toBe(script.consonants.filter((c) => !c.obsolete && !isRareLetter(c.letter)).length);
     const first = new Set(words.slice(0, 100).map((w) => w.thai));
     for (const it of unitItems("t2")) expect(it.kind === "typeWord" && first.has(it.w.thai)).toBe(true);
     const verified = new Set(sentences.map((s) => s.thai));
@@ -113,7 +113,7 @@ describe("typing inside other lessons", () => {
       expect(qs.length).toBe(1);
       expect(l.itemKeys).toContain(qs[0].answer);
     }
-    for (const u of UNITS.filter((x) => x.track === "words")) for (const l of unitLessons(u.id).filter((x) => x.kind === "lesson")) {
+    for (const u of UNITS.filter((x) => x.track === "words" && x.topics)) for (const l of unitLessons(u.id).filter((x) => x.kind === "lesson")) {
       const qs = typeQs(l.id);
       expect(qs.length).toBe(1);
       expect(l.itemKeys).toContain(`w:${qs[0].answer}`);

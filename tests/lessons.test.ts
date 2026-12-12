@@ -54,7 +54,8 @@ describe("questions", () => {
         expect(new Set(ids).size).toBe(ids.length);
         expect(new Set(q.options.map((o) => o.label)).size).toBe(ids.length);
         // Only the genuinely two-way questions may have two options.
-        const binary = q.id.endsWith(".ld") || q.id.endsWith(".who");
+        // And the particles' hear drill: the female pair, one tone mark apart.
+        const binary = q.id.endsWith(".ld") || q.id.endsWith(".who") || (q.id.startsWith("w9.") && q.id.endsWith(".hear"));
         expect(ids.length).toBeGreaterThanOrEqual(binary ? 2 : 3);
       }
   });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { ClassConceptQ, ConceptCell, ConceptQ, EndingsConceptQ, Heard, ToneConceptQ, VowelConceptQ } from "@/lib/lessons";
+import type { ClassConceptQ, ConceptCell, ConceptQ, EndingsConceptQ, Heard, ToneConceptQ, VowelConceptQ, ParticlesConceptQ } from "@/lib/lessons";
 import { Contour, type Tone } from "./tone-pick";
 
 /**
@@ -19,6 +19,7 @@ export function ConceptCard({ q, onContinue }: { q: ConceptQ; onContinue: () => 
   if (q.topic === "vowels") return <VowelCard q={q} onContinue={onContinue} />;
   if (q.topic === "endings") return <EndingsCard q={q} onContinue={onContinue} />;
   if (q.topic === "class") return <ClassCard q={q} onContinue={onContinue} />;
+  if (q.topic === "particles") return <ParticlesCard q={q} onContinue={onContinue} />;
   return <ToneCard q={q} onContinue={onContinue} />;
 }
 
@@ -381,6 +382,52 @@ function ClassCard({ q, onContinue }: { q: ClassConceptQ; onContinue: () => void
         ))}
       </details>
 
+      <button autoFocus onClick={onContinue} className="w-full rounded-2xl bg-emerald-600 py-3 font-bold text-white">Got it</button>
+    </div>
+  );
+}
+
+/**
+ * Polite particles (owner, 2026-12-12; ค่ะ was the most-lapsed word). Every
+ * Thai word here comes from the verified word list and the cast's verified
+ * sentences; the rule is stated in English only.
+ */
+function ParticlesCard({ q, onContinue }: { q: ParticlesConceptQ; onContinue: () => void }) {
+  const play = usePlay();
+  return (
+    <div className="w-full max-w-md space-y-5 text-left">
+      <div>
+        <p className="text-sm font-bold uppercase tracking-wide text-sky-600">New idea</p>
+        <h2 className="mt-1 text-2xl font-bold">Polite endings</h2>
+      </div>
+      <p>
+        Polite Thai ends a sentence with a small word that shows <b>who is speaking</b>. Men use one word for everything.
+        Women use two: one for statements and one for questions. They are the same syllable, told apart only by the
+        tone mark.
+      </p>
+      <ul className="space-y-3">
+        {q.particles.map((p) => (
+          <li key={p.thai} className="grid grid-cols-[4rem_1fr_auto] items-center gap-3">
+            <span lang="th" className="font-[family-name:var(--font-thai)] text-3xl">{p.thai}</span>
+            <span className="text-sm"><b>{p.paiboon}</b> · {p.tone} tone<span className="block text-zinc-500">{p.english}</span></span>
+            {p.audio ? <button type="button" onClick={() => play(p.audio!)} aria-label={`Hear ${p.paiboon}`}
+              className="rounded-xl border-2 border-b-4 border-sky-300 px-3 py-1 text-sky-600">▶</button> : <span />}
+          </li>
+        ))}
+      </ul>
+      <div>
+        <p className="mb-2 text-sm font-bold">From the cast (tap to hear)</p>
+        <ul className="space-y-2">
+          {q.examples.map((e) => (
+            <li key={e.thai}>
+              <button type="button" disabled={!e.audio} onClick={() => e.audio && play(e.audio)} className="w-full rounded-xl border-2 border-zinc-200 p-3 text-left dark:border-zinc-800">
+                <span lang="th" className="font-[family-name:var(--font-thai)] text-xl">{e.thai}</span>
+                <span className="block text-sm text-zinc-500">{e.speaker} ({e.gender}): &ldquo;{e.english}&rdquo;</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
       <button autoFocus onClick={onContinue} className="w-full rounded-2xl bg-emerald-600 py-3 font-bold text-white">Got it</button>
     </div>
   );

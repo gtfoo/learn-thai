@@ -257,6 +257,24 @@ cd pipeline && .venv/bin/python -m pytest -q -m 'not model'   # fast subset, no 
   letter keyword, a seed word or a sentence), never typed by the agent. A
   miss is logged under its item's own category, kind "spelling (typed)";
   a missed letter gets a letter card.
+- **From the owner's data** (2026-12-12: "what else can we optimise";
+  chose all four). **Rare letters** (`isRareLetter`): a letter in none of
+  the words or sentences, measured, never listed by hand. It is still
+  taught, but asked less: no extra question, never in a test-out or
+  typing, never a wrong option for an everyday letter, no card when missed,
+  and an existing card waits out of the review queue. **Lookalikes**
+  (`content/lookalikes.json` from `pipeline/lookalikes.py`): pairs whose
+  shapes overlap by at least 0.68 when drawn in Sarabun. They become the
+  first wrong options for name and hear questions, and the optional unit
+  u12 drills them. **Optional units** (`optional: true`: u12, and w9
+  polite particles) are open any time and never gate their track. w9's
+  items are the words glossed as particles; its blanks are verified
+  sentences' own last words. **Keyboard map** (`content/keyboard-th.json`
+  from `pipeline/keyboard.py`, the X keyboard database's Thai layout,
+  keysyms matched to Unicode names) shows the right key after a typing
+  miss. **Tones:** home's Continue opens a tone unit at lesson 1, not its
+  test-out, and `/tones` is a daily five-syllable listening drill
+  (practice only, nothing saved).
 - **Speaking** (`src/lib/speaking.ts`, `/speak`): practice only. It
   counts the day, never moves FSRS, and never enters the mistake log
   (whose items are drilled by meaning, the wrong drill for a spoken miss).

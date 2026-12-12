@@ -50,3 +50,6 @@ next-env.d.ts
 /pipeline/out/
 __pycache__/
 .pytest_cache/
+
+# pipeline downloads (fonts)
+/pipeline/.cache/

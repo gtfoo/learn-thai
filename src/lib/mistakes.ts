@@ -31,7 +31,7 @@ export function classifyQuestion(q: MCQ, chosen: string | undefined): Classified
   if (q.itemKey.startsWith("ld:")) return { category: "tones", kind: "live or dead" };
   if (q.itemKey.startsWith("tr:")) return { category: "tones", kind: "tone rule" };
   if (q.itemKey.startsWith("tl:")) return { category: "tones", kind: "tone listening" };
-  const kind = { name: "letter name", hear: "letter by ear", class: "consonant class", sound: "start sound", final: "end sound" }[suffix ?? ""];
+  const kind = { name: "letter name", hear: "letter by ear", class: "consonant class", sound: "start sound", final: "end sound", look: "lookalike by ear", lookname: "lookalike name" }[suffix ?? ""];
   return { category: "consonants", kind: kind ?? "letter" };
 }
 

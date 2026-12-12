@@ -1,0 +1,126 @@
+{
+ "source": "pipeline/lookalikes.py: pixel overlap (IoU) of each pair drawn in Sarabun Regular, best of small horizontal shifts",
+ "threshold": 0.68,
+ "pairs": [
+  {
+   "a": "ฎ",
+   "b": "ฏ",
+   "overlap": 0.914
+  },
+  {
+   "a": "ค",
+   "b": "ศ",
+   "overlap": 0.897
+  },
+  {
+   "a": "พ",
+   "b": "ฟ",
+   "overlap": 0.884
+  },
+  {
+   "a": "ล",
+   "b": "ส",
+   "overlap": 0.877
+  },
+  {
+   "a": "ผ",
+   "b": "ฝ",
+   "overlap": 0.866
+  },
+  {
+   "a": "ข",
+   "b": "ช",
+   "overlap": 0.835
+  },
+  {
+   "a": "บ",
+   "b": "ป",
+   "overlap": 0.807
+  },
+  {
+   "a": "ก",
+   "b": "ถ",
+   "overlap": 0.803
+  },
+  {
+   "a": "ฏ",
+   "b": "ภ",
+   "overlap": 0.799
+  },
+  {
+   "a": "ฎ",
+   "b": "ภ",
+   "overlap": 0.796
+  },
+  {
+   "a": "ค",
+   "b": "ด",
+   "overlap": 0.788
+  },
+  {
+   "a": "ถ",
+   "b": "ล",
+   "overlap": 0.771
+  },
+  {
+   "a": "ช",
+   "b": "ซ",
+   "overlap": 0.731
+  },
+  {
+   "a": "ด",
+   "b": "ศ",
+   "overlap": 0.726
+  },
+  {
+   "a": "ด",
+   "b": "ต",
+   "overlap": 0.714
+  },
+  {
+   "a": "ญ",
+   "b": "ณ",
+   "overlap": 0.712
+  },
+  {
+   "a": "ค",
+   "b": "ต",
+   "overlap": 0.706
+  },
+  {
+   "a": "ก",
+   "b": "ภ",
+   "overlap": 0.701
+  },
+  {
+   "a": "ถ",
+   "b": "ส",
+   "overlap": 0.694
+  },
+  {
+   "a": "ท",
+   "b": "ห",
+   "overlap": 0.693
+  },
+  {
+   "a": "ฌ",
+   "b": "ณ",
+   "overlap": 0.693
+  },
+  {
+   "a": "น",
+   "b": "บ",
+   "overlap": 0.688
+  },
+  {
+   "a": "ข",
+   "b": "ซ",
+   "overlap": 0.686
+  },
+  {
+   "a": "ถ",
+   "b": "ภ",
+   "overlap": 0.68
+  }
+ ]
+}

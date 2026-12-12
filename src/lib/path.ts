@@ -3,7 +3,7 @@ import { Rating, createEmptyCard } from "ts-fsrs";
 import { cards, lessonProgress, letters, words } from "@/db/schema";
 import { db } from "@/lib/db";
 import {
-  ALL_ITEMS, findLesson, gradeLesson, letterReviewQuestion, unitLessons, UNITS, type Answer,
+  ALL_ITEMS, findLesson, gradeLesson, isRareLetter, letterReviewQuestion, unitLessons, UNITS, type Answer,
 } from "@/lib/lessons";
 import { grade } from "@/lib/srs";
 import { recordActivity } from "@/lib/streak";
@@ -15,7 +15,7 @@ export function importLetters(): number {
   d.transaction((tx) => {
     for (const it of ALL_ITEMS()) {
       // Only script items: words and typing items live elsewhere.
-      if (it.kind === "word" || it.kind === "read" || it.kind === "typeLetter" || it.kind === "typeWord" || it.kind === "typeSentence") continue;
+      if (it.kind === "word" || it.kind === "read" || it.kind === "typeLetter" || it.kind === "typeWord" || it.kind === "typeSentence" || it.kind === "lookalike") continue;
       const data = (it.kind === "consonant" ? it.c : it.kind === "vowel" ? it.v : it.kind === "mark" ? { mark: it.mark } : it.e) as unknown as Record<string, unknown>;
       tx.insert(letters).values({ key: it.key, kind: it.kind, data })
         .onConflictDoUpdate({ target: letters.key, set: { kind: it.kind, data } }).run();
@@ -42,7 +42,7 @@ export function pathState(): UnitState[] {
     const viaCheck = Boolean(check && rows.get(check.id)?.passed);
     const lessonsDone = defs.filter((l) => l.kind === "lesson").every((l) => rows.get(l.id)?.passed);
     const known = defs.length > 0 && (viaCheck || lessonsDone);
-    const available = !u.comingIn && prevKnown;
+    const available = !u.comingIn && (u.optional || prevKnown);
     let prevPassed = true;
     const lessons = defs.map((l) => {
       const r: Progress | undefined = rows.get(l.id);
@@ -51,7 +51,8 @@ export function pathState(): UnitState[] {
       return { id: l.id, kind: l.kind, index: l.index, available: ok, passed: Boolean(r?.passed), best: r?.best ?? 0, total: r?.total ?? 0 };
     });
     out.push({ id: u.id, title: u.title, track, comingIn: u.comingIn, available, known, viaCheck, lessons });
-    prevKnownBy.set(track, known);
+    // An optional unit is a side road: the track's order runs past it.
+    if (!u.optional) prevKnownBy.set(track, known);
   }
   return out;
 }
@@ -121,6 +122,7 @@ export function submitLesson(lessonId: string, attempt: number, answers: Answer[
     }
     let newCards = 0;
     for (const key of g.missed) {
+      if (isRareLetter(key)) continue; // logged as a mistake above, but asked less: no card
       const letter = tx.select().from(letters).where(eq(letters.key, key)).get();
       if (!letter) continue;
       const c = createEmptyCard(now);

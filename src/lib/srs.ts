@@ -4,6 +4,7 @@ import { cards, letters, mistakes, reviews, sentences, words } from "@/db/schema
 import { db } from "@/lib/db";
 import { recordActivity } from "@/lib/streak";
 import { recordMistake, type Classified } from "@/lib/mistakes";
+import { isRareLetter } from "@/lib/lessons";
 
 // The daily session, per the build plan: cards that are due come first
 // (oldest first), then up to NEW_PER_DAY new ones. "Day" is the learner's
@@ -150,7 +151,9 @@ export function session(now: Date = new Date()): Session {
     .innerJoin(letters, and(eq(cards.itemType, "letter"), eq(letters.id, cards.itemId)))
     .where(sql`(${cards.state} = ${State.New} OR ${cards.due} <= ${now.getTime()})`)
     .orderBy(asc(cards.due), asc(cards.id))
-    .all();
+    .all()
+    // Rare letters are asked less (2026-12-12): their cards wait out of the queue.
+    .filter((r) => !isRareLetter(r.letters.key));
   const sentenceDue = d
     .select()
     .from(cards)

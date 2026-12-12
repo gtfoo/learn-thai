@@ -13,3 +13,5 @@ numpy==2.5.4
 pytest==9.2.0
 # Phase 5 tone drill references (pipeline/pitch.py). No aarch64 wheel: builds Praat from source.
 praat-parselmouth==0.4.7
+# lookalikes.py: draws letters in Sarabun to measure which look alike
+pillow==13.0.0

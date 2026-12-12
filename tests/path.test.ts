@@ -36,7 +36,9 @@ describe("the path", () => {
 
   test("only the first unit of each track is open at the start, and its lessons unlock in order", () => {
     const s = P.pathState();
-    expect(s.filter((u) => u.available).map((u) => u.id)).toEqual(["u1", "w1", "t1"]);
+    // Plus the optional extras, which are open any time.
+    expect(s.filter((u) => u.available).map((u) => u.id)).toEqual(["u1", "u12", "w1", "w9", "t1"]);
+    expect(s.filter((u) => u.available && !["u12", "w9"].includes(u.id)).every((u) => !L.UNITS.find((x) => x.id === u.id)?.optional)).toBe(true);
     const u1 = s[0].lessons;
     expect(u1.map((l) => l.available)).toEqual([true, true, ...u1.slice(2).map(() => false)]);
   });

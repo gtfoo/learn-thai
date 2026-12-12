@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { TypeQ } from "@/lib/lessons";
 import { diffThai, looksLatin, swappedLetter, typedRight } from "@/lib/thai-typing";
 import { FeedbackBar } from "./feedback-bar";
+import { KeyboardMap } from "./keyboard-map";
 import { playRight, playWrong } from "./sound";
 
 const thai = "font-[family-name:var(--font-thai)]";
@@ -55,6 +56,9 @@ export function TypeCard({ q, onAnswer, onContinue }: { q: TypeQ; onAnswer: (typ
   const parts = checked && !checked.ok && checked.typed ? diffThai(checked.typed, q.answer) : [];
   const missing = parts.filter((p) => p.kind === "missing").flatMap((p) => [...p.text]);
   const extra = parts.filter((p) => p.kind === "extra").flatMap((p) => [...p.text]);
+  // Keys to show after a miss (owner, 2026-12-12: misses looked like hunting for keys):
+  // the swapped letter, else what was missing, else (nothing typed) the whole answer.
+  const keys = !checked || checked.ok ? [] : swap ? [swap.expected] : missing.length ? missing : [...q.answer].slice(0, 8);
 
   return (
     <div className="w-full max-w-md pb-40">
@@ -113,6 +117,7 @@ export function TypeCard({ q, onAnswer, onContinue }: { q: TypeQ; onAnswer: (typ
         </button>
       )}
       {(help || (latin && !checked)) && <KeyboardHelp />}
+      {keys.length > 0 && <KeyboardMap targets={keys} />}
 
       {checked && (
         <FeedbackBar
